@@ -280,16 +280,16 @@ const edgeMetrics = [
 
 const shiftValueSteps = [
   [
-    "Inherits",
-    "The situation when they step on: the zone of the faceoff, or what just happened in play, like a takeaway or a giveaway.",
+    "Start in your own end",
+    "Get the puck out. Handing the next group play outside your zone makes up the ground you started behind; leaving it still pinned there, or being on for a goal against, costs you.",
   ],
   [
-    "Plays",
-    "Shot attempts for minus shot attempts against while they are on the ice at 5-on-5.",
+    "Start outside the offensive zone",
+    "Get it in. Changing with your team set up in the offensive zone earns credit; handing the next group a defensive-zone faceoff takes it away.",
   ],
   [
-    "Hands off",
-    "The situation they leave for the next group. Changing after pinning the other team in its zone beats leaving your own team stuck in its end. Being on for a goal against counts as finishing in your own end.",
+    "Start in the offensive zone",
+    "Stay there and do as much damage as possible. The start is already worth something, so the shift only pays off if your team keeps it in and outshoots the other side.",
   ],
 ];
 
@@ -652,25 +652,33 @@ export const MetricsTab = () => {
         subtitle="Does a skater leave the ice with their team in a better spot than they found it?"
       >
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          Every time a skater steps on, they inherit a situation, play their
-          shift, and hand a situation to whoever comes on next. SVA credits the
-          shot attempts their team wins while they are out there, plus how much
-          better the situation they hand off is than the one they inherited. A
-          skater who starts in their own end and changes after an offensive-zone
-          faceoff gains, even with few shots; one who gets every offensive-zone
-          start has to win the shot battle to break even.
+          Where a shift starts sets the job. If you start in the D-zone, your
+          goal is to get it out of there. If you start outside the O-zone, your
+          goal is to get it in the O-zone. And if you're already in the O-zone,
+          your goal is to stay there and do as much damage as possible.
         </p>
         <div>
-          <GroupLabel>Each Shift</GroupLabel>
+          <GroupLabel>The Job, by Where the Shift Starts</GroupLabel>
           <DefinitionGrid items={shiftValueSteps} accent="emerald" />
         </div>
+        <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
+          Each 5-on-5 shift is scored as the shot attempts your team wins while
+          you are out there, plus how much better the spot you hand to the next
+          group is than the one you started in. A spot is worth the shot
+          attempts that usually follow it: an offensive-zone faceoff leads to
+          about a third of an attempt more for your team over the next 45
+          seconds, a faceoff in your own end about a third less. Away from
+          faceoffs, the spot is where play was and who had the puck in the last
+          few seconds.
+        </p>
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
           Ten skaters share every shift, so SVA is worked out across all of them
           at once. That separates a skater from their linemates, their defense
           partner and the lines they play against, so playing on a strong team
-          or against weak competition does not inflate it. Early in a season the
-          number leans on the skater's previous season until enough games are
-          played.
+          or against weak competition does not inflate it. Small samples are
+          pulled toward average, and last season's number only counts in
+          proportion to how much of this season has been played, so a few weeks
+          of games are not drowned out by last year.
         </p>
       </SectionCard>
 
