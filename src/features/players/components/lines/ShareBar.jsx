@@ -14,6 +14,23 @@ export const SHARE_STATS = [
   { key: "goals", label: "Goals", short: "GF", name: "goals" },
 ];
 
+export const TRANSITION_STATS = [
+  {
+    key: "ozEntries",
+    label: "pOZ Entries",
+    short: "pOZEn",
+    name: "proxied offensive zone entries",
+    transition: true,
+  },
+  {
+    key: "dzExits",
+    label: "pDZ Exits",
+    short: "pDZEx",
+    name: "proxied defensive zone exits",
+    transition: true,
+  },
+];
+
 const formatCount = (value, decimals) =>
   value == null ? "-" : Number(value).toFixed(decimals);
 
@@ -65,20 +82,33 @@ export const ShareTooltipContent = ({ stat, values }) => {
       <div className="font-semibold text-white light:text-gray-900">
         {stat.label} · {stat.short}%
       </div>
+      {stat.transition ? (
+        <div className="flex justify-between gap-3 tabular-nums">
+          <span>Successful</span>
+          <span className="font-semibold">
+            {formatCount(values.for, 0)}/{formatCount(values.opportunities, 0)}
+          </span>
+        </div>
+      ) : (
+        <>
+          <div className="flex justify-between gap-3 tabular-nums">
+            <span>{stat.short} for</span>
+            <span className="font-semibold">
+              {formatCount(values.for, decimals)}
+            </span>
+          </div>
+          <div className="flex justify-between gap-3 tabular-nums">
+            <span>{stat.short} against</span>
+            <span className="font-semibold">
+              {formatCount(values.against, decimals)}
+            </span>
+          </div>
+        </>
+      )}
       <div className="flex justify-between gap-3 tabular-nums">
-        <span>{stat.short} for</span>
-        <span className="font-semibold">
-          {formatCount(values.for, decimals)}
+        <span>
+          {stat.transition ? "Success rate" : `Share of ${stat.name}`}
         </span>
-      </div>
-      <div className="flex justify-between gap-3 tabular-nums">
-        <span>{stat.short} against</span>
-        <span className="font-semibold">
-          {formatCount(values.against, decimals)}
-        </span>
-      </div>
-      <div className="flex justify-between gap-3 tabular-nums">
-        <span>Share of {stat.name}</span>
         <span className="font-semibold">{formatShare(values.value)}</span>
       </div>
       {values.adjusted != null && (
@@ -213,7 +243,7 @@ const showsGoalCounts = (stat, display, values) =>
 
 const ringLabel = (stat, display, values) => {
   if (showsGoalCounts(stat, display, values)) {
-    return `${formatCount(values.for, 0)}/${formatCount(values.against, 0)}`;
+    return `${formatCount(values.for, 0)}:${formatCount(values.against, 0)}`;
   }
   if (display.amount == null) return "-";
   return display.showPercentile
@@ -222,7 +252,7 @@ const ringLabel = (stat, display, values) => {
 };
 
 const ringTextSize = (label, display, shareable) => {
-  if (shareable) return label.length > 5 ? "text-lg" : "text-[1.35rem]";
+  if (shareable) return label.length > 5 ? "text-base" : "text-[1.25rem]";
   if (label.length > 4) return "text-[9px] tracking-tighter sm:text-xs";
   if (label.length > 3 || !display.showPercentile) {
     return "text-[10px] tracking-tight sm:text-sm sm:tracking-normal";
@@ -234,7 +264,7 @@ const RingBody = ({ stat, values, display, shareable = false }) => {
   const label = ringLabel(stat, display, values);
   return (
     <span
-      className={`relative flex shrink-0 items-center justify-center ${shareable ? "h-[74px] w-[74px]" : "h-9 w-9 sm:h-[52px] sm:w-[52px]"}`}
+      className={`relative flex shrink-0 items-center justify-center ${shareable ? "h-[68px] w-[68px]" : "h-9 w-9 sm:h-[52px] sm:w-[52px]"}`}
     >
       <svg
         className="absolute inset-0 h-full w-full"
@@ -277,7 +307,14 @@ const RingBody = ({ stat, values, display, shareable = false }) => {
   );
 };
 
-export const ShareRing = ({ id, stat, values, mode, shareable = false }) => {
+export const ShareRing = ({
+  id,
+  stat,
+  values,
+  mode,
+  shareable = false,
+  visibility = "flex",
+}) => {
   const display = barDisplay(values, mode, useOnLight(shareable));
   if (shareable) {
     return (
@@ -287,7 +324,7 @@ export const ShareRing = ({ id, stat, values, mode, shareable = false }) => {
     );
   }
   return (
-    <div className="flex justify-center">
+    <div className={`${visibility} justify-center`}>
       <Tooltip
         id={id}
         width="w-56"
@@ -298,7 +335,7 @@ export const ShareRing = ({ id, stat, values, mode, shareable = false }) => {
           className="cursor-default rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#7ee340]"
           aria-label={`${stat.label}: ${
             showsGoalCounts(stat, display, values)
-              ? `${ringLabel(stat, display, values)} GF/GA, ${display.label} percentile`
+              ? `${ringLabel(stat, display, values)} GF:GA, ${display.label} percentile`
               : display.label
           }`}
         >

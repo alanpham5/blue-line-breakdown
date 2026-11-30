@@ -5,6 +5,7 @@ import { playerUtils } from "utils/playerUtils";
 import {
   SHARE_STATS,
   ShareRing,
+  TRANSITION_STATS,
   formatToi,
 } from "features/players/components/lines/ShareBar";
 
@@ -27,6 +28,11 @@ export const SORT_OPTIONS = [
     label: stat.label,
     measured: `${stat.short}%`,
   })),
+  ...TRANSITION_STATS.map((stat) => ({
+    value: stat.key,
+    label: stat.label,
+    measured: `${stat.short}%`,
+  })),
 ];
 export const MODES = [
   { value: "percentile", label: "Percentiles" },
@@ -41,8 +47,17 @@ const COLUMNS = [
   ...SHARE_STATS.map((stat) => ({
     key: stat.key,
     label: stat.label,
-    short: stat.key === "goals" ? "GF/GA" : stat.short,
+    short: stat.key === "goals" ? "GF:GA" : stat.short,
     measured: `${stat.short}%`,
+  })),
+  ...TRANSITION_STATS.map((stat) => ({
+    key: stat.key,
+    label: stat.label,
+    short: stat.short,
+    measured: `${stat.short}%`,
+    description: `${stat.label}: success rate of ${stat.name}`,
+    transition: true,
+    from: "xl",
   })),
   ...PLAYER_SCORING.map((item) => ({
     key: item.key,
@@ -53,13 +68,24 @@ const COLUMNS = [
     from: SCORING_VISIBILITY[item.key] || "sm",
   })),
 ];
-const HEADER_VISIBILITY = { sm: "hidden sm:flex", lg: "hidden lg:flex" };
-const CELL_VISIBILITY = { sm: "hidden sm:block", lg: "hidden lg:block" };
+const HEADER_VISIBILITY = {
+  sm: "hidden sm:flex",
+  lg: "hidden lg:flex",
+  xl: "hidden xl:flex",
+};
+const CELL_VISIBILITY = {
+  sm: "hidden sm:block",
+  lg: "hidden lg:block",
+  xl: "hidden xl:block",
+};
 
 const PAGE_GRID =
-  "grid-cols-[0.9rem_minmax(0,1fr)_2.75rem_repeat(3,2.25rem)] gap-x-1.5 px-3 sm:grid-cols-[1.5rem_minmax(0,1fr)_3.75rem_2.5rem_repeat(3,3.75rem)_3.75rem] sm:gap-x-3 sm:px-6 lg:grid-cols-[1.5rem_minmax(0,1fr)_4.5rem_2.75rem_repeat(3,4.5rem)_repeat(3,4.75rem)]";
+  "grid-cols-[0.9rem_minmax(0,1fr)_2.75rem_repeat(3,2.25rem)] gap-x-1.5 px-3 sm:grid-cols-[1.5rem_minmax(0,1fr)_3.75rem_2.5rem_repeat(3,3.75rem)_3.75rem] sm:gap-x-3 sm:px-6 lg:grid-cols-[1.5rem_minmax(0,1fr)_4.5rem_2.75rem_repeat(3,4.5rem)_repeat(3,4.75rem)] xl:grid-cols-[1.5rem_minmax(0,1fr)_4.25rem_2.5rem_repeat(3,4.25rem)_repeat(2,4.25rem)_repeat(3,4.25rem)] xl:gap-x-2";
 const SHAREABLE_GRID =
-  "grid-cols-[2.25rem_minmax(0,1fr)_6rem_3.5rem_repeat(3,5.25rem)_repeat(3,5rem)] gap-x-3.5 px-7";
+  "grid-cols-[2rem_minmax(0,1fr)_5.25rem_3rem_repeat(5,4.75rem)_repeat(3,4.5rem)] gap-x-3 px-6";
+
+const isTransitionKey = (key) =>
+  TRANSITION_STATS.some((stat) => stat.key === key);
 
 const columnLabel = (column, mode) =>
   mode === "measurement" && column.measured ? column.measured : column.label;
@@ -73,7 +99,9 @@ const sortValue = (unit, key, mode) => {
   if (key === "minutes" || key === "gamesPlayed") return unit[key] ?? -1;
   const field = scoringField(key);
   if (field) return unit.scoring?.[field] ?? -1;
-  const stat = unit.stats?.[key];
+  const stat = isTransitionKey(key)
+    ? unit.transitions?.[key]
+    : unit.stats?.[key];
   const value = mode === "percentile" ? stat?.percentile : stat?.value;
   return value ?? -1;
 };
@@ -170,7 +198,7 @@ const HeaderCell = ({ column, sort, mode, playerName, onSort, shareable }) => {
   const layout = `${visibility} min-w-0 items-center justify-center gap-0.5 font-semibold ${tone}`;
   const description = column.player
     ? `${playerName ? `${lastName(playerName)} ` : ""}${column.name} with this unit`
-    : label;
+    : column.description || label;
   const content = column.player ? (
     <PlayerColumnLabel
       playerName={playerName}
@@ -192,7 +220,7 @@ const HeaderCell = ({ column, sort, mode, playerName, onSort, shareable }) => {
   );
 
   if (shareable) {
-    return <span className={`${layout} text-lg`}>{content}</span>;
+    return <span className={`${layout} text-base`}>{content}</span>;
   }
   return (
     <button
@@ -216,7 +244,7 @@ export const LinesHeader = ({
   shareable = false,
 }) => (
   <div
-    className={`grid items-center border-b border-white/[0.07] py-3 ${shareable ? SHAREABLE_GRID : `${PAGE_GRID} light:border-slate-300`}`}
+    className={`grid items-center border-b border-white/[0.07] py-3 ${shareable ? SHAREABLE_GRID : PAGE_GRID} ${shareable ? "" : "light:border-slate-300"}`}
   >
     <span
       className={`font-semibold text-gray-500 ${shareable ? "text-lg" : "text-[11px] light:text-slate-600 sm:text-xs"}`}
@@ -254,7 +282,7 @@ const Headshot = ({ player, shareable }) => {
     <img
       src={shareable ? playerUtils.getCorsWrappedUrl(headshot) : headshot}
       alt=""
-      className={`shrink-0 rounded-full border-2 border-[#1b1c20] object-cover ${shareable ? "h-14 w-14" : "h-10 w-10 light:border-white"}`}
+      className={`shrink-0 rounded-full border-2 border-[#1b1c20] object-cover ${shareable ? "h-12 w-12" : "h-8 w-8 light:border-white"}`}
       style={{
         background: playerUtils.getSurfaceGradient(
           playerUtils.getTeamColor(player.team, player.season),
@@ -285,7 +313,7 @@ const PlayerNames = ({ unit, shareable }) => {
   if (shareable) {
     return (
       <p
-        className="whitespace-nowrap text-[1.3rem] font-bold leading-tight text-white"
+        className="text-[1.15rem] font-bold leading-tight text-white"
         data-export-nudge={8}
       >
         {unit.players.map((player, index) => (
@@ -309,7 +337,7 @@ const PlayerNames = ({ unit, shareable }) => {
           </span>
         ))}
       </p>
-      <p className="hidden truncate whitespace-nowrap font-bold text-white light:text-gray-900 sm:block sm:text-[15px] lg:text-sm xl:text-base">
+      <p className="hidden font-bold leading-snug text-white light:text-gray-900 sm:block sm:text-[15px] lg:text-sm">
         {unit.players.map((player, index) => (
           <span key={player.playerId}>
             {index > 0 && (
@@ -365,7 +393,7 @@ const NumberCell = ({ value, from, strong = false, shareable }) => {
 
 export const LineRow = ({ unit, rank, mode, isCareer, shareable = false }) => (
   <li
-    className={`grid items-center ${shareable ? `${SHAREABLE_GRID} py-4` : `${PAGE_GRID} py-3.5`}`}
+    className={`grid items-center ${shareable ? SHAREABLE_GRID : PAGE_GRID} ${shareable ? "py-4" : "py-3.5"}`}
   >
     <span
       className={`font-bold text-gray-500 ${shareable ? "text-2xl" : "text-xs tabular-nums light:text-slate-600 sm:text-sm"}`}
@@ -377,7 +405,7 @@ export const LineRow = ({ unit, rank, mode, isCareer, shareable = false }) => (
       className={`flex min-w-0 items-center ${shareable ? "gap-4" : "gap-3"}`}
     >
       <div
-        className={`shrink-0 ${shareable ? "flex -space-x-4" : "hidden -space-x-3.5 xl:flex"}`}
+        className={`shrink-0 ${shareable ? "flex -space-x-4" : "hidden -space-x-3 xl:flex"}`}
       >
         {unit.players.map((player) => (
           <Headshot
@@ -402,6 +430,17 @@ export const LineRow = ({ unit, rank, mode, isCareer, shareable = false }) => (
         values={unit.stats?.[stat.key]}
         mode={mode}
         shareable={shareable}
+      />
+    ))}
+    {TRANSITION_STATS.map((stat) => (
+      <ShareRing
+        key={stat.key}
+        id={`line-${unit.season}-${unit.lineId}-${stat.key}`}
+        stat={stat}
+        values={unit.transitions?.[stat.key]}
+        mode={mode}
+        shareable={shareable}
+        visibility="hidden xl:flex"
       />
     ))}
     {COLUMNS.filter((column) => column.player).map((column) => (
