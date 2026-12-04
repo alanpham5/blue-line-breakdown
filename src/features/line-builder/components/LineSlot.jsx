@@ -1,5 +1,6 @@
 import { Loader2, Plus, X } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 const impactColor = (pct) => {
   if (typeof pct !== "number") return "text-gray-300 light:text-gray-600";
@@ -61,25 +62,31 @@ export const LineSlot = ({
         onClick={onPick}
         className="flex flex-col items-center gap-2"
       >
-        <img
-          src={playerUtils.getPlayerHeadshot(
-            player.playerId,
-            player.team,
-            season
-          )}
-          alt={player.name}
-          className="h-12 w-12 rounded-full object-cover"
-          style={{
-            backgroundColor: playerUtils.getTeamColor(
+        <WithSantaHat
+          playerId={player.playerId}
+          team={player.team}
+          season={season}
+        >
+          <img
+            src={playerUtils.getPlayerHeadshot(
+              player.playerId,
               player.team,
-              season,
-              actualTheme
-            ),
-          }}
-          onError={(event) => {
-            event.target.src = playerUtils.getDefaultHeadshot();
-          }}
-        />
+              season
+            )}
+            alt={player.name}
+            className="h-12 w-12 rounded-full object-cover"
+            style={{
+              backgroundColor: playerUtils.getTeamColor(
+                player.team,
+                season,
+                actualTheme
+              ),
+            }}
+            onError={(event) => {
+              event.target.src = playerUtils.getDefaultHeadshot();
+            }}
+          />
+        </WithSantaHat>
         <div className="min-w-0">
           <div className="truncate text-sm font-bold text-white light:text-gray-900">
             {player.name}

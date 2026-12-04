@@ -26,6 +26,7 @@ import { seasonSpan } from "utils/season";
 import { draftNavTarget } from "features/account/utils/savedItems";
 import { ConfirmDialog } from "components/ui/ConfirmDialog";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 const normalizePicks = (picks) => {
   if (Array.isArray(picks)) return picks;
   if (!picks || typeof picks !== "object") return [];
@@ -265,26 +266,32 @@ const Section = ({
                 {topPicks(d.picks, 6).length > 0 && (
                   <span className="mt-1.5 flex -space-x-2">
                     {topPicks(d.picks, 6).map((p) => (
-                      <img
+                      <WithSantaHat
                         key={`${p.team}-${p.playerId}`}
-                        src={playerUtils.getPlayerHeadshot(
-                          p.playerId,
-                          p.team,
-                          d.season
-                        )}
-                        alt={p.name}
-                        title={`${p.position} - ${p.name}`}
-                        className="h-6 w-6 rounded-full border-2 border-[#0b1220] object-cover bg-[var(--team-color)] light:border-white"
-                        style={{
-                          "--team-color": playerUtils.getTeamColor(
+                        playerId={p.playerId}
+                        team={p.team}
+                        season={d.season}
+                      >
+                        <img
+                          src={playerUtils.getPlayerHeadshot(
+                            p.playerId,
                             p.team,
                             d.season
-                          ),
-                        }}
-                        onError={(e) =>
-                          (e.target.src = playerUtils.getDefaultHeadshot())
-                        }
-                      />
+                          )}
+                          alt={p.name}
+                          title={`${p.position} - ${p.name}`}
+                          className="h-6 w-6 rounded-full border-2 border-[#0b1220] object-cover bg-[var(--team-color)] light:border-white"
+                          style={{
+                            "--team-color": playerUtils.getTeamColor(
+                              p.team,
+                              d.season
+                            ),
+                          }}
+                          onError={(e) =>
+                            (e.target.src = playerUtils.getDefaultHeadshot())
+                          }
+                        />
+                      </WithSantaHat>
                     ))}
                   </span>
                 )}

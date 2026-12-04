@@ -1,5 +1,6 @@
 import { X, ChevronRight, Trophy, Loader2 } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 
 export const ModalShell = ({ children, onClose }) => (
   <div
@@ -42,6 +43,11 @@ export const ConfirmModal = ({ confirm, season, onCancel, onConfirm }) => {
             alt={player.name}
             className="w-full h-full object-cover"
             onError={(e) => (e.target.src = playerUtils.getDefaultHeadshot())}
+          />
+          <SantaHat
+            playerId={player.playerId}
+            team={confirm.team}
+            season={season}
           />
         </div>
         <h3 className="text-xl font-bold text-white light:text-gray-900">

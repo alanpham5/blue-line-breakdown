@@ -1,5 +1,6 @@
 import { Users, Target, Shield, Gauge } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import { getPercentileColor } from "utils/percentileColor";
 import { PlayerHeaderCompact } from "features/players/components/shareable/PlayerHeaderCompact";
 import { WarPercentileCardCompact } from "features/players/components/shareable/WarPercentileCardCompact";
@@ -237,7 +238,7 @@ export const ShareableDisplay = ({ playerData }) => {
               {displayPlayers.map((p, i) => (
                 <div key={i} className="text-center">
                   <div className="relative mb-2 inline-block">
-                    <div className="h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full bg-zinc-950/55 backdrop-blur-sm shadow-lg border border-white/5 flex items-center justify-center">
+                    <div className="relative h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full bg-zinc-950/55 backdrop-blur-sm shadow-lg border border-white/5 flex items-center justify-center">
                       <img
                         src={playerUtils.getCorsWrappedUrl(
                           playerUtils.getPlayerHeadshot(
@@ -252,6 +253,11 @@ export const ShareableDisplay = ({ playerData }) => {
                             playerUtils.getDefaultHeadshot()
                           );
                         }}
+                      />
+                      <SantaHat
+                        playerId={p.playerId}
+                        team={p.team}
+                        season={p.season}
                       />
                     </div>
                     <div

@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronRight, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 
 const groupStyles = {
@@ -131,20 +132,26 @@ export const TeamImpactPlayersSection = ({
                       {...rowInteraction}
                       className={`flex items-center py-3 first:pt-0 last:pb-0 ${shareable ? "gap-4" : "gap-3"} ${interactive ? "cursor-pointer rounded-2xl transition hover:bg-white/[0.04]" : ""}`}
                     >
-                      <img
-                        src={
-                          shareable
-                            ? playerUtils.getCorsWrappedUrl(headshot)
-                            : headshot
-                        }
-                        alt={player.name}
-                        className={`${shareable ? "h-14 w-14" : "h-11 w-11"} shrink-0 rounded-full object-cover`}
-                        style={{ backgroundColor: teamColor }}
-                        onError={(event) => {
-                          event.currentTarget.src =
-                            playerUtils.getDefaultHeadshot();
-                        }}
-                      />
+                      <WithSantaHat
+                        playerId={player.playerId}
+                        team={team}
+                        season={season}
+                      >
+                        <img
+                          src={
+                            shareable
+                              ? playerUtils.getCorsWrappedUrl(headshot)
+                              : headshot
+                          }
+                          alt={player.name}
+                          className={`${shareable ? "h-14 w-14" : "h-11 w-11"} shrink-0 rounded-full object-cover`}
+                          style={{ backgroundColor: teamColor }}
+                          onError={(event) => {
+                            event.currentTarget.src =
+                              playerUtils.getDefaultHeadshot();
+                          }}
+                        />
+                      </WithSantaHat>
                       <div className="min-w-0 flex-1">
                         <p
                           className={`truncate font-bold text-white light:text-gray-900 ${shareable ? "text-xl" : "text-sm sm:text-base"}`}

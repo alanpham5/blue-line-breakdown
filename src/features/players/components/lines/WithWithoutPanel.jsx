@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
 import { apiService } from "lib/api/apiService";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import {
   SHARE_STATS,
   ShareBar,
@@ -187,24 +188,30 @@ export const WithWithoutPanel = ({
     <div className="space-y-5">
       <section className="liquid-glass-strong flex flex-col gap-3 rounded-[32px] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div className="flex min-w-0 items-center gap-3">
-          <img
-            src={playerUtils.getPlayerHeadshot(
-              teammate.playerId,
-              teammate.team,
-              teammate.season
-            )}
-            alt=""
-            className="h-14 w-14 shrink-0 rounded-full object-cover"
-            style={{
-              background: playerUtils.getSurfaceGradient(
-                playerUtils.getTeamColor(teammate.team, teammate.season),
-                "dark"
-              ),
-            }}
-            onError={(event) => {
-              event.target.src = playerUtils.getDefaultHeadshot();
-            }}
-          />
+          <WithSantaHat
+            playerId={teammate.playerId}
+            team={teammate.team}
+            season={teammate.season}
+          >
+            <img
+              src={playerUtils.getPlayerHeadshot(
+                teammate.playerId,
+                teammate.team,
+                teammate.season
+              )}
+              alt=""
+              className="h-14 w-14 shrink-0 rounded-full object-cover"
+              style={{
+                background: playerUtils.getSurfaceGradient(
+                  playerUtils.getTeamColor(teammate.team, teammate.season),
+                  "dark"
+                ),
+              }}
+              onError={(event) => {
+                event.target.src = playerUtils.getDefaultHeadshot();
+              }}
+            />
+          </WithSantaHat>
           <div className="min-w-0">
             <h2 className="text-xl font-extrabold tracking-display text-white light:text-gray-900">
               With and Without

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Ruler, Scale, Calendar, Download, Share } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import {
   ArchetypeBadge,
   getArchetypeNames,
@@ -153,7 +154,7 @@ export const PlayerHeader = ({
           <div className="relative shrink-0">
             <div
               className="
-              w-24 h-24 lg:w-32 lg:h-32
+              relative w-24 h-24 lg:w-32 lg:h-32
               rounded-full overflow-hidden
               shadow-[0_18px_40px_rgba(0,0,0,0.35)]
               backdrop-blur-sm
@@ -177,6 +178,11 @@ export const PlayerHeader = ({
                 onError={(e) => {
                   e.target.src = playerUtils.getDefaultHeadshot();
                 }}
+              />
+              <SantaHat
+                playerId={player.playerId}
+                team={player.team}
+                season={headshotSeason}
               />
             </div>
             <div className="absolute bottom-0 left-1/2 z-10 flex h-16 w-16 -translate-x-1/2 translate-y-1/2 items-center justify-center transition-transform duration-300 active:scale-105 sm:hover:scale-105 xl:hidden">

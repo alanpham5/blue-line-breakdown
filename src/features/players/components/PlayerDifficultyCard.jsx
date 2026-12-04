@@ -4,6 +4,7 @@ import { Tooltip } from "components/ui/Tooltip";
 import { getOrdinal } from "utils/ordinal";
 import { getPercentileColor } from "utils/percentileColor";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 
 const ZONE_SEGMENTS = [
   {
@@ -176,7 +177,7 @@ const TeammateHeadshot = ({ teammate, shareable }) => {
   );
   return (
     <div
-      className={`shrink-0 overflow-hidden rounded-full bg-zinc-950/55 ${
+      className={`relative shrink-0 overflow-hidden rounded-full bg-zinc-950/55 ${
         shareable
           ? "h-[108px] w-[108px] border border-white/[0.06]"
           : "h-[72px] w-[72px] shadow-lg backdrop-blur-sm light:bg-slate-700/45 lg:h-24 lg:w-24"
@@ -189,6 +190,11 @@ const TeammateHeadshot = ({ teammate, shareable }) => {
         onError={(event) => {
           event.target.src = playerUtils.getDefaultHeadshot();
         }}
+      />
+      <SantaHat
+        playerId={teammate.playerId}
+        team={teammate.team}
+        season={teammate.season}
       />
     </div>
   );

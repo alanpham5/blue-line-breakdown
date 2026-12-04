@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { History, ArrowUpRight, Check, X, Download, Share } from "lucide-react";
 import { Link } from "react-router-dom";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 import { useIsMobile } from "hooks/useIsMobile";
 import { ShareableModal } from "components/ui/ShareableModal";
@@ -102,24 +103,30 @@ const PlayerRow = ({ player, blurb, roleStat, season, href, theme }) => {
   );
   const content = (
     <>
-      <img
-        src={shareable ? playerUtils.getCorsWrappedUrl(headshot) : headshot}
-        alt={player.name}
-        className="h-11 w-11 shrink-0 rounded-full object-cover"
-        style={{
-          backgroundColor: playerUtils.getTeamColor(
-            player.team,
-            season,
-            shareable ? "dark" : theme
-          ),
-        }}
-        onError={(event) => {
-          const fallback = playerUtils.getDefaultHeadshot();
-          event.target.src = shareable
-            ? playerUtils.getCorsWrappedUrl(fallback)
-            : fallback;
-        }}
-      />
+      <WithSantaHat
+        playerId={player.playerId}
+        team={player.team}
+        season={season}
+      >
+        <img
+          src={shareable ? playerUtils.getCorsWrappedUrl(headshot) : headshot}
+          alt={player.name}
+          className="h-11 w-11 shrink-0 rounded-full object-cover"
+          style={{
+            backgroundColor: playerUtils.getTeamColor(
+              player.team,
+              season,
+              shareable ? "dark" : theme
+            ),
+          }}
+          onError={(event) => {
+            const fallback = playerUtils.getDefaultHeadshot();
+            event.target.src = shareable
+              ? playerUtils.getCorsWrappedUrl(fallback)
+              : fallback;
+          }}
+        />
+      </WithSantaHat>
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
           <span

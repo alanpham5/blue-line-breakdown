@@ -1,5 +1,6 @@
 import { Gauge, Shield, Target, Users } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import { getOrdinal } from "utils/ordinal";
 import { getPercentileColor } from "utils/percentileColor";
 import { PlayerHeaderCompact } from "features/players/components/shareable/PlayerHeaderCompact";
@@ -91,7 +92,7 @@ const SimilarPlayersColumn = ({ players, isCareer }) => (
           className="flex flex-col items-center text-center"
         >
           <div className="relative">
-            <div className="h-[92px] w-[92px] overflow-hidden rounded-full border border-white/[0.06] bg-zinc-950/55">
+            <div className="relative h-[92px] w-[92px] overflow-hidden rounded-full border border-white/[0.06] bg-zinc-950/55">
               <img
                 src={playerUtils.getCorsWrappedUrl(
                   playerUtils.getPlayerHeadshot(
@@ -102,6 +103,11 @@ const SimilarPlayersColumn = ({ players, isCareer }) => (
                 )}
                 alt={similarPlayer.name}
                 className="h-full w-full object-cover"
+              />
+              <SantaHat
+                playerId={similarPlayer.playerId}
+                team={similarPlayer.team}
+                season={isCareer ? null : similarPlayer.season}
               />
             </div>
             <div className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-[#ffe57e] to-[#ffd037] text-sm font-bold leading-none text-[#4f3d00]">
@@ -142,7 +148,7 @@ const SimilarPlayersRow = ({ players, isCareer }) => (
           className="flex flex-col items-center text-center"
         >
           <div className="relative">
-            <div className="h-[76px] w-[76px] overflow-hidden rounded-full border border-white/[0.06] bg-zinc-950/55">
+            <div className="relative h-[76px] w-[76px] overflow-hidden rounded-full border border-white/[0.06] bg-zinc-950/55">
               <img
                 src={playerUtils.getCorsWrappedUrl(
                   playerUtils.getPlayerHeadshot(
@@ -153,6 +159,11 @@ const SimilarPlayersRow = ({ players, isCareer }) => (
                 )}
                 alt={similarPlayer.name}
                 className="h-full w-full object-cover"
+              />
+              <SantaHat
+                playerId={similarPlayer.playerId}
+                team={similarPlayer.team}
+                season={isCareer ? null : similarPlayer.season}
               />
             </div>
             <div className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-[#ffe57e] to-[#ffd037] text-sm font-bold leading-none text-[#4f3d00]">

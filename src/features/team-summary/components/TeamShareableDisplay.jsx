@@ -1,5 +1,6 @@
 import { Target, Shield, Flame, Activity, Users } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 const CompactStatBar = ({ label, percentile, type = "offensive" }) => {
   let color = "from-cyan-500 to-sky-400";
   let valueColor = "text-cyan-300";
@@ -378,22 +379,28 @@ export const TeamShareableDisplay = ({
                       key={fw.playerId}
                       className="flex items-center gap-1.5"
                     >
-                      <img
-                        src={playerUtils.getCorsWrappedUrl(
-                          playerUtils.getPlayerHeadshot(
-                            fw.playerId,
-                            team,
-                            season
-                          )
-                        )}
-                        alt={fw.name}
-                        className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
-                        onError={(e) => {
-                          e.target.src = playerUtils.getCorsWrappedUrl(
-                            playerUtils.getDefaultHeadshot()
-                          );
-                        }}
-                      />
+                      <WithSantaHat
+                        playerId={fw.playerId}
+                        team={team}
+                        season={season}
+                      >
+                        <img
+                          src={playerUtils.getCorsWrappedUrl(
+                            playerUtils.getPlayerHeadshot(
+                              fw.playerId,
+                              team,
+                              season
+                            )
+                          )}
+                          alt={fw.name}
+                          className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
+                          onError={(e) => {
+                            e.target.src = playerUtils.getCorsWrappedUrl(
+                              playerUtils.getDefaultHeadshot()
+                            );
+                          }}
+                        />
+                      </WithSantaHat>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-bold text-white player-name-truncate">
                           {fw.name}
@@ -417,22 +424,28 @@ export const TeamShareableDisplay = ({
                       key={df.playerId}
                       className="flex items-center gap-1.5"
                     >
-                      <img
-                        src={playerUtils.getCorsWrappedUrl(
-                          playerUtils.getPlayerHeadshot(
-                            df.playerId,
-                            team,
-                            season
-                          )
-                        )}
-                        alt={df.name}
-                        className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
-                        onError={(e) => {
-                          e.target.src = playerUtils.getCorsWrappedUrl(
-                            playerUtils.getDefaultHeadshot()
-                          );
-                        }}
-                      />
+                      <WithSantaHat
+                        playerId={df.playerId}
+                        team={team}
+                        season={season}
+                      >
+                        <img
+                          src={playerUtils.getCorsWrappedUrl(
+                            playerUtils.getPlayerHeadshot(
+                              df.playerId,
+                              team,
+                              season
+                            )
+                          )}
+                          alt={df.name}
+                          className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
+                          onError={(e) => {
+                            e.target.src = playerUtils.getCorsWrappedUrl(
+                              playerUtils.getDefaultHeadshot()
+                            );
+                          }}
+                        />
+                      </WithSantaHat>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-bold text-white player-name-truncate">
                           {df.name}
@@ -456,22 +469,28 @@ export const TeamShareableDisplay = ({
                       key={gl.playerId}
                       className="flex items-center gap-1.5"
                     >
-                      <img
-                        src={playerUtils.getCorsWrappedUrl(
-                          playerUtils.getPlayerHeadshot(
-                            gl.playerId,
-                            team,
-                            season
-                          )
-                        )}
-                        alt={gl.name}
-                        className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
-                        onError={(e) => {
-                          e.target.src = playerUtils.getCorsWrappedUrl(
-                            playerUtils.getDefaultHeadshot()
-                          );
-                        }}
-                      />
+                      <WithSantaHat
+                        playerId={gl.playerId}
+                        team={team}
+                        season={season}
+                      >
+                        <img
+                          src={playerUtils.getCorsWrappedUrl(
+                            playerUtils.getPlayerHeadshot(
+                              gl.playerId,
+                              team,
+                              season
+                            )
+                          )}
+                          alt={gl.name}
+                          className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
+                          onError={(e) => {
+                            e.target.src = playerUtils.getCorsWrappedUrl(
+                              playerUtils.getDefaultHeadshot()
+                            );
+                          }}
+                        />
+                      </WithSantaHat>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-bold text-white player-name-truncate">
                           {gl.name}

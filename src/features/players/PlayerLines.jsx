@@ -19,6 +19,7 @@ import { useTheme } from "providers/ThemeContext";
 import { apiService } from "lib/api/apiService";
 import { buildPageTitle } from "lib/analytics";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import {
   DEFAULT_SORT,
   PlayerLinesList,
@@ -42,7 +43,7 @@ const TeamHeadshot = ({ player, isCareer }) => {
   const teamColor = playerUtils.getTeamColor(player.team, player.season);
   return (
     <div
-      className="h-16 w-16 shrink-0 overflow-hidden rounded-full shadow-[0_12px_28px_rgba(0,0,0,0.3)] sm:h-20 sm:w-20"
+      className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full shadow-[0_12px_28px_rgba(0,0,0,0.3)] sm:h-20 sm:w-20"
       style={{
         background: playerUtils.getSurfaceGradient(teamColor, "dark"),
         boxShadow: `0 0 0 5px ${teamColor}20`,
@@ -59,6 +60,11 @@ const TeamHeadshot = ({ player, isCareer }) => {
         onError={(event) => {
           event.target.src = playerUtils.getDefaultHeadshot();
         }}
+      />
+      <SantaHat
+        playerId={player.playerId}
+        team={player.team}
+        season={isCareer ? null : player.season}
       />
     </div>
   );

@@ -1,4 +1,5 @@
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 export const PlayerCard = ({ player, team, season, stroke, onPlayerClick }) => {
   const maxWinShare = 100;
@@ -18,17 +19,19 @@ export const PlayerCard = ({ player, team, season, stroke, onPlayerClick }) => {
       onClick={() => onPlayerClick(player)}
     >
       <div className="flex items-center gap-4 mb-3">
-        <img
-          src={getPlayerHeadshot(player.playerId, team, season)}
-          alt={player.name}
-          className="w-12 h-12 rounded-full object-cover bg-[var(--team-color)]"
-          style={{
-            "--team-color": playerUtils.getTeamColor(team, season),
-          }}
-          onError={(e) => {
-            e.target.src = "/blb-dark.png";
-          }}
-        />
+        <WithSantaHat playerId={player.playerId} team={team} season={season}>
+          <img
+            src={getPlayerHeadshot(player.playerId, team, season)}
+            alt={player.name}
+            className="w-12 h-12 rounded-full object-cover bg-[var(--team-color)]"
+            style={{
+              "--team-color": playerUtils.getTeamColor(team, season),
+            }}
+            onError={(e) => {
+              e.target.src = "/blb-dark.png";
+            }}
+          />
+        </WithSantaHat>
         <h3 className="font-bold text-white max-w-[145px] sm:max-w-full truncate light:text-gray-900">
           {player.name}
         </h3>

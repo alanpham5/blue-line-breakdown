@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import {
   SHARE_STATS,
   ShareRing,
@@ -279,20 +280,26 @@ const Headshot = ({ player, shareable }) => {
     player.season
   );
   return (
-    <img
-      src={shareable ? playerUtils.getCorsWrappedUrl(headshot) : headshot}
-      alt=""
-      className={`shrink-0 rounded-full border-2 border-[#1b1c20] object-cover ${shareable ? "h-12 w-12" : "h-8 w-8 light:border-white"}`}
-      style={{
-        background: playerUtils.getSurfaceGradient(
-          playerUtils.getTeamColor(player.team, player.season),
-          "dark"
-        ),
-      }}
-      onError={(event) => {
-        event.target.src = playerUtils.getDefaultHeadshot();
-      }}
-    />
+    <WithSantaHat
+      playerId={player.playerId}
+      team={player.team}
+      season={player.season}
+    >
+      <img
+        src={shareable ? playerUtils.getCorsWrappedUrl(headshot) : headshot}
+        alt=""
+        className={`shrink-0 rounded-full border-2 border-[#1b1c20] object-cover ${shareable ? "h-12 w-12" : "h-8 w-8 light:border-white"}`}
+        style={{
+          background: playerUtils.getSurfaceGradient(
+            playerUtils.getTeamColor(player.team, player.season),
+            "dark"
+          ),
+        }}
+        onError={(event) => {
+          event.target.src = playerUtils.getDefaultHeadshot();
+        }}
+      />
+    </WithSantaHat>
   );
 };
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUp, ArrowDown, ChevronsUpDown } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 import { useIsMobile } from "hooks/useIsMobile";
 import {
@@ -211,7 +212,7 @@ export const PlayerTable = ({ players, position }) => {
                       </span>
                       {!isMobile && (
                         <div
-                          className="h-8 w-8 shrink-0 overflow-hidden rounded-full"
+                          className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full"
                           style={{ background: teamColor }}
                         >
                           <img
@@ -226,6 +227,11 @@ export const PlayerTable = ({ players, position }) => {
                             onError={(e) => {
                               e.target.src = playerUtils.getDefaultHeadshot();
                             }}
+                          />
+                          <SantaHat
+                            playerId={player.playerId}
+                            team={player.team}
+                            season={player.season}
                           />
                         </div>
                       )}

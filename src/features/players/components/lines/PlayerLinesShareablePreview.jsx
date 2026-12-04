@@ -1,5 +1,6 @@
 import { ArrowLeftRight, ListOrdered } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { PlayerHeaderCompact } from "features/players/components/shareable/PlayerHeaderCompact";
 import {
   DEFAULT_SORT,
@@ -71,23 +72,29 @@ const SummaryCard = ({ icon: Icon, title, lines }) => (
 
 const TeammateStrip = ({ player, teammate }) => (
   <div className="liquid-glass-strong flex items-center gap-4 rounded-[28px] px-6 py-4">
-    <img
-      src={playerUtils.getCorsWrappedUrl(
-        playerUtils.getPlayerHeadshot(
-          teammate.playerId,
-          teammate.team,
-          teammate.season
-        )
-      )}
-      alt=""
-      className="h-20 w-20 shrink-0 rounded-full object-cover"
-      style={{
-        background: playerUtils.getSurfaceGradient(
-          playerUtils.getTeamColor(teammate.team, teammate.season),
-          "dark"
-        ),
-      }}
-    />
+    <WithSantaHat
+      playerId={teammate.playerId}
+      team={teammate.team}
+      season={teammate.season}
+    >
+      <img
+        src={playerUtils.getCorsWrappedUrl(
+          playerUtils.getPlayerHeadshot(
+            teammate.playerId,
+            teammate.team,
+            teammate.season
+          )
+        )}
+        alt=""
+        className="h-20 w-20 shrink-0 rounded-full object-cover"
+        style={{
+          background: playerUtils.getSurfaceGradient(
+            playerUtils.getTeamColor(teammate.team, teammate.season),
+            "dark"
+          ),
+        }}
+      />
+    </WithSantaHat>
     <div className="min-w-0">
       <h3 className="shareable-icon-label text-[1.9rem] font-bold tracking-display text-white">
         With and Without {teammate.name}

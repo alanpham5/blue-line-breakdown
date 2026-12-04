@@ -1,5 +1,6 @@
 import { Target, Shield, Flame, Activity, Users } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 const CompactStatBar = ({ label, percentile, type = "offensive" }) => {
   let color = "from-cyan-500 to-sky-400";
   let valueColor = "text-cyan-300";
@@ -51,18 +52,20 @@ const ImpactColumn = ({ title, accent, players, season }) => (
           key={`${p.team}-${p.playerId}`}
           className="flex items-center gap-1.5"
         >
-          <img
-            src={playerUtils.getCorsWrappedUrl(
-              playerUtils.getPlayerHeadshot(p.playerId, p.team, season)
-            )}
-            alt={p.name}
-            className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
-            onError={(e) => {
-              e.target.src = playerUtils.getCorsWrappedUrl(
-                playerUtils.getDefaultHeadshot()
-              );
-            }}
-          />
+          <WithSantaHat playerId={p.playerId} team={p.team} season={season}>
+            <img
+              src={playerUtils.getCorsWrappedUrl(
+                playerUtils.getPlayerHeadshot(p.playerId, p.team, season)
+              )}
+              alt={p.name}
+              className="w-7 h-7 rounded-full object-cover bg-zinc-900 shrink-0"
+              onError={(e) => {
+                e.target.src = playerUtils.getCorsWrappedUrl(
+                  playerUtils.getDefaultHeadshot()
+                );
+              }}
+            />
+          </WithSantaHat>
           <div className="flex-1 min-w-0">
             <div className="text-sm font-bold text-white player-name-truncate">
               {p.name}

@@ -16,6 +16,7 @@ import { ShareableModal } from "components/ui/ShareableModal";
 import { TeamProfileStatsGrid } from "components/teamProfile/TeamProfileStatsGrid";
 import { SimilarTeamsSection } from "components/teamProfile/SimilarTeamsSection";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { apiService } from "lib/api/apiService";
 import { useTheme } from "providers/ThemeContext";
 import { useIsMobile } from "hooks/useIsMobile";
@@ -560,19 +561,25 @@ const RosterCard = ({ player, season, actualTheme, onSelect }) => {
       className="flex flex-col gap-2.5 rounded-[20px] border border-white/10 bg-white/5 p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-white/20 hover:bg-white/10 light:border-slate-200 light:bg-white/60 light:hover:bg-slate-900/5"
     >
       <div className="flex items-center gap-2.5">
-        <img
-          src={playerUtils.getPlayerHeadshot(
-            player.playerId,
-            player.team,
-            season
-          )}
-          alt={player.name}
-          className="h-10 w-10 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
-          style={{
-            "--team-color": playerUtils.getTeamColor(player.team, season),
-          }}
-          onError={(e) => (e.target.src = playerUtils.getDefaultHeadshot())}
-        />
+        <WithSantaHat
+          playerId={player.playerId}
+          team={player.team}
+          season={season}
+        >
+          <img
+            src={playerUtils.getPlayerHeadshot(
+              player.playerId,
+              player.team,
+              season
+            )}
+            alt={player.name}
+            className="h-10 w-10 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
+            style={{
+              "--team-color": playerUtils.getTeamColor(player.team, season),
+            }}
+            onError={(e) => (e.target.src = playerUtils.getDefaultHeadshot())}
+          />
+        </WithSantaHat>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-white light:text-gray-900">
             {player.position} - {player.name}

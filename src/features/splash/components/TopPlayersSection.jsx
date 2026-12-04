@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiService } from "lib/api/apiService";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 import { SectionAnchor } from "features/expansion-draft/components/DraftLeaderboardPreview";
 
@@ -68,7 +69,7 @@ export const TopPlayersSection = ({
                 {idx + 1}
               </span>
               <div
-                className="h-9 w-9 shrink-0 overflow-hidden rounded-full"
+                className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full"
                 style={{ background: teamColor }}
               >
                 <img
@@ -83,6 +84,11 @@ export const TopPlayersSection = ({
                   onError={(e) => {
                     e.target.src = playerUtils.getDefaultHeadshot();
                   }}
+                />
+                <SantaHat
+                  playerId={player.playerId}
+                  team={player.team}
+                  season={player.season}
                 />
               </div>
               <div className="min-w-0 flex-1">

@@ -2,6 +2,7 @@ import { Gauge, Mountain, PieChart, Shield, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getOrdinal } from "utils/ordinal";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import { SHOT_TYPE_SHADES } from "features/players/components/ShotMixStrip";
 import {
   describeWedge,
@@ -386,7 +387,7 @@ const Teammate = ({ index, teammate, shareable }) => {
   const content = (
     <>
       <div
-        className="h-16 w-16 shrink-0 overflow-hidden rounded-full lg:h-20 lg:w-20"
+        className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full lg:h-20 lg:w-20"
         style={{ backgroundColor: subjectTint(index, 18) }}
       >
         <img
@@ -396,6 +397,11 @@ const Teammate = ({ index, teammate, shareable }) => {
           onError={(event) => {
             event.currentTarget.src = playerUtils.getDefaultHeadshot();
           }}
+        />
+        <SantaHat
+          playerId={teammate.playerId}
+          team={teammate.team}
+          season={teammate.season}
         />
       </div>
       <span className="text-sm font-bold leading-tight text-white light:text-gray-900 sm:text-base">

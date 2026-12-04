@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { X, Search, Loader2, Check } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 const POSITION_LABEL = { F: "forward", D: "defenseman" };
 const percentileColor = (pct) => {
@@ -101,25 +102,31 @@ export const PlayerPickerModal = ({
                       : "hover:bg-white/[0.06] light:hover:bg-slate-900/5"
                   }`}
                 >
-                  <img
-                    src={playerUtils.getPlayerHeadshot(
-                      player.playerId,
-                      player.team,
-                      season
-                    )}
-                    alt={player.name}
-                    className="h-9 w-9 shrink-0 rounded-full object-cover"
-                    style={{
-                      backgroundColor: playerUtils.getTeamColor(
+                  <WithSantaHat
+                    playerId={player.playerId}
+                    team={player.team}
+                    season={season}
+                  >
+                    <img
+                      src={playerUtils.getPlayerHeadshot(
+                        player.playerId,
                         player.team,
-                        season,
-                        actualTheme
-                      ),
-                    }}
-                    onError={(event) => {
-                      event.target.src = playerUtils.getDefaultHeadshot();
-                    }}
-                  />
+                        season
+                      )}
+                      alt={player.name}
+                      className="h-9 w-9 shrink-0 rounded-full object-cover"
+                      style={{
+                        backgroundColor: playerUtils.getTeamColor(
+                          player.team,
+                          season,
+                          actualTheme
+                        ),
+                      }}
+                      onError={(event) => {
+                        event.target.src = playerUtils.getDefaultHeadshot();
+                      }}
+                    />
+                  </WithSantaHat>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-semibold text-white light:text-gray-900">
                       {player.name}

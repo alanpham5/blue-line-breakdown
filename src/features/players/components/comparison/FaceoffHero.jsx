@@ -3,6 +3,7 @@ import { AppSelect } from "components/ui/AppSelect";
 import { getArchetypeBadge } from "features/players/components/ArchetypeBadge";
 import { useTheme } from "providers/ThemeContext";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import {
   SubjectMarker,
   compactSeason,
@@ -67,6 +68,11 @@ const ImpactPortrait = ({ index, player, shareable }) => {
           onError={(event) => {
             event.currentTarget.src = playerUtils.getDefaultHeadshot();
           }}
+        />
+        <SantaHat
+          playerId={player.playerId}
+          team={player.team}
+          season={player.season}
         />
       </div>
     </div>

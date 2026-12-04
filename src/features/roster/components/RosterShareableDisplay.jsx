@@ -1,5 +1,6 @@
 import { Users, Shield, Hand } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 const getSeasonName = (s) => `${s}-${(parseInt(s) + 1).toString().slice(-2)}`;
 const percentileFill = (pct) => {
   if (typeof pct !== "number")
@@ -20,24 +21,30 @@ const PlayerChip = ({ player, team, season }) => {
     typeof player.warPercentile === "number" ? player.warPercentile : null;
   return (
     <div className="flex flex-1 items-center gap-2 rounded-2xl border border-white/5 bg-white/[0.03] px-3 py-2">
-      <img
-        src={playerUtils.getCorsWrappedUrl(
-          player.isRookie
-            ? playerUtils.getDefaultHeadshot()
-            : playerUtils.getPlayerHeadshot(
-                player.playerId,
-                player.team || team,
-                season
-              )
-        )}
-        alt={player.name || "Player"}
-        className="h-10 w-10 shrink-0 rounded-full object-cover bg-zinc-900"
-        onError={(e) => {
-          e.target.src = playerUtils.getCorsWrappedUrl(
-            playerUtils.getDefaultHeadshot()
-          );
-        }}
-      />
+      <WithSantaHat
+        playerId={player.playerId}
+        team={player.team || team}
+        season={player.isRookie ? null : season}
+      >
+        <img
+          src={playerUtils.getCorsWrappedUrl(
+            player.isRookie
+              ? playerUtils.getDefaultHeadshot()
+              : playerUtils.getPlayerHeadshot(
+                  player.playerId,
+                  player.team || team,
+                  season
+                )
+          )}
+          alt={player.name || "Player"}
+          className="h-10 w-10 shrink-0 rounded-full object-cover bg-zinc-900"
+          onError={(e) => {
+            e.target.src = playerUtils.getCorsWrappedUrl(
+              playerUtils.getDefaultHeadshot()
+            );
+          }}
+        />
+      </WithSantaHat>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-bold text-white player-name-truncate">
           {player.name || "Unknown"}

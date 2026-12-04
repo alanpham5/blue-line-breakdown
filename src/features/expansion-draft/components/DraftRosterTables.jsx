@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Lock, Shield, Check } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { seasonSpan } from "features/expansion-draft/utils/draftShared";
 
 const Cell = ({ children, strong }) => (
@@ -36,17 +37,23 @@ const SkaterTable = ({ players, season, rosterTeam, isMobile, pickedId, onPick }
           >
             <td className="px-2 py-2">
               <div className="flex items-center gap-2">
-                <img
-                  src={playerUtils.getPlayerHeadshot(p.playerId, rosterTeam, season)}
-                  alt={p.name}
-                  className="h-7 w-7 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
-                  style={{
-                    "--team-color": playerUtils.getTeamColor(rosterTeam, season),
-                  }}
-                  onError={(e) =>
-                    (e.target.src = playerUtils.getDefaultHeadshot())
-                  }
-                />
+                <WithSantaHat
+                  playerId={p.playerId}
+                  team={rosterTeam}
+                  season={season}
+                >
+                  <img
+                    src={playerUtils.getPlayerHeadshot(p.playerId, rosterTeam, season)}
+                    alt={p.name}
+                    className="h-7 w-7 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
+                    style={{
+                      "--team-color": playerUtils.getTeamColor(rosterTeam, season),
+                    }}
+                    onError={(e) =>
+                      (e.target.src = playerUtils.getDefaultHeadshot())
+                    }
+                  />
+                </WithSantaHat>
                 <span className="font-medium text-white light:text-gray-900 truncate max-w-[120px] sm:max-w-full block">
                   {p.name}
                 </span>
@@ -104,17 +111,23 @@ const GoalieTable = ({ players, season, rosterTeam, isMobile, pickedId, onPick }
           >
             <td className="px-2 py-2">
               <div className="flex items-center gap-2">
-                <img
-                  src={playerUtils.getPlayerHeadshot(p.playerId, rosterTeam, season)}
-                  alt={p.name}
-                  className="h-7 w-7 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
-                  style={{
-                    "--team-color": playerUtils.getTeamColor(rosterTeam, season),
-                  }}
-                  onError={(e) =>
-                    (e.target.src = playerUtils.getDefaultHeadshot())
-                  }
-                />
+                <WithSantaHat
+                  playerId={p.playerId}
+                  team={rosterTeam}
+                  season={season}
+                >
+                  <img
+                    src={playerUtils.getPlayerHeadshot(p.playerId, rosterTeam, season)}
+                    alt={p.name}
+                    className="h-7 w-7 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
+                    style={{
+                      "--team-color": playerUtils.getTeamColor(rosterTeam, season),
+                    }}
+                    onError={(e) =>
+                      (e.target.src = playerUtils.getDefaultHeadshot())
+                    }
+                  />
+                </WithSantaHat>
                 <span className="font-medium text-white light:text-gray-900 truncate max-w-[120px] sm:max-w-full block">
                   {p.name}
                 </span>

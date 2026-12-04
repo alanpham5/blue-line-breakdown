@@ -1,6 +1,7 @@
 import { Repeat2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import { useTheme } from "providers/ThemeContext";
 const percentileColors = (pct) => {
   if (typeof pct !== "number")
@@ -56,23 +57,29 @@ export const RosterPlayerCard = ({
       } ${editable ? "ring-1 ring-inset ring-sky-400/20" : ""}`}
     >
       <div className="relative shrink-0">
-        <img
-          src={
-            player.isRookie
-              ? playerUtils.getDefaultHeadshot()
-              : playerUtils.getPlayerHeadshot(
-                  player.playerId,
-                  player.team || team,
-                  season
-                )
-          }
-          alt={player.name || "Player"}
-          className="h-9 w-9 rounded-full object-cover"
-          style={{ backgroundColor: teamColor }}
-          onError={(e) => {
-            e.target.src = playerUtils.getDefaultHeadshot();
-          }}
-        />
+        <WithSantaHat
+          playerId={player.playerId}
+          team={player.team || team}
+          season={player.isRookie ? null : season}
+        >
+          <img
+            src={
+              player.isRookie
+                ? playerUtils.getDefaultHeadshot()
+                : playerUtils.getPlayerHeadshot(
+                    player.playerId,
+                    player.team || team,
+                    season
+                  )
+            }
+            alt={player.name || "Player"}
+            className="h-9 w-9 rounded-full object-cover"
+            style={{ backgroundColor: teamColor }}
+            onError={(e) => {
+              e.target.src = playerUtils.getDefaultHeadshot();
+            }}
+          />
+        </WithSantaHat>
         {swapped && (
           <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-sky-500 text-white shadow">
             <Repeat2 className="h-2.5 w-2.5" />

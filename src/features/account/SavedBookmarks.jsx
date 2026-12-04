@@ -15,6 +15,7 @@ import { useTheme } from "providers/ThemeContext";
 import { ENTITY_TYPES, toggleBookmark } from "lib/firebase/firestore";
 import { bookmarkHref } from "features/account/utils/savedItems";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 export const SavedBookmarks = () => {
   const { user, loading, bookmarks, openAuth } = useAuth();
   const { actualTheme } = useTheme();
@@ -173,14 +174,16 @@ const BookmarkAvatar = ({ bm, actualTheme, fallbackIcon: Icon }) => {
     );
   }
   return (
-    <img
-      src={playerUtils.getPlayerHeadshot(bm.entityId, bm.team, bm.season)}
-      alt=""
-      className="h-9 w-9 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
-      style={{
-        "--team-color": playerUtils.getTeamColor(bm.team, bm.season),
-      }}
-      onError={(e) => (e.target.src = playerUtils.getDefaultHeadshot())}
-    />
+    <WithSantaHat playerId={bm.entityId} team={bm.team} season={bm.season}>
+      <img
+        src={playerUtils.getPlayerHeadshot(bm.entityId, bm.team, bm.season)}
+        alt=""
+        className="h-9 w-9 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
+        style={{
+          "--team-color": playerUtils.getTeamColor(bm.team, bm.season),
+        }}
+        onError={(e) => (e.target.src = playerUtils.getDefaultHeadshot())}
+      />
+    </WithSantaHat>
   );
 };

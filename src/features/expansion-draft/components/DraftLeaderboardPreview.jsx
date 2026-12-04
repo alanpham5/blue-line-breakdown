@@ -6,6 +6,7 @@ import { LeaderboardAnimatedList } from "features/expansion-draft/components/Lea
 import { useDelayedLeaderboardOrder } from "features/expansion-draft/hooks/useDelayedLeaderboardOrder";
 import { useAuth } from "providers/AuthContext";
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 import {
   seasonSpan,
   DRAFT_RESULT_ROUTE,
@@ -152,26 +153,32 @@ export const DraftLeaderboardPreview = ({
                       {(draft.picks || []).length > 0 && (
                         <div className="mt-1.5 flex -space-x-2">
                           {topPicks(draft.picks, 6).map((p) => (
-                            <img
+                            <WithSantaHat
                               key={`${p.team}-${p.playerId}`}
-                              src={playerUtils.getPlayerHeadshot(
-                                p.playerId,
-                                p.team,
-                                draft.season
-                              )}
-                              alt={p.name}
-                              title={`${p.position} - ${p.name}`}
-                              className="h-6 w-6 rounded-full border-2 border-[#0b1220] object-cover bg-[var(--team-color)] light:border-white"
-                              style={{
-                                "--team-color": playerUtils.getTeamColor(
+                              playerId={p.playerId}
+                              team={p.team}
+                              season={draft.season}
+                            >
+                              <img
+                                src={playerUtils.getPlayerHeadshot(
+                                  p.playerId,
                                   p.team,
                                   draft.season
-                                ),
-                              }}
-                              onError={(e) =>
-                                (e.target.src = playerUtils.getDefaultHeadshot())
-                              }
-                            />
+                                )}
+                                alt={p.name}
+                                title={`${p.position} - ${p.name}`}
+                                className="h-6 w-6 rounded-full border-2 border-[#0b1220] object-cover bg-[var(--team-color)] light:border-white"
+                                style={{
+                                  "--team-color": playerUtils.getTeamColor(
+                                    p.team,
+                                    draft.season
+                                  ),
+                                }}
+                                onError={(e) =>
+                                  (e.target.src = playerUtils.getDefaultHeadshot())
+                                }
+                              />
+                            </WithSantaHat>
                           ))}
                         </div>
                       )}

@@ -1,6 +1,7 @@
 import { Ruler, Scale, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import {
   getArchetypeBadge,
   getArchetypeNames,
@@ -35,7 +36,7 @@ export const PlayerHeaderCompact = ({
     >
       <div className="relative flex h-full items-center gap-5">
         <div
-          className="h-36 w-36 shrink-0 overflow-hidden rounded-full"
+          className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full"
           style={{
             background: teamColorGradient,
           }}
@@ -55,6 +56,11 @@ export const PlayerHeaderCompact = ({
                 playerUtils.getDefaultHeadshot()
               );
             }}
+          />
+          <SantaHat
+            playerId={player.playerId}
+            team={player.team}
+            season={headshotSeason}
           />
         </div>
         <div className="min-w-0 flex-1">

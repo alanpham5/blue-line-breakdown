@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { apiService } from "lib/api/apiService";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { GeneralSearch } from "components/search/GeneralSearch";
@@ -313,6 +314,11 @@ export const Splashscreen = ({ enablePageLoadAnimations = true }) => {
                               onError={(e) => {
                                 e.target.src = playerUtils.getDefaultHeadshot();
                               }}
+                            />
+                            <SantaHat
+                              playerId={player.playerId}
+                              team={player.team}
+                              season={player.season}
                             />
                           </div>
 

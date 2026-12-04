@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { playerUtils } from "utils/playerUtils";
+import SantaHat from "components/ui/SantaHat";
 export const SimilarPlayerCard = ({ player, href, onClick, animationKey }) => {
   const [shouldAnimate, setShouldAnimate] = useState(false);
   const prevAnimationKeyRef = useRef(animationKey);
@@ -38,7 +39,7 @@ export const SimilarPlayerCard = ({ player, href, onClick, animationKey }) => {
         className={`relative mb-2 ${isMobile ? "" : "transition-transform duration-300 sm:group-hover:scale-105 group-active:scale-105"}`}
       >
         <div
-          className={`h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full bg-zinc-950/55 transition-all duration-300 backdrop-blur-sm shadow-lg light:bg-slate-700/45 ${isMobile ? "" : "sm:group-hover:shadow-cyan-500/8"}`}
+          className={`relative h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full bg-zinc-950/55 transition-all duration-300 backdrop-blur-sm shadow-lg light:bg-slate-700/45 ${isMobile ? "" : "sm:group-hover:shadow-cyan-500/8"}`}
         >
           <img
             src={playerUtils.getPlayerHeadshot(
@@ -51,6 +52,11 @@ export const SimilarPlayerCard = ({ player, href, onClick, animationKey }) => {
             onError={(e) => {
               e.target.src = playerUtils.getDefaultHeadshot();
             }}
+          />
+          <SantaHat
+            playerId={player.playerId}
+            team={player.team}
+            season={player.firstSeason ? null : player.season}
           />
         </div>
         <div className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-b from-[#ffe57e] to-[#ffd037] text-[10px] font-bold text-[#4f3d00] shadow-[0_4px_10px_rgba(255,208,55,0.18)] sm:-bottom-1 sm:-right-1 sm:h-8 sm:w-8 sm:text-xs">

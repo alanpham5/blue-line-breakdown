@@ -1,4 +1,5 @@
 import { playerUtils } from "utils/playerUtils";
+import { WithSantaHat } from "components/ui/SantaHat";
 
 export const TeamCard = ({
   team,
@@ -36,21 +37,27 @@ export const TeamCard = ({
         <div className="mt-2 w-full">
           {pick ? (
             <div className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2 py-1">
-              <img
-                src={playerUtils.getPlayerHeadshot(
-                  pick.playerId,
-                  team.team,
-                  season
-                )}
-                alt={pick.name}
-                className="h-5 w-5 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
-                style={{
-                  "--team-color": playerUtils.getTeamColor(team.team, season),
-                }}
-                onError={(e) =>
-                  (e.target.src = playerUtils.getDefaultHeadshot())
-                }
-              />
+              <WithSantaHat
+                playerId={pick.playerId}
+                team={team.team}
+                season={season}
+              >
+                <img
+                  src={playerUtils.getPlayerHeadshot(
+                    pick.playerId,
+                    team.team,
+                    season
+                  )}
+                  alt={pick.name}
+                  className="h-5 w-5 shrink-0 rounded-full object-cover bg-[var(--team-color)]"
+                  style={{
+                    "--team-color": playerUtils.getTeamColor(team.team, season),
+                  }}
+                  onError={(e) =>
+                    (e.target.src = playerUtils.getDefaultHeadshot())
+                  }
+                />
+              </WithSantaHat>
               <span className="line-clamp-1 text-[0.65rem] font-semibold text-emerald-300 light:text-emerald-700">
                 {pick.position} - {pick.name}
               </span>
