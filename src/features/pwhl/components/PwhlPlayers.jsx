@@ -313,7 +313,7 @@ export const ComingFromNhl = ({
 const NhlComparableTile = ({ comparable }) => {
   const { actualTheme } = useTheme();
   return (
-    <div className="-mt-6 min-w-0 rounded-3xl bg-violet-500/[0.07] pt-1 light:bg-violet-500/[0.06]">
+    <div className="col-span-2 mt-2 min-w-0 rounded-3xl sm:col-span-1 md:-mt-6 bg-violet-500/[0.07] pt-1 light:bg-violet-500/[0.06]">
       <ComingFromNhl className="pwhl-accent-text h-5 text-[0.625rem] tracking-[0.12em]" />
       <PlayerTile
         player={{
@@ -335,7 +335,7 @@ const NhlComparableTile = ({ comparable }) => {
 };
 
 export const SimilarPlayers = ({ players, career, nhlComparable }) => (
-  <PlayerTileGrid className={nhlComparable ? "pt-3" : ""}>
+  <PlayerTileGrid className={nhlComparable ? "md:pt-3" : ""}>
     {players.map((player) => (
       <PlayerTile
         key={`${player.playerId}-${player.season}`}

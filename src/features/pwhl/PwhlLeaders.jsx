@@ -123,7 +123,7 @@ export const PwhlLeaders = () => {
             {POSITION_PLURALS[position]} Rankings
           </h2>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           <AppSelect
             placeholder="Position"
             value={position}
@@ -150,19 +150,21 @@ export const PwhlLeaders = () => {
               </option>
             ))}
           </AppSelect>
-          <AppSelect
-            placeholder="Team"
-            value={team}
-            onChange={(event) => setParam("team", event.target.value)}
-            className={fieldClassName}
-          >
-            <option value={ALL_TEAMS}>All teams</option>
-            {teams.map((code) => (
-              <option key={code} value={code}>
-                {code}
-              </option>
-            ))}
-          </AppSelect>
+          <div className="col-span-2 sm:col-span-1">
+            <AppSelect
+              placeholder="Team"
+              value={team}
+              onChange={(event) => setParam("team", event.target.value)}
+              className={fieldClassName}
+            >
+              <option value={ALL_TEAMS}>All teams</option>
+              {teams.map((code) => (
+                <option key={code} value={code}>
+                  {code}
+                </option>
+              ))}
+            </AppSelect>
+          </div>
         </div>
       </div>
 

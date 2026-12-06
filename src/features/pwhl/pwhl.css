@@ -143,3 +143,12 @@ html.pwhl .from-emerald-500.bg-gradient-to-l {
 .pwhl-accent-ring {
   box-shadow: 0 0 0 6px var(--pwhl-accent-soft);
 }
+
+.pwhl-sticky-cell {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background:
+    linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)),
+    var(--glass-bg-strong);
+}

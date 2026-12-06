@@ -162,12 +162,13 @@ export const PwhlHome = () => {
       {leaderSeason && (
         <>
           <PwhlPanel
-            title={`Impact Leaders · ${seasonLabel(leaderSeason)}`}
+            title="Impact Leaders"
+            subtitle={`${seasonLabel(leaderSeason)} season`}
             icon={Trophy}
             action={
               <Link
                 to="/pwhl/leaders"
-                className="pwhl-accent-text inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+                className="pwhl-accent-text inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold hover:underline"
               >
                 All leaders <ArrowRight className="h-4 w-4" />
               </Link>
@@ -184,7 +185,11 @@ export const PwhlHome = () => {
               ))}
             </div>
           </PwhlPanel>
-          <PwhlPanel title={`Teams · ${seasonLabel(teamSeason)}`} icon={Shield}>
+          <PwhlPanel
+            title="Teams"
+            subtitle={`${seasonLabel(teamSeason)} season`}
+            icon={Shield}
+          >
             <TeamGrid season={teamSeason} />
           </PwhlPanel>
         </>

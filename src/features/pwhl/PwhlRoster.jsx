@@ -95,6 +95,15 @@ const compare = (column, direction) => (left, right) => {
   return direction === "asc" ? order : -order;
 };
 
+const STICKY_CELL = "pwhl-sticky-cell";
+const FLAT_PANEL =
+  "[&::before]:!opacity-0 ![background:var(--glass-bg-strong)]";
+
+const seasonChoices = (data) =>
+  data.availableSeasons.includes(data.season)
+    ? data.availableSeasons
+    : [data.season, ...data.availableSeasons];
+
 const nameColumn = {
   key: "name",
   label: "Player",
@@ -114,7 +123,7 @@ const SortHeader = ({ column, sort, onSort, align }) => {
             : "descending"
           : "none"
       }
-      className={`py-2 font-semibold ${align === "left" ? "pr-3 text-left" : "pl-3 text-right"}`}
+      className={`py-2 font-semibold ${align === "left" ? `${STICKY_CELL} pr-3 text-left` : "pl-3 text-right"}`}
     >
       <button
         type="button"
@@ -152,7 +161,7 @@ const RosterTable = ({ players, columns, season }) => {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[680px] text-sm">
+      <table className="w-full min-w-max text-sm sm:min-w-[680px]">
         <thead>
           <tr className="text-xs text-gray-400 light:text-gray-500">
             <SortHeader
@@ -177,7 +186,7 @@ const RosterTable = ({ players, columns, season }) => {
               key={player.playerId}
               className="text-gray-200 light:text-gray-700"
             >
-              <td className="py-2 pr-3">
+              <td className={`${STICKY_CELL} py-2 pr-3`}>
                 <Link
                   to={playerPath(player.playerId, season)}
                   className="flex items-center gap-3 font-semibold text-white hover:underline light:text-gray-900"
@@ -185,7 +194,7 @@ const RosterTable = ({ players, columns, season }) => {
                   <Headshot
                     src={player.headshot}
                     name={player.name}
-                    size="h-9 w-9"
+                    size="hidden h-9 w-9 sm:block"
                   />
                   <FitText as="span" className="min-w-0 flex-1">
                     {player.name}
@@ -292,7 +301,7 @@ export const PwhlRoster = () => {
                 }
                 className="app-field w-full px-4 py-2 pr-10 text-sm normal-case tracking-normal text-white light:text-gray-900"
               >
-                {data.availableSeasons.map((value) => (
+                {seasonChoices(data).map((value) => (
                   <option key={value} value={String(value)}>
                     {seasonLabel(value)}
                   </option>
@@ -303,7 +312,11 @@ export const PwhlRoster = () => {
 
           {GROUPS.filter((group) => data[group.key]?.length > 0).map(
             (group) => (
-              <PwhlPanel key={group.key} title={group.title}>
+              <PwhlPanel
+                key={group.key}
+                title={group.title}
+                className={FLAT_PANEL}
+              >
                 <RosterTable
                   players={data[group.key]}
                   columns={group.columns}

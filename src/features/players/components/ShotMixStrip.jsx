@@ -55,10 +55,10 @@ const ShotMixBar = ({ shots, shareable }) => {
 
 const ShotTile = ({ shot, shareable }) => (
   <div
-    className={`min-w-0 rounded-xl border border-white/[0.05] bg-white/[0.025] text-center ${shareable ? "px-2 py-2.5" : "px-1.5 py-1.5 light:border-slate-200 light:bg-white/55"}`}
+    className={`min-w-0 rounded-xl border border-white/[0.05] bg-white/[0.025] text-center ${shareable ? "px-2 py-2.5" : "px-1 py-1.5 light:border-slate-200 light:bg-white/55 sm:px-1.5"}`}
   >
     <div
-      className={`flex items-center justify-center gap-1.5 font-semibold text-gray-200 ${shareable ? "text-base" : "text-[0.7rem] light:text-gray-800"}`}
+      className={`flex items-center justify-center font-semibold ${shareable ? "gap-1.5" : "gap-1 sm:gap-1.5"} text-gray-200 ${shareable ? "text-base" : "text-[0.7rem] light:text-gray-800"}`}
     >
       <span
         className={`shrink-0 rounded-full ${shareable ? "h-2.5 w-2.5" : "h-1.5 w-1.5"}`}

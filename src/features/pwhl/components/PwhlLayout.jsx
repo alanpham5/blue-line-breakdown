@@ -80,6 +80,7 @@ export const PwhlLayout = ({ children }) => {
 
 export const PwhlPanel = ({
   title,
+  subtitle,
   icon: Icon,
   action,
   children,
@@ -90,13 +91,20 @@ export const PwhlPanel = ({
   >
     {(title || action) && (
       <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           {Icon && <Icon className="pwhl-accent-text h-6 w-6 shrink-0" />}
-          <h2 className="text-xl font-extrabold tracking-display text-white light:text-gray-900 sm:text-2xl">
-            {title}
-          </h2>
+          <div className="min-w-0">
+            <h2 className="text-xl font-extrabold tracking-display text-white light:text-gray-900 sm:text-2xl">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs font-medium text-gray-400 light:text-gray-500 sm:text-sm">
+                {subtitle}
+              </p>
+            )}
+          </div>
         </div>
-        {action}
+        {action && <div className="shrink-0">{action}</div>}
       </div>
     )}
     {children}
