@@ -1,3 +1,7 @@
+import {
+  PwhlSpotlightShareColumnEntry,
+  PwhlSpotlightShareRowEntry,
+} from "features/players/components/PwhlSpotlight";
 import { Gauge, Shield, Target, Users } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
 import SantaHat from "components/ui/SantaHat";
@@ -74,7 +78,7 @@ const formatEdgeValue = (key, value) => {
   return numericValue.toFixed(1);
 };
 
-const SimilarPlayersColumn = ({ players, isCareer }) => (
+const SimilarPlayersColumn = ({ players, isCareer, spotlight }) => (
   <div
     className="liquid-glass-strong flex flex-col rounded-[28px] p-5"
     style={{ width: 210, flexShrink: 0 }}
@@ -129,11 +133,12 @@ const SimilarPlayersColumn = ({ players, isCareer }) => (
           </div>
         </div>
       ))}
+      {spotlight && <PwhlSpotlightShareColumnEntry spotlight={spotlight} />}
     </div>
   </div>
 );
 
-const SimilarPlayersRow = ({ players, isCareer }) => (
+const SimilarPlayersRow = ({ players, isCareer, spotlight }) => (
   <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
     <div className="mb-2.5 flex items-center gap-2.5">
       <Users className="h-7 w-7 text-amber-300" />
@@ -141,7 +146,7 @@ const SimilarPlayersRow = ({ players, isCareer }) => (
         {isCareer ? "Most Similar Careers" : "Similar Goalies"}
       </h3>
     </div>
-    <div className="grid grid-cols-5 gap-3">
+    <div className="grid grid-cols-5 items-start gap-3">
       {players.map((similarPlayer) => (
         <div
           key={`${similarPlayer.playerId}-${similarPlayer.season}`}
@@ -185,6 +190,7 @@ const SimilarPlayersRow = ({ players, isCareer }) => (
           </div>
         </div>
       ))}
+      {spotlight && <PwhlSpotlightShareRowEntry spotlight={spotlight} />}
     </div>
   </div>
 );
@@ -202,6 +208,7 @@ export const PlayerProfileShareablePreview = ({
   edgePercentiles,
   similarPlayers,
   shotMap = null,
+  pwhlSpotlight = null,
   isCareer = false,
   impactTrend = [],
   combined = null,
@@ -390,22 +397,26 @@ export const PlayerProfileShareablePreview = ({
 
             {isGoalie && (
               <SimilarPlayersRow
-                players={similarPlayers.slice(0, 5)}
+                players={similarPlayers.slice(0, pwhlSpotlight ? 4 : 5)}
                 isCareer={isCareer}
+                spotlight={pwhlSpotlight}
               />
             )}
           </div>
 
           {!isGoalie && similarPlayers.length > 0 && (
             <SimilarPlayersColumn
-              players={similarPlayers.slice(0, 5)}
+              players={similarPlayers.slice(0, pwhlSpotlight ? 4 : 5)}
               isCareer={isCareer}
+              spotlight={pwhlSpotlight}
             />
           )}
         </div>
 
         <div className="text-center text-2xl font-bold text-white/80">
-          Data from MoneyPuck.com and NHL.com
+          {pwhlSpotlight
+            ? "Data from MoneyPuck.com and NHL.com · PWHL spotlight from thepwhl.com"
+            : "Data from MoneyPuck.com and NHL.com"}
         </div>
       </div>
     </div>

@@ -98,6 +98,25 @@ const GoogleCallback = lazyPage(
   () => import("features/auth/components/GoogleCallback"),
   "GoogleCallback"
 );
+const PwhlHome = lazyPage(() => import("features/pwhl/PwhlHome"), "PwhlHome");
+const PwhlLeaders = lazyPage(
+  () => import("features/pwhl/PwhlLeaders"),
+  "PwhlLeaders"
+);
+const PwhlTeams = lazyPage(() => import("features/pwhl/PwhlHome"), "PwhlTeams");
+const PwhlAbout = lazyPage(
+  () => import("features/pwhl/PwhlAbout"),
+  "PwhlAbout"
+);
+const PwhlPlayer = lazyPage(
+  () => import("features/pwhl/PwhlPlayer"),
+  "PwhlPlayer"
+);
+const PwhlTeam = lazyPage(() => import("features/pwhl/PwhlTeam"), "PwhlTeam");
+const PwhlRoster = lazyPage(
+  () => import("features/pwhl/PwhlRoster"),
+  "PwhlRoster"
+);
 const NotFound = lazyPage(
   () => import("features/not-found/NotFound"),
   "NotFound"
@@ -195,6 +214,19 @@ const App = () => {
                   element={<GoogleCallback />}
                 />
                 <Route path="/loader" element={<Loader />} />
+                <Route path="/pwhl" element={<PwhlHome />} />
+                <Route path="/pwhl/leaders" element={<PwhlLeaders />} />
+                <Route path="/pwhl/teams" element={<PwhlTeams />} />
+                <Route path="/pwhl/about" element={<PwhlAbout />} />
+                <Route path="/pwhl/teams/:team" element={<PwhlTeam />} />
+                <Route
+                  path="/pwhl/teams/:team/roster"
+                  element={<PwhlRoster />}
+                />
+                <Route
+                  path="/pwhl/players/:playerId"
+                  element={<PwhlPlayer />}
+                />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

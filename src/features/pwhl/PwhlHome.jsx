@@ -1,0 +1,222 @@
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, Loader2, Shield, Trophy } from "lucide-react";
+import { AppSelect } from "components/ui/AppSelect";
+import { pwhlApi } from "features/pwhl/api";
+import {
+  POSITION_PLURALS,
+  hideBrokenImage,
+  percent,
+  playerPath,
+  seasonLabel,
+  teamPath,
+} from "features/pwhl/format";
+import {
+  PwhlLayout,
+  PwhlMessage,
+  PwhlPanel,
+} from "features/pwhl/components/PwhlLayout";
+import { PwhlSearch } from "features/pwhl/components/PwhlSearch";
+import { Headshot } from "features/pwhl/components/PwhlPlayers";
+import { FitText } from "features/pwhl/components/FitText";
+
+const POSITIONS = ["F", "D", "G"];
+
+const useLoad = (load, deps) => {
+  const [state, setState] = useState({ data: null, error: "", loading: true });
+  useEffect(() => {
+    let cancelled = false;
+    setState((previous) => ({ ...previous, loading: true, error: "" }));
+    load()
+      .then(
+        (data) => !cancelled && setState({ data, error: "", loading: false })
+      )
+      .catch(
+        (error) =>
+          !cancelled &&
+          setState({ data: null, error: error.message, loading: false })
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, deps);
+  return state;
+};
+
+const Spinner = () => (
+  <div className="flex justify-center py-10">
+    <Loader2 className="pwhl-accent-text h-8 w-8 animate-spin" />
+  </div>
+);
+
+const SeasonSelect = ({ seasons, value, onChange }) => (
+  <div className="w-36">
+    <AppSelect
+      placeholder="Season"
+      value={value ? String(value) : ""}
+      onChange={(event) => onChange(event.target.value)}
+      className="app-field w-full px-4 py-2 pr-10 text-sm normal-case tracking-normal text-white light:text-gray-900"
+    >
+      {seasons.map((season) => (
+        <option key={season} value={String(season)}>
+          {seasonLabel(season)}
+        </option>
+      ))}
+    </AppSelect>
+  </div>
+);
+
+const LeaderRow = ({ player, rank }) => (
+  <Link
+    to={playerPath(player.playerId, player.season)}
+    className="flex items-center gap-3 rounded-2xl px-2 py-2 transition hover:bg-white/[0.05] light:hover:bg-slate-900/[0.04]"
+  >
+    <span className="w-5 text-right text-sm font-bold text-gray-500">
+      {rank}
+    </span>
+    <Headshot src={player.headshot} name={player.name} size="h-10 w-10" />
+    <div className="min-w-0 flex-1">
+      <FitText className="font-semibold text-white light:text-gray-900">
+        {player.name}
+      </FitText>
+      <div className="text-xs text-gray-400 light:text-gray-500">
+        {player.team} · {player.gamesPlayed} GP
+      </div>
+    </div>
+    <span className="pwhl-accent-text text-lg font-extrabold tabular-nums">
+      {percent(player.impactPercentile)}
+    </span>
+  </Link>
+);
+
+const LeaderColumn = ({ position, season, limit }) => {
+  const { data, error, loading } = useLoad(
+    () => pwhlApi.leaderboard(position, season),
+    [position, season]
+  );
+  if (loading && !data) return <Spinner />;
+  if (error) return <p className="text-sm text-rose-300">{error}</p>;
+  return (
+    <div>
+      <h3 className="mb-2 px-2 text-xs font-bold uppercase tracking-[0.14em] text-gray-400 light:text-gray-500">
+        {POSITION_PLURALS[position]}
+      </h3>
+      {data.players.slice(0, limit).map((player, index) => (
+        <LeaderRow key={player.playerId} player={player} rank={index + 1} />
+      ))}
+    </div>
+  );
+};
+
+const TeamGrid = ({ season }) => {
+  const { data, error, loading } = useLoad(
+    () => pwhlApi.teams(season),
+    [season]
+  );
+  if (loading && !data) return <Spinner />;
+  if (error) return <p className="text-sm text-rose-300">{error}</p>;
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {data.teamResults.map((team) => (
+        <Link
+          key={team.team}
+          to={teamPath(team.team, data.season)}
+          className="flex flex-col items-center gap-2 rounded-3xl px-3 py-4 text-center transition hover:-translate-y-1 hover:bg-white/[0.05] light:hover:bg-slate-900/[0.04]"
+        >
+          <img
+            src={team.logo}
+            alt={team.name}
+            onError={hideBrokenImage}
+            className="h-16 w-16 object-contain"
+          />
+          <span className="text-sm font-semibold text-white light:text-gray-900">
+            {team.name}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+};
+
+const useDefaultSeason = () => {
+  const leaders = useLoad(() => pwhlApi.leaderboard("F"), []);
+  const seasons = useLoad(() => pwhlApi.teamSeasons(), []);
+  return {
+    leaderSeason: leaders.data?.season,
+    leaderSeasons: leaders.data?.availableSeasons || [],
+    teamSeasons: seasons.data?.seasons || [],
+    error: leaders.error || seasons.error,
+  };
+};
+
+export const PwhlHome = () => {
+  const { leaderSeason, teamSeasons, error } = useDefaultSeason();
+  const teamSeason = teamSeasons[0] || leaderSeason;
+  useEffect(() => {
+    document.title = "PWHL | Blue Line Breakdown";
+  }, []);
+  return (
+    <PwhlLayout>
+      <PwhlSearch />
+      {error && <PwhlMessage tone="error">{error}</PwhlMessage>}
+      {leaderSeason && (
+        <>
+          <PwhlPanel
+            title={`Impact Leaders · ${seasonLabel(leaderSeason)}`}
+            icon={Trophy}
+            action={
+              <Link
+                to="/pwhl/leaders"
+                className="pwhl-accent-text inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+              >
+                All leaders <ArrowRight className="h-4 w-4" />
+              </Link>
+            }
+          >
+            <div className="grid gap-4 md:grid-cols-3">
+              {POSITIONS.map((position) => (
+                <LeaderColumn
+                  key={position}
+                  position={position}
+                  season={leaderSeason}
+                  limit={5}
+                />
+              ))}
+            </div>
+          </PwhlPanel>
+          <PwhlPanel title={`Teams · ${seasonLabel(teamSeason)}`} icon={Shield}>
+            <TeamGrid season={teamSeason} />
+          </PwhlPanel>
+        </>
+      )}
+    </PwhlLayout>
+  );
+};
+
+export const PwhlTeams = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { leaderSeason, teamSeasons } = useDefaultSeason();
+  const season = searchParams.get("season") || teamSeasons[0] || leaderSeason;
+  useEffect(() => {
+    document.title = "PWHL Teams | Blue Line Breakdown";
+  }, []);
+  return (
+    <PwhlLayout>
+      <PwhlPanel
+        title="Teams"
+        icon={Shield}
+        action={
+          teamSeasons.length > 0 && (
+            <SeasonSelect
+              seasons={teamSeasons}
+              value={season}
+              onChange={(value) => setSearchParams({ season: value })}
+            />
+          )
+        }
+      >
+        {season ? <TeamGrid season={season} /> : <Spinner />}
+      </PwhlPanel>
+    </PwhlLayout>
+  );
+};

@@ -25,6 +25,8 @@ import { PlayerProfileShareablePreview } from "features/players/components/share
 import { PlayerComparisonShareablePreview } from "features/players/components/shareable/PlayerComparisonShareablePreview";
 import { PlayerComparison } from "features/players/components/PlayerComparison";
 import { useComparison } from "features/players/hooks/useComparison";
+import { PWHL_SPOTLIGHT_MIN_IMPACT } from "features/players/components/PwhlSpotlight";
+import { pwhlApi } from "features/pwhl/api";
 
 const CAREER_OPTION = "career";
 
@@ -58,7 +60,14 @@ export const PlayersV2 = () => {
   const [loading, setLoading] = useState(Boolean(playerId));
   const [error, setError] = useState("");
   const [showShareableModal, setShowShareableModal] = useState(false);
-  const [goalieShotMap, setGoalieShotMap] = useState(null);
+  const [loadedSpotlight, setLoadedSpotlight] = useState({
+    key: null,
+    spotlight: null,
+  });
+  const [loadedShotMap, setLoadedShotMap] = useState({
+    key: null,
+    shotMap: null,
+  });
   const comparison = useComparison({ searchParams, setSearchParams });
   const compareMode = comparison.enabled;
   const compareEntries = comparison.entries;
@@ -153,22 +162,59 @@ export const PlayersV2 = () => {
   const shotMapSeason =
     isGoalie && !isCareer ? (playerData?.player?.season ?? null) : null;
 
+  const shotMapKey =
+    playerId && shotMapSeason != null ? `${playerId}-${shotMapSeason}` : null;
+  const goalieShotMap =
+    shotMapKey && loadedShotMap.key === shotMapKey
+      ? loadedShotMap.shotMap
+      : null;
+  const goalieShotMapPending =
+    shotMapKey !== null && loadedShotMap.key !== shotMapKey;
+
   useEffect(() => {
-    setGoalieShotMap(null);
-    if (!playerId || shotMapSeason == null) return undefined;
+    if (!shotMapKey) return undefined;
     let cancelled = false;
+    const store = (shotMap) => {
+      if (!cancelled) setLoadedShotMap({ key: shotMapKey, shotMap });
+    };
     apiService
       .fetchGoalieShotMap(playerId, shotMapSeason)
-      .then((shotMap) => {
-        if (!cancelled) setGoalieShotMap(shotMap);
-      })
-      .catch(() => {
-        if (!cancelled) setGoalieShotMap(null);
-      });
+      .then(store)
+      .catch(() => store(null));
     return () => {
       cancelled = true;
     };
-  }, [playerId, shotMapSeason]);
+  }, [playerId, shotMapSeason, shotMapKey]);
+
+  const spotlightPlayerId = playerData?.player?.playerId;
+  const spotlightSeason = playerData?.player?.season ?? null;
+  const wantsSpotlight =
+    Boolean(playerData) &&
+    !playerData.isCareer &&
+    spotlightSeason !== null &&
+    Number(playerData.player.warPercentile) > PWHL_SPOTLIGHT_MIN_IMPACT;
+  const spotlightKey = wantsSpotlight
+    ? `${spotlightPlayerId}-${spotlightSeason}`
+    : null;
+  const pwhlSpotlight =
+    spotlightKey && loadedSpotlight.key === spotlightKey
+      ? loadedSpotlight.spotlight
+      : null;
+
+  useEffect(() => {
+    if (!spotlightKey) return undefined;
+    let cancelled = false;
+    const store = (spotlight) => {
+      if (!cancelled) setLoadedSpotlight({ key: spotlightKey, spotlight });
+    };
+    pwhlApi
+      .spotlight(spotlightPlayerId, spotlightSeason)
+      .then((body) => store(body.spotlight || null))
+      .catch(() => store(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [spotlightKey, spotlightPlayerId, spotlightSeason]);
 
   useEffect(
     () => () => {
@@ -474,6 +520,7 @@ export const PlayersV2 = () => {
                       <PlayerTendenciesCard
                         tendencies={playerData.tendencies}
                         shotMap={goalieShotMap}
+                        shotMapPending={goalieShotMapPending}
                         bar
                       />
                     </div>
@@ -521,6 +568,7 @@ export const PlayersV2 = () => {
                         : "Most Similar Careers"
                     }
                     tooltipTitle="Career Similarity"
+                    spotlight={pwhlSpotlight}
                     tooltipText="Careers are compared through the same age: this player's seasons so far against every other player's seasons up to that age, on ice-time-weighted playing style and impact, plus peak impact, longevity and per-game production, against the same position. Players must have played at that age and have data from about the same starting age."
                   />
                   <CareerSeasonsTable
@@ -544,6 +592,7 @@ export const PlayersV2 = () => {
                     playerHref={similarSeasonHref}
                     onPlayerClick={scrollToTop}
                     filterYear={similarSeason}
+                    spotlight={pwhlSpotlight}
                     onFilterYearChange={(value) =>
                       updateParam("similarSeason", value)
                     }
@@ -595,6 +644,7 @@ export const PlayersV2 = () => {
                   : playerData.similarPlayers) || []
               }
               shotMap={goalieShotMap}
+              pwhlSpotlight={pwhlSpotlight}
             />
           )
         )}

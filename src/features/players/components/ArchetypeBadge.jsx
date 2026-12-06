@@ -54,12 +54,12 @@ const archetypeBadges = {
   Quarterback: {
     icon: Share2,
     definition:
-      "A puck-moving defenseman who directs the offense and creates opportunities for teammates.",
+      "A puck-moving defender who directs the offense and creates opportunities for teammates.",
   },
   "Big Shot": {
     icon: Bomb,
     definition:
-      "A defenseman with a dangerous shot who can score from the blue line or jump into the attack.",
+      "A defender with a dangerous shot who can score from the blue line or jump into the attack.",
   },
   "Stay at Home": {
     icon: Home,

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Users, Filter, Info } from "lucide-react";
 import { SimilarPlayerCard } from "features/players/components/SimilarPlayerCard";
+import { PwhlSpotlightCard } from "features/players/components/PwhlSpotlight";
 import { AppSelect } from "components/ui/AppSelect";
 import { playerUtils } from "utils/playerUtils";
 import { Tooltip } from "components/ui/Tooltip";
@@ -18,7 +19,9 @@ export const SimilarPlayersSection = ({
   title = "Most Similar Players",
   tooltipTitle = "Player Similarity",
   tooltipText = SEASON_SIMILARITY_TEXT,
+  spotlight = null,
 }) => {
+  const shownPlayers = spotlight ? players.slice(0, -1) : players;
   const sharedFieldClassName =
     "app-field px-4 py-3.5 pr-10 text-base text-white light:text-gray-900";
   const [animationKey, setAnimationKey] = useState(0);
@@ -96,8 +99,12 @@ export const SimilarPlayersSection = ({
           </div>
         )}
       </div>
-      <div className="grid grid-cols-3 gap-2 sm:gap-3 md:flex md:flex-wrap md:justify-center md:gap-4">
-        {players.map((player, idx) => (
+      <div
+        className={`grid grid-cols-3 gap-2 sm:gap-3 md:flex md:flex-wrap md:justify-center md:gap-4 ${
+          spotlight ? "gap-y-10 sm:gap-y-10 md:gap-y-10" : ""
+        }`}
+      >
+        {shownPlayers.map((player) => (
           <div
             key={`${player.playerId}-${player.season}`}
             className="md:w-[calc((90%-4rem)/5)]"
@@ -110,6 +117,11 @@ export const SimilarPlayersSection = ({
             />
           </div>
         ))}
+        {spotlight && (
+          <div className="md:w-[calc((90%-4rem)/5)]">
+            <PwhlSpotlightCard spotlight={spotlight} />
+          </div>
+        )}
       </div>
     </div>
   );

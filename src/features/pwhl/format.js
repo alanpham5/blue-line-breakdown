@@ -1,0 +1,29 @@
+export const POSITION_LABELS = { F: "Forward", D: "Defender", G: "Goalie" };
+export const POSITION_PLURALS = { F: "Forwards", D: "Defenders", G: "Goalies" };
+
+export const seasonLabel = (season) =>
+  `${season}-${String(Number(season) + 1).slice(-2)}`;
+
+export const careerSpanLabel = (firstSeason, lastSeason) =>
+  Number(firstSeason) === Number(lastSeason)
+    ? seasonLabel(firstSeason)
+    : `${firstSeason}-${String(Number(lastSeason) + 1).slice(-2)}`;
+
+export const playerPath = (playerId, season) =>
+  `/pwhl/players/${playerId}${season ? `?season=${season}` : ""}`;
+
+export const teamPath = (team, season) =>
+  `/pwhl/teams/${team}${season ? `?season=${season}` : ""}`;
+
+export const rosterPath = (team, season) =>
+  `/pwhl/teams/${team}/roster${season ? `?season=${season}` : ""}`;
+
+export const percent = (value) =>
+  value === null || value === undefined ? "–" : Math.round(value);
+
+export const hideBrokenImage = (event) => {
+  event.currentTarget.style.visibility = "hidden";
+};
+
+export const shortSeasonLabel = (season) =>
+  `${String(season).slice(-2)}-${String(Number(season) + 1).slice(-2)}`;

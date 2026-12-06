@@ -7,7 +7,6 @@ import { useTheme } from "providers/ThemeContext";
 import { useIsMobile } from "hooks/useIsMobile";
 import {
   metricGroupsForPosition,
-  metricKeysForPosition,
   formatHeight,
   formatMetricCell,
   formatPercentile,
@@ -36,7 +35,38 @@ const compareValues = (a, b, dir) => {
   return dir === "asc" ? a - b : b - a;
 };
 
-const SortButton = ({ label, title, sortKey, sort, onSort }) => {
+const NHL_ACCENT = "text-[#7ee340] light:text-[#2e6e14]";
+
+const nhlProfilePath = (player) =>
+  playerUtils.playerProfilePath(player.playerId, player.season);
+
+const NhlAvatar = ({ player, teamColor }) => (
+  <div
+    className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full"
+    style={{ background: teamColor }}
+  >
+    <img
+      src={playerUtils.getPlayerHeadshot(
+        player.playerId,
+        player.team,
+        player.season
+      )}
+      alt=""
+      className="h-full w-full object-cover"
+      loading="lazy"
+      onError={(e) => {
+        e.target.src = playerUtils.getDefaultHeadshot();
+      }}
+    />
+    <SantaHat
+      playerId={player.playerId}
+      team={player.team}
+      season={player.season}
+    />
+  </div>
+);
+
+const SortButton = ({ label, title, sortKey, sort, onSort, accent }) => {
   const active = sort.key === sortKey;
   const Icon = !active
     ? ChevronsUpDown
@@ -48,7 +78,7 @@ const SortButton = ({ label, title, sortKey, sort, onSort }) => {
       type="button"
       onClick={() => onSort(sortKey)}
       title={title || label}
-      className={`inline-flex items-center gap-1 transition-colors ${active ? "text-[#7ee340] light:text-[#2e6e14]" : "text-gray-300 hover:text-white light:text-slate-600 light:hover:text-slate-900"}`}
+      className={`inline-flex items-center gap-1 transition-colors ${active ? accent : "text-gray-300 hover:text-white light:text-slate-600 light:hover:text-slate-900"}`}
     >
       <span className="whitespace-nowrap">{label}</span>
       <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -62,16 +92,23 @@ const SortHeader = ({ className = "", ...button }) => (
   </th>
 );
 
-export const PlayerTable = ({ players, position }) => {
+export const PlayerTable = ({
+  players,
+  position,
+  metricGroups = metricGroupsForPosition(position),
+  playerHref = nhlProfilePath,
+  Avatar = NhlAvatar,
+  showWeight = true,
+  showShiftValue = position !== "G",
+  accent = NHL_ACCENT,
+}) => {
   const navigate = useNavigate();
   const { actualTheme } = useTheme();
   const isMobile = useIsMobile();
   const [sort, setSort] = useState({ key: "leaguePercentile", dir: "desc" });
   const [page, setPage] = useState(0);
 
-  const metricGroups = metricGroupsForPosition(position);
-  const metricKeys = metricKeysForPosition(position);
-  const showShiftValue = position !== "G";
+  const metricKeys = metricGroups.flatMap((group) => group.keys);
 
   const sortedPlayers = useMemo(() => {
     const getValue = (player) =>
@@ -143,25 +180,31 @@ export const PlayerTable = ({ players, position }) => {
                 sortKey="height"
                 sort={sort}
                 onSort={handleSort}
+                accent={accent}
               />
-              <SortHeader
-                label="Wt"
-                sortKey="weight"
-                sort={sort}
-                onSort={handleSort}
-              />
+              {showWeight && (
+                <SortHeader
+                  label="Wt"
+                  sortKey="weight"
+                  sort={sort}
+                  onSort={handleSort}
+                  accent={accent}
+                />
+              )}
               <SortHeader
                 label="GP"
                 title="Games Played"
                 sortKey="gamesPlayed"
                 sort={sort}
                 onSort={handleSort}
+                accent={accent}
               />
               <SortHeader
                 label="Impact"
                 sortKey="leaguePercentile"
                 sort={sort}
                 onSort={handleSort}
+                accent={accent}
               />
               {showShiftValue && (
                 <SortHeader
@@ -170,6 +213,7 @@ export const PlayerTable = ({ players, position }) => {
                   sortKey="shiftValueAdded"
                   sort={sort}
                   onSort={handleSort}
+                  accent={accent}
                 />
               )}
               {metricGroups.flatMap((group) =>
@@ -181,6 +225,7 @@ export const PlayerTable = ({ players, position }) => {
                     sortKey={key}
                     sort={sort}
                     onSort={handleSort}
+                    accent={accent}
                     className={`min-w-[3.5rem] ${groupHeaderColor(group.type)}`}
                   />
                 ))
@@ -194,10 +239,7 @@ export const PlayerTable = ({ players, position }) => {
                 player.season,
                 actualTheme
               );
-              const href = playerUtils.playerProfilePath(
-                player.playerId,
-                player.season
-              );
+              const href = playerHref(player);
               return (
                 <tr
                   key={`${player.playerId}-${player.season}`}
@@ -211,29 +253,7 @@ export const PlayerTable = ({ players, position }) => {
                         {safePage * PAGE_SIZE + idx + 1}
                       </span>
                       {!isMobile && (
-                        <div
-                          className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full"
-                          style={{ background: teamColor }}
-                        >
-                          <img
-                            src={playerUtils.getPlayerHeadshot(
-                              player.playerId,
-                              player.team,
-                              player.season
-                            )}
-                            alt=""
-                            className="h-full w-full object-cover"
-                            loading="lazy"
-                            onError={(e) => {
-                              e.target.src = playerUtils.getDefaultHeadshot();
-                            }}
-                          />
-                          <SantaHat
-                            playerId={player.playerId}
-                            team={player.team}
-                            season={player.season}
-                          />
-                        </div>
+                        <Avatar player={player} teamColor={teamColor} />
                       )}
                       <Link
                         to={href}
@@ -252,9 +272,11 @@ export const PlayerTable = ({ players, position }) => {
                   <td className="px-2 py-2 text-right text-gray-300 light:text-slate-600">
                     {formatHeight(player.height)}
                   </td>
-                  <td className="px-2 py-2 text-right text-gray-300 light:text-slate-600">
-                    {player.weight == null ? "-" : player.weight}
-                  </td>
+                  {showWeight && (
+                    <td className="px-2 py-2 text-right text-gray-300 light:text-slate-600">
+                      {player.weight == null ? "-" : player.weight}
+                    </td>
+                  )}
                   <td className="px-2 py-2 text-right text-gray-300 light:text-slate-600">
                     {player.gamesPlayed == null ? "-" : player.gamesPlayed}
                   </td>

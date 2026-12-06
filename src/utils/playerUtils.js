@@ -821,7 +821,7 @@ export const playerUtils = {
   },
   formatCareerSpan(firstSeason, lastSeason) {
     if (firstSeason === lastSeason) return this.formatSeason(firstSeason);
-    return `${firstSeason}–${Number(lastSeason) + 1}`;
+    return `${firstSeason}-${String(Number(lastSeason) + 1).slice(-2)}`;
   },
   formatSeason(year) {
     const yearNum = parseInt(year);

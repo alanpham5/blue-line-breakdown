@@ -1,0 +1,145 @@
+html.pwhl {
+  --btn-accent: #a78bfa;
+  --btn-accent-hover: #b9a2fc;
+  --btn-accent-active: #8b5cf6;
+  --btn-accent-text: #1c0a3d;
+  --pwhl-accent: #a78bfa;
+  --pwhl-accent-strong: #8b5cf6;
+  --pwhl-accent-soft: rgba(167, 139, 250, 0.14);
+  --control-border-focus: rgba(167, 139, 250, 0.28);
+  --control-focus-ring: rgba(167, 139, 250, 0.16);
+}
+
+html.pwhl.light {
+  --btn-accent: #6d28d9;
+  --btn-accent-hover: #7c3aed;
+  --btn-accent-active: #5b21b6;
+  --btn-accent-text: #ffffff;
+  --pwhl-accent: #6d28d9;
+  --pwhl-accent-strong: #5b21b6;
+  --pwhl-accent-soft: rgba(109, 40, 217, 0.1);
+}
+
+html.pwhl .ice-background,
+html.pwhl:not(.light) .ice-background {
+  background:
+    radial-gradient(
+      circle at 18% 0%,
+      rgba(139, 92, 246, 0.16) 0%,
+      rgba(139, 92, 246, 0) 28%
+    ),
+    radial-gradient(
+      circle at 92% 16%,
+      rgba(192, 132, 252, 0.08) 0%,
+      rgba(192, 132, 252, 0) 24%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(99, 102, 241, 0.06) 0%,
+      rgba(99, 102, 241, 0) 26%
+    ),
+    linear-gradient(180deg, #030208 0%, #07060c 42%, #0b0a10 100%);
+}
+
+html.pwhl.light .ice-background {
+  background:
+    radial-gradient(
+      circle at 12% 0%,
+      rgba(139, 92, 246, 0.09) 0%,
+      rgba(139, 92, 246, 0) 30%
+    ),
+    radial-gradient(
+      circle at 88% 16%,
+      rgba(192, 132, 252, 0.06) 0%,
+      rgba(192, 132, 252, 0) 24%
+    ),
+    linear-gradient(180deg, #fbf9ff 0%, #f6f3fb 42%, #f1edf7 100%);
+}
+
+html.pwhl [class*="text-[#7dcb48]"],
+html.pwhl .text-lime-400,
+html.pwhl .text-emerald-300,
+html.pwhl .text-emerald-400 {
+  color: var(--pwhl-accent) !important;
+}
+
+html.pwhl .text-emerald-200 {
+  color: #ddd6fe !important;
+}
+
+html.pwhl.light [class*="light:text-lime-600"],
+html.pwhl.light [class*="light:text-emerald-600"],
+html.pwhl.light [class*="light:text-emerald-700"],
+html.pwhl.light [class*="light:text-emerald-800"] {
+  color: var(--pwhl-accent) !important;
+}
+
+html.pwhl.light [class*="light:bg-emerald-100"] {
+  background-color: #ede9fe !important;
+}
+
+html.pwhl [class*="stroke-[#7dcb48]"],
+html.pwhl [stroke="#7dcb48"],
+html.pwhl [stroke="#84cc16"] {
+  stroke: var(--pwhl-accent) !important;
+}
+
+html.pwhl [fill="#7dcb48"],
+html.pwhl [class*="fill-[#7dcb48]"] circle:hover {
+  fill: var(--pwhl-accent) !important;
+}
+
+html.pwhl [class*="bg-[rgba(6,78,59"] {
+  background-color: rgba(46, 16, 101, 0.85) !important;
+}
+
+html.pwhl.light [class*="bg-[rgba(6,78,59"] {
+  background-color: #e2e8f0 !important;
+}
+
+html.pwhl .from-emerald-500.bg-gradient-to-r {
+  background-image: linear-gradient(to right, #8b5cf6, #c084fc) !important;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.22) !important;
+}
+
+html.pwhl .from-emerald-500.bg-gradient-to-l {
+  background-image: linear-gradient(to left, #8b5cf6, #c084fc) !important;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.22) !important;
+}
+
+.pwhl-nav-link {
+  display: inline-flex;
+  min-width: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 200ms;
+}
+
+@media (min-width: 640px) {
+  .pwhl-nav-link {
+    min-width: 5.5rem;
+    padding: 0.625rem 1rem;
+  }
+}
+
+.pwhl-nav-link.active {
+  background: var(--pwhl-accent-soft);
+  color: var(--pwhl-accent);
+}
+
+.pwhl-accent-text {
+  color: var(--pwhl-accent);
+}
+
+.pwhl-accent-bg {
+  background: var(--btn-accent);
+  color: var(--btn-accent-text);
+}
+
+.pwhl-accent-ring {
+  box-shadow: 0 0 0 6px var(--pwhl-accent-soft);
+}

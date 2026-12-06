@@ -64,3 +64,38 @@ export const layoutWedges = (tendencies) => {
     return wedge;
   });
 };
+
+export const describeRingSegment = (
+  outerRadius,
+  innerRadius,
+  startAngle,
+  endAngle
+) => {
+  const end = Math.min(endAngle, startAngle + 359.99);
+  const largeArc = end - startAngle > 180 ? 1 : 0;
+  const outerStart = polarPoint(outerRadius, startAngle);
+  const outerEnd = polarPoint(outerRadius, end);
+  const innerEnd = polarPoint(innerRadius, end);
+  const innerStart = polarPoint(innerRadius, startAngle);
+  return [
+    `M ${outerStart.x} ${outerStart.y}`,
+    `A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${outerEnd.x} ${outerEnd.y}`,
+    `L ${innerEnd.x} ${innerEnd.y}`,
+    `A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${innerStart.x} ${innerStart.y}`,
+    "Z",
+  ].join(" ");
+};
+
+export const layoutRing = (shares, gapDegrees) => {
+  const gap = shares.filter((share) => share > 0).length > 1 ? gapDegrees : 0;
+  let angle = 0;
+  return shares.map((share) => {
+    const sweep = (share / 100) * 360;
+    const segment = {
+      startAngle: angle + gap / 2,
+      endAngle: angle + sweep - gap / 2,
+    };
+    angle += sweep;
+    return segment;
+  });
+};

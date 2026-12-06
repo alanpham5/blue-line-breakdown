@@ -4,7 +4,9 @@ import { Tooltip } from "components/ui/Tooltip";
 import { GoalieSaveHeatmap } from "features/players/components/GoalieSaveHeatmap";
 import { ShotMixStrip } from "features/players/components/ShotMixStrip";
 import {
+  describeRingSegment,
   describeWedge,
+  layoutRing,
   layoutWedges,
 } from "features/players/components/tendencyChart";
 import { getOrdinal } from "utils/ordinal";
@@ -91,6 +93,101 @@ const TendencyShareBar = ({ tendencies, totalActions, shareable }) => (
   </div>
 );
 
+const DONUT_OUTER_RADIUS = 100;
+const DONUT_INNER_RADIUS = 68;
+const DONUT_GAP_DEGREES = 2.5;
+
+const DonutCenterValue = ({ tendency, share, shareable }) => (
+  <div className="flex flex-col items-center leading-none">
+    <span
+      className={`${shareable ? "text-[1.9rem]" : "text-[1.4rem]"} font-bold tabular-nums`}
+      style={{ color: tendency.colors.middle }}
+      data-export-nudge={shareable ? 6 : undefined}
+    >
+      {Math.round(share)}%
+    </span>
+    <span
+      className={`${shareable ? "mt-1 text-[0.8rem]" : "mt-0.5 text-[0.6rem]"} font-semibold uppercase tracking-[0.08em] text-gray-400 light:text-gray-500`}
+      data-export-nudge={shareable ? 3 : undefined}
+    >
+      {tendency.label}
+    </span>
+  </div>
+);
+
+const TendencyShareDonut = ({ tendencies, totalActions, shareable }) => {
+  const shares = tendencies.map((tendency) =>
+    eventShare(tendency, totalActions, tendencies.length)
+  );
+  const segments = layoutRing(shares, DONUT_GAP_DEGREES);
+  return (
+    <div
+      className={`relative mx-auto aspect-square w-full ${shareable ? "max-w-[250px]" : "max-w-[190px]"}`}
+    >
+      <svg
+        className="h-full w-full overflow-visible drop-shadow-[0_18px_28px_rgba(0,0,0,0.24)]"
+        viewBox="0 0 220 220"
+        role="img"
+        aria-label={tendencies
+          .map(
+            (tendency, index) =>
+              `${tendency.label}: ${Math.round(shares[index])}% of events, ${getOrdinal(tendency.percentile)} league percentile`
+          )
+          .join(". ")}
+      >
+        <defs>
+          {tendencies.map((tendency) => (
+            <linearGradient
+              key={tendency.gradientId}
+              id={`donut-${tendency.gradientId}`}
+              x1="12%"
+              y1="5%"
+              x2="88%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor={tendency.colors.start} />
+              <stop offset="52%" stopColor={tendency.colors.middle} />
+              <stop offset="100%" stopColor={tendency.colors.end} />
+            </linearGradient>
+          ))}
+        </defs>
+        <circle
+          cx="110"
+          cy="110"
+          r={(DONUT_OUTER_RADIUS + DONUT_INNER_RADIUS) / 2}
+          fill="none"
+          strokeWidth={DONUT_OUTER_RADIUS - DONUT_INNER_RADIUS}
+          className="stroke-white/[0.06] light:stroke-slate-200"
+        />
+        {tendencies.map((tendency, index) =>
+          segments[index].endAngle > segments[index].startAngle ? (
+            <path
+              key={tendency.label}
+              d={describeRingSegment(
+                DONUT_OUTER_RADIUS,
+                DONUT_INNER_RADIUS,
+                segments[index].startAngle,
+                segments[index].endAngle
+              )}
+              fill={`url(#donut-${tendency.gradientId})`}
+            />
+          ) : null
+        )}
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+        {tendencies.map((tendency, index) => (
+          <DonutCenterValue
+            key={tendency.label}
+            tendency={tendency}
+            share={shares[index]}
+            shareable={shareable}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const TendencyPercentileChips = ({ tendencies, shareable }) => (
   <div className="grid grid-cols-2 gap-2">
     {tendencies.map((tendency) => (
@@ -130,12 +227,15 @@ export const PlayerTendenciesCard = ({
   forceDark = false,
   shareable = false,
   shotMap = null,
+  shotMapPending = false,
   bar = false,
   compact = false,
   shotMix = null,
+  wide = false,
 }) => {
   const [shootLinked, setShootLinked] = useState(false);
   const isBar = bar || Boolean(shotMap);
+  const isDonut = bar && !shotMap && !shotMapPending;
   const linksShotMix = Boolean(shotMix) && !shareable && !isBar;
   const isShoot = (tendency) => tendency.label === SHOOT_LABEL;
   const dimmed = (tendency) => shootLinked && !isShoot(tendency);
@@ -193,9 +293,11 @@ export const PlayerTendenciesCard = ({
                   How to read this chart
                 </div>
                 <div>
-                  {isBar
-                    ? `The bar splits tracked events between the two actions; a longer segment means it happens more often. Each chip shows the league percentile.${shotMap ? " The rink map colors save percentage by shot location against the league." : ""}`
-                    : "A wider slice means the action makes up more of the player's events. Its reach toward the outer ring is the league percentile of how many times the player did it. Each action keeps a consistent color."}
+                  {isDonut
+                    ? "The ring splits tracked events between puck freezes and rebounds; a longer arc means it happens more often. Each chip shows the league percentile."
+                    : isBar
+                      ? `The bar splits tracked events between the two actions; a longer segment means it happens more often. Each chip shows the league percentile.${shotMap ? " The rink map colors save percentage by shot location against the league." : ""}`
+                      : "A wider slice means the action makes up more of the player's events. Its reach toward the outer ring is the league percentile of how many times the player did it. Each action keeps a consistent color."}
                   {shotMix &&
                     !isBar &&
                     " The shot mix bar splits unblocked attempts by shot type, with each type's percentile against the same position."}
@@ -213,7 +315,21 @@ export const PlayerTendenciesCard = ({
         )}
       </div>
 
-      {isBar ? (
+      {isDonut ? (
+        <div
+          className={`flex flex-1 flex-col justify-center ${shareable ? "gap-5" : "gap-4"}`}
+        >
+          <TendencyShareDonut
+            tendencies={legendTendencies}
+            totalActions={totalActions}
+            shareable={shareable}
+          />
+          <TendencyPercentileChips
+            tendencies={legendTendencies}
+            shareable={shareable}
+          />
+        </div>
+      ) : isBar ? (
         <div
           className={`flex flex-1 flex-col ${shareable ? "justify-center gap-3" : "gap-2.5"}`}
         >
@@ -231,11 +347,11 @@ export const PlayerTendenciesCard = ({
       ) : (
         <>
           <div
-            className={`grid flex-1 ${shareable ? "grid-cols-[230px_minmax(0,1fr)] gap-5" : compact ? "items-center gap-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "items-center gap-6 sm:grid-cols-[minmax(210px,0.8fr)_minmax(280px,1.2fr)] lg:gap-10"}`}
+            className={`grid flex-1 ${shareable && wide ? "grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-8" : shareable ? "grid-cols-[230px_minmax(0,1fr)] gap-5" : compact ? "items-center gap-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "items-center gap-6 sm:grid-cols-[minmax(210px,0.8fr)_minmax(280px,1.2fr)] lg:gap-10"}`}
           >
             <div className="flex items-center justify-center">
               <svg
-                className={`aspect-square w-full ${shareable ? "max-w-[230px]" : "max-w-[280px]"} overflow-visible drop-shadow-[0_18px_28px_rgba(0,0,0,0.24)]`}
+                className={`aspect-square w-full ${shareable && wide ? "max-w-[400px]" : shareable ? "max-w-[230px]" : "max-w-[280px]"} overflow-visible drop-shadow-[0_18px_28px_rgba(0,0,0,0.24)]`}
                 viewBox="0 0 220 220"
                 role="img"
                 aria-label={chartTendencies
@@ -298,7 +414,7 @@ export const PlayerTendenciesCard = ({
             </div>
 
             <div
-              className={`grid ${shareable ? "auto-rows-fr grid-cols-1 gap-3" : compact ? "gap-2.5" : "gap-2.5 lg:grid-cols-2"}`}
+              className={`grid ${shareable && wide ? "grid-cols-1 gap-2.5" : shareable ? "auto-rows-fr grid-cols-1 gap-3" : compact ? "gap-2.5" : "gap-2.5 lg:grid-cols-2"}`}
             >
               {legendTendencies.map((tendency) => (
                 <div
