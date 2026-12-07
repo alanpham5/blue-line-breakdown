@@ -3,6 +3,13 @@ import { useSearchParams } from "react-router-dom";
 import { Loader2, Trophy } from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
 import { PlayerTable } from "features/players/leaderboard/PlayerTable";
+import { PercentileScopeToggle } from "features/players/leaderboard/PercentileScopeToggle";
+import {
+  LEAGUE_SCOPE,
+  TEAM_SCOPE,
+  percentileScopeFromParam,
+  playersForScope,
+} from "features/players/leaderboard/teamRelative";
 import { pwhlApi } from "features/pwhl/api";
 import {
   POSITION_PLURALS,
@@ -91,6 +98,7 @@ export const PwhlLeaders = () => {
   const position = (searchParams.get("position") || "F").toUpperCase();
   const season = searchParams.get("season");
   const teamParam = (searchParams.get("team") || ALL_TEAMS).toUpperCase();
+  const scope = percentileScopeFromParam(searchParams.get("scope"));
   const { data, error, loading } = useLeaderboard(position, season);
 
   useEffect(() => {
@@ -100,15 +108,16 @@ export const PwhlLeaders = () => {
   const teams = useMemo(() => (data ? teamOptions(data.players) : []), [data]);
   const team = teams.includes(teamParam) ? teamParam : ALL_TEAMS;
   const players = useMemo(() => {
-    const rows = data?.players || [];
+    const rows = playersForScope(data?.players || [], scope);
     return team === ALL_TEAMS
       ? rows
       : rows.filter((player) => player.team === team);
-  }, [data, team]);
+  }, [data, team, scope]);
 
   const setParam = (key, value, reset = []) => {
     const params = new URLSearchParams(searchParams);
-    if (value === null || value === ALL_TEAMS) params.delete(key);
+    if (value === null || value === ALL_TEAMS || value === LEAGUE_SCOPE)
+      params.delete(key);
     else params.set(key, value);
     reset.forEach((name) => params.delete(name));
     setSearchParams(params);
@@ -117,11 +126,17 @@ export const PwhlLeaders = () => {
   return (
     <PwhlLayout>
       <div className="liquid-glass-strong rounded-[32px] p-5 sm:p-6 lg:p-7">
-        <div className="mb-5 flex items-center gap-2">
-          <Trophy className="pwhl-accent-text h-6 w-6" />
-          <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
-            {POSITION_PLURALS[position]} Rankings
-          </h2>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Trophy className="pwhl-accent-text h-6 w-6" />
+            <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
+              {POSITION_PLURALS[position]} Rankings
+            </h2>
+          </div>
+          <PercentileScopeToggle
+            value={scope}
+            onChange={(value) => setParam("scope", value)}
+          />
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           <AppSelect
@@ -190,6 +205,7 @@ export const PwhlLeaders = () => {
             showWeight={false}
             showShiftValue={false}
             accent={ACCENT}
+            teamRelative={scope === TEAM_SCOPE}
           />
         </div>
       )}

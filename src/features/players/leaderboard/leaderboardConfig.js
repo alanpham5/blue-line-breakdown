@@ -130,5 +130,17 @@ export const percentileTint = (value) =>
     ? "transparent"
     : `hsla(${percentileHue(value)}, 70%, 45%, 0.22)`;
 
+const PERCENTILE_POINTS_PER_DEVIATION = 25;
+
+export const deviationTint = (deviation) =>
+  percentileTint(
+    deviation == null ? null : 50 + deviation * PERCENTILE_POINTS_PER_DEVIATION
+  );
+
+const roundToTenth = (value) => Math.round(value * 10) / 10 || 0;
+
+export const formatDeviation = (deviation) =>
+  deviation == null ? "-" : formatSignedValue(roundToTenth(deviation));
+
 export const percentileColor = (value) =>
   value == null ? "transparent" : `hsl(${percentileHue(value)}, 70%, 45%)`;

@@ -7,6 +7,8 @@ import { useTheme } from "providers/ThemeContext";
 import { useIsMobile } from "hooks/useIsMobile";
 import {
   metricGroupsForPosition,
+  deviationTint,
+  formatDeviation,
   formatHeight,
   formatMetricCell,
   formatPercentile,
@@ -34,6 +36,24 @@ const compareValues = (a, b, dir) => {
   if (bNull) return -1;
   return dir === "asc" ? a - b : b - a;
 };
+
+const metricCellDisplay = (player, key, teamRelative) => {
+  const value = player.metrics?.[key];
+  return teamRelative
+    ? { text: formatDeviation(value), tint: deviationTint(value) }
+    : { text: formatMetricCell(player, key), tint: percentileTint(value) };
+};
+
+const shiftValueCellDisplay = (player, teamRelative) =>
+  teamRelative
+    ? {
+        text: formatDeviation(player.shiftValueAdded),
+        tint: deviationTint(player.shiftValueAdded),
+      }
+    : {
+        text: formatSignedValue(player.shiftValueAdded),
+        tint: percentileTint(player.shiftValueAddedPercentile),
+      };
 
 const NHL_ACCENT = "text-[#7ee340] light:text-[#2e6e14]";
 
@@ -101,6 +121,7 @@ export const PlayerTable = ({
   showWeight = true,
   showShiftValue = position !== "G",
   accent = NHL_ACCENT,
+  teamRelative = false,
 }) => {
   const navigate = useNavigate();
   const { actualTheme } = useTheme();
@@ -240,6 +261,7 @@ export const PlayerTable = ({
                 actualTheme
               );
               const href = playerHref(player);
+              const shiftValue = shiftValueCellDisplay(player, teamRelative);
               return (
                 <tr
                   key={`${player.playerId}-${player.season}`}
@@ -291,25 +313,21 @@ export const PlayerTable = ({
                   {showShiftValue && (
                     <td
                       className="px-2 py-2 text-right font-medium text-white light:text-gray-900"
-                      style={{
-                        background: percentileTint(
-                          player.shiftValueAddedPercentile
-                        ),
-                      }}
+                      style={{ background: shiftValue.tint }}
                     >
-                      {formatSignedValue(player.shiftValueAdded)}
+                      {shiftValue.text}
                     </td>
                   )}
                   {metricKeys.map((key) => {
-                    const value = player.metrics?.[key];
+                    const cell = metricCellDisplay(player, key, teamRelative);
                     return (
                       <td
                         key={key}
                         className="px-2 py-2 text-right font-medium text-white light:text-gray-900"
-                        style={{ background: percentileTint(value) }}
+                        style={{ background: cell.tint }}
                         title={metricCellTitle(player, key)}
                       >
-                        {formatMetricCell(player, key)}
+                        {cell.text}
                       </td>
                     );
                   })}

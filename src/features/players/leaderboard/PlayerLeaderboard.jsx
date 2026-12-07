@@ -9,6 +9,13 @@ import { seasonSpan } from "utils/season";
 import { playerUtils } from "utils/playerUtils";
 import { POSITIONS } from "./leaderboardConfig";
 import { PlayerTable } from "./PlayerTable";
+import { PercentileScopeToggle } from "./PercentileScopeToggle";
+import {
+  LEAGUE_SCOPE,
+  TEAM_SCOPE,
+  percentileScopeFromParam,
+  playersForScope,
+} from "./teamRelative";
 
 const ALL_TEAMS = "ALL";
 const EDGE_REFRESH_MS = 5000;
@@ -27,6 +34,7 @@ export const PlayerLeaderboard = () => {
   const position = (searchParams.get("position") || "F").toUpperCase();
   const seasonParam = searchParams.get("season");
   const teamParam = (searchParams.get("team") || ALL_TEAMS).toUpperCase();
+  const scope = percentileScopeFromParam(searchParams.get("scope"));
 
   const [data, setData] = useState(null);
   const edgeRefreshesRef = useRef(0);
@@ -74,11 +82,11 @@ export const PlayerLeaderboard = () => {
     ? teamParam
     : ALL_TEAMS;
   const visiblePlayers = useMemo(() => {
-    const players = data?.players || [];
+    const players = playersForScope(data?.players || [], scope);
     return team === ALL_TEAMS
       ? players
       : players.filter((player) => player.team === team);
-  }, [data, team]);
+  }, [data, team, scope]);
 
   useEffect(() => {
     if (!edgePending || edgeRefreshesRef.current >= EDGE_MAX_REFRESHES) {
@@ -118,6 +126,13 @@ export const PlayerLeaderboard = () => {
     setSearchParams(params);
   };
 
+  const handleScopeChange = (value) => {
+    const params = new URLSearchParams(searchParams);
+    if (value === LEAGUE_SCOPE) params.delete("scope");
+    else params.set("scope", value);
+    setSearchParams(params);
+  };
+
   const handlePositionChange = (value) => {
     const params = new URLSearchParams(searchParams);
     params.set("position", value);
@@ -135,11 +150,17 @@ export const PlayerLeaderboard = () => {
 
         <div className="space-y-5 sm:space-y-7">
           <div className="liquid-glass-strong rounded-[32px] p-5 sm:p-6 lg:p-7 fade-in-up">
-            <div className="mb-5 flex items-center gap-2">
-              <Trophy className="h-6 w-6 text-[#7ee340] light:text-[#2e6e14]" />
-              <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
-                {positionLabel(position)} Rankings
-              </h2>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Trophy className="h-6 w-6 text-[#7ee340] light:text-[#2e6e14]" />
+                <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
+                  {positionLabel(position)} Rankings
+                </h2>
+              </div>
+              <PercentileScopeToggle
+                value={scope}
+                onChange={handleScopeChange}
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
@@ -205,7 +226,11 @@ export const PlayerLeaderboard = () => {
                   {edgePending === 1 ? "" : "s"}…
                 </p>
               )}
-              <PlayerTable players={visiblePlayers} position={data.position} />
+              <PlayerTable
+                players={visiblePlayers}
+                position={data.position}
+                teamRelative={scope === TEAM_SCOPE}
+              />
             </>
           )}
 
