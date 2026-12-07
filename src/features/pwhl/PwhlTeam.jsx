@@ -23,6 +23,7 @@ import { PlayerTile } from "features/pwhl/components/PwhlPlayers";
 import { FitTextGroup } from "features/pwhl/components/FitText";
 import { PwhlTeamHeader } from "features/pwhl/components/PwhlTeamHeader";
 import { PwhlPreseasonTeam } from "features/pwhl/components/PwhlPreseasonTeam";
+import { PwhlSearch } from "features/pwhl/components/PwhlSearch";
 
 const emptyQuality = (id, label) => ({
   id,
@@ -102,6 +103,7 @@ export const PwhlTeam = () => {
 
   return (
     <PwhlLayout>
+      <PwhlSearch />
       {loading && !data && (
         <div className="flex justify-center py-16">
           <Loader2 className="pwhl-accent-text h-10 w-10 animate-spin" />

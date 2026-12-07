@@ -6,8 +6,9 @@ import { subscribeToSlowRequests } from "lib/api/requestActivity";
 export const SlowRequestOverlay = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { pathname } = useLocation();
-  const shouldShow = isVisible && pathname !== "/";
   const isPwhl = pathname.startsWith("/pwhl");
+  const isHomeWithOwnLoader = pathname === "/" || pathname === "/pwhl";
+  const shouldShow = isVisible && !isHomeWithOwnLoader;
 
   useEffect(() => subscribeToSlowRequests(setIsVisible), []);
 

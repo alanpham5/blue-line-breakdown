@@ -17,6 +17,7 @@ import {
 } from "features/pwhl/components/PwhlLayout";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
 import { FitText } from "features/pwhl/components/FitText";
+import { PwhlSearch } from "features/pwhl/components/PwhlSearch";
 
 const fixed = (digits) => (value) =>
   value === null || value === undefined ? "–" : value.toFixed(digits);
@@ -263,6 +264,7 @@ export const PwhlRoster = () => {
 
   return (
     <PwhlLayout>
+      <PwhlSearch />
       {loading && !data && (
         <div className="flex justify-center py-16">
           <Loader2 className="pwhl-accent-text h-10 w-10 animate-spin" />

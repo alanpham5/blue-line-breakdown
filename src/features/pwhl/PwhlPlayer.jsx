@@ -39,7 +39,7 @@ const IMPACT_TOOLTIP = {
   goalie:
     "Season impact from save quality, goals saved above expected, danger-tier saves and workload, ranked against eligible PWHL goalies.",
   skater:
-    "Season impact from production, on-ice goal results and defensive play, ranked against eligible PWHL skaters at the same position.",
+    "Season impact from production, on-ice goal results and defensive play, ranked against eligible PWHL skaters at the same position. A short PWHL season is noisy, so a low season is lifted toward the player's likely level by how much impact carries over from one season to the next.",
 };
 const SIMILAR_TITLES = {
   F: "Similar Forwards",

@@ -13,6 +13,7 @@ import {
 } from "features/pwhl/format";
 import {
   PwhlLayout,
+  PwhlLoadingScreen,
   PwhlMessage,
   PwhlPanel,
 } from "features/pwhl/components/PwhlLayout";
@@ -21,6 +22,8 @@ import { Headshot } from "features/pwhl/components/PwhlPlayers";
 import { FitText } from "features/pwhl/components/FitText";
 
 const POSITIONS = ["F", "D", "G"];
+
+let hasShownHomeContent = false;
 
 const useLoad = (load, deps) => {
   const [state, setState] = useState({ data: null, error: "", loading: true });
@@ -151,10 +154,19 @@ const useDefaultSeason = () => {
 
 export const PwhlHome = () => {
   const { leaderSeason, teamSeasons, error } = useDefaultSeason();
+  const [loaderFinished, setLoaderFinished] = useState(hasShownHomeContent);
   const teamSeason = teamSeasons[0] || leaderSeason;
   useEffect(() => {
     document.title = "PWHL | Blue Line Breakdown";
   }, []);
+  if (leaderSeason) hasShownHomeContent = true;
+  if (!leaderSeason && !error && !loaderFinished) {
+    return (
+      <PwhlLoadingScreen
+        onZamboniCircleComplete={() => setLoaderFinished(true)}
+      />
+    );
+  }
   return (
     <PwhlLayout>
       <PwhlSearch />

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Footer } from "components/layout/Footer";
+import { LoadingScreen } from "components/ui/LoadingScreen";
 import "features/pwhl/pwhl.css";
 
 const NAV_ITEMS = [
@@ -74,6 +75,18 @@ export const PwhlLayout = ({ children }) => {
         <main className="space-y-4 sm:space-y-6">{children}</main>
         <Footer />
       </div>
+    </div>
+  );
+};
+
+export const PwhlLoadingScreen = ({ onZamboniCircleComplete }) => {
+  usePwhlTheme();
+  return (
+    <div className="ice-background min-h-screen px-4 pb-10 pt-5 text-white light:text-gray-900 sm:px-6 sm:py-8">
+      <LoadingScreen
+        showPwhlBadge
+        onZamboniCircleComplete={onZamboniCircleComplete}
+      />
     </div>
   );
 };

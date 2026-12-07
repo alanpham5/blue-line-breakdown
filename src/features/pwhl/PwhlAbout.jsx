@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import {
   Database,
   Gauge,
-  Goal,
+  Hand,
   History,
   Percent,
   Target,
@@ -185,7 +185,7 @@ export const PwhlAbout = () => {
         <TermList terms={skaterStats} />
       </PwhlPanel>
 
-      <PwhlPanel title="Goalies" icon={Goal}>
+      <PwhlPanel title="Goalies" icon={Hand}>
         <Prose>
           <Paragraph>
             Goalie impact is a weighted score of six parts, ranked against

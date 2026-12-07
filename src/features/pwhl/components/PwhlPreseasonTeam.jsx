@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Shield, Goal, Users } from "lucide-react";
+import { Hand, Shield, Users } from "lucide-react";
 import { percent, playerPath, shortSeasonLabel } from "features/pwhl/format";
 import { PwhlPanel } from "features/pwhl/components/PwhlLayout";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
@@ -9,7 +9,7 @@ import { PwhlTeamHeader } from "features/pwhl/components/PwhlTeamHeader";
 const GROUPS = [
   { key: "forwards", title: "Forwards", icon: Users },
   { key: "defenders", title: "Defenders", icon: Shield },
-  { key: "goalies", title: "Goalies", icon: Goal },
+  { key: "goalies", title: "Goalies", icon: Hand },
 ];
 
 const ratingDetail = (rating) => {
