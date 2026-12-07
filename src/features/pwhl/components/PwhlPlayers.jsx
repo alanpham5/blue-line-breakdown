@@ -295,12 +295,12 @@ export const ComingFromNhl = ({
   stacked = false,
 }) => (
   <div
-    className={`flex items-center justify-center gap-1 font-bold uppercase ${
+    className={`flex items-center justify-center gap-1 font-bold ${
       stacked ? "flex-col" : ""
     } ${className}`}
   >
     <span className="whitespace-nowrap" data-export-nudge={textNudge}>
-      {stacked ? "Coming from" : "Coming from the"}
+      {stacked ? "Coming From" : "Coming From the"}
     </span>
     <span className="flex items-center gap-1">
       {stacked && <span data-export-nudge={textNudge}>the</span>}
@@ -314,7 +314,7 @@ const NhlComparableTile = ({ comparable }) => {
   const { actualTheme } = useTheme();
   return (
     <div className="col-span-2 mt-2 min-w-0 rounded-3xl sm:col-span-1 md:-mt-6 bg-violet-500/[0.07] pt-1 light:bg-violet-500/[0.06]">
-      <ComingFromNhl className="pwhl-accent-text h-5 text-[0.625rem] tracking-[0.12em]" />
+      <ComingFromNhl className="pwhl-accent-text h-5 text-xs" />
       <PlayerTile
         player={{
           ...comparable,

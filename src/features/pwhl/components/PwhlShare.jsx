@@ -56,12 +56,9 @@ const BrandRail = () => (
       }}
     >
       <img src="/blb-dark.png" alt="Logo" style={{ width: 64, height: 64 }} />
-      <span data-export-nudge={15}>Blue Line Breakdown</span>
-      <span
-        data-export-nudge={15}
-        style={{ color: "#c4b5fd", fontSize: 28, fontWeight: 800 }}
-      >
-        PWHL
+      <span data-export-nudge={15}>
+        Blue Line Breakdown
+        <span style={{ marginLeft: 14, color: "#c4b5fd" }}>PWHL</span>
       </span>
     </div>
   </aside>
@@ -81,11 +78,8 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
         forceDark
       />
       <div className="min-w-0 flex-1">
-        <FitText
-          className="text-[2.75rem] font-bold leading-tight tracking-display text-white"
-          data-export-nudge={10}
-        >
-          {player.name}
+        <FitText className="-mb-3 pb-3 text-[2.75rem] font-bold leading-tight tracking-display text-white">
+          <span data-export-nudge={10}>{player.name}</span>
         </FitText>
         <div
           className="mt-1 text-[1.35rem] font-semibold text-gray-300"
@@ -237,7 +231,7 @@ const SimilarColumn = ({ players, isCareer, nhlComparable }) => (
       {nhlComparable && (
         <div className="-mx-2 rounded-[22px] bg-violet-500/10 px-2 pb-3 pt-2">
           <ComingFromNhl
-            className="mb-2 text-[20px] leading-tight tracking-[0.04em] text-violet-300"
+            className="mb-2 text-[22px] leading-tight text-violet-300"
             shieldClassName="h-10"
             stacked
             textNudge={4}
@@ -262,7 +256,7 @@ const SimilarRow = ({ players, isCareer, nhlComparable }) => (
       {nhlComparable && (
         <div className="-mt-12 rounded-[22px] bg-violet-500/10 pb-3 pt-2">
           <ComingFromNhl
-            className="mb-2 h-8 text-[19px] tracking-[0.04em] text-violet-300"
+            className="mb-2 h-8 text-[20px] text-violet-300"
             shieldClassName="h-8"
             textNudge={4}
           />
@@ -388,9 +382,7 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
         </div>
 
         <div className="text-center text-2xl font-bold text-white/80">
-          {data.nhlComparable
-            ? "Data from thepwhl.com · NHL comparison from MoneyPuck.com and NHL.com"
-            : "Data from thepwhl.com"}
+          Data from thepwhl.com
         </div>
       </div>
     </div>
