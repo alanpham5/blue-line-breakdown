@@ -16,6 +16,7 @@ const messages = [
 export const LoadingScreen = ({
   onZamboniCircleComplete,
   immediate = false,
+  showPwhlBadge = false,
 }) => {
   const [loadingMessage, setLoadingMessage] = useState(messages[0]);
   const [showLoader, setShowLoader] = useState(immediate);
@@ -60,6 +61,11 @@ export const LoadingScreen = ({
         <h1 className="text-xl sm:text-4xl font-bold text-white light:text-gray-900 ml-2">
           Blue Line Breakdown
         </h1>
+        {showPwhlBadge && (
+          <span className="pwhl-accent-bg ml-2 rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wide">
+            PWHL
+          </span>
+        )}
       </div>
 
       {showLoader && (

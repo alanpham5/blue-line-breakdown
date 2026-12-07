@@ -1,3 +1,5 @@
+import { trackApiRequest } from "lib/api/requestActivity";
+
 const isLocalHost = () =>
   typeof window !== "undefined" &&
   ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
@@ -12,22 +14,24 @@ const responseCache = new Map();
 
 const request = async (path) => {
   if (responseCache.has(path)) return responseCache.get(path);
-  const pending = fetch(`${API_BASE_URL}/pwhl${path}`)
-    .catch(() => {
-      throw new Error(
-        "Couldn't reach the server. Check your connection and try again."
-      );
-    })
-    .then(async (response) => {
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw Object.assign(new Error(body.error || "Request failed"), {
-          status: response.status,
-          availableSeasons: body.availableSeasons,
-        });
-      }
-      return body;
-    });
+  const pending = trackApiRequest(() =>
+    fetch(`${API_BASE_URL}/pwhl${path}`)
+      .catch(() => {
+        throw new Error(
+          "Couldn't reach the server. Check your connection and try again."
+        );
+      })
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw Object.assign(new Error(body.error || "Request failed"), {
+            status: response.status,
+            availableSeasons: body.availableSeasons,
+          });
+        }
+        return body;
+      })
+  );
   responseCache.set(path, pending);
   pending.catch(() => responseCache.delete(path));
   return pending;

@@ -7,6 +7,7 @@ export const SlowRequestOverlay = () => {
   const [isVisible, setIsVisible] = useState(false);
   const { pathname } = useLocation();
   const shouldShow = isVisible && pathname !== "/";
+  const isPwhl = pathname.startsWith("/pwhl");
 
   useEffect(() => subscribeToSlowRequests(setIsVisible), []);
 
@@ -28,7 +29,7 @@ export const SlowRequestOverlay = () => {
       aria-live="polite"
       aria-label="The stats server is starting up"
     >
-      <LoadingScreen immediate />
+      <LoadingScreen immediate showPwhlBadge={isPwhl} />
     </div>
   );
 };
