@@ -10,6 +10,13 @@ html.pwhl {
   --control-focus-ring: rgba(167, 139, 250, 0.16);
 }
 
+html.pwhl .shareable-display-dark {
+  --pwhl-accent: #a78bfa;
+  --pwhl-accent-strong: #8b5cf6;
+  --pwhl-accent-soft: rgba(167, 139, 250, 0.14);
+  --btn-accent-text: #1c0a3d;
+}
+
 html.pwhl.light {
   --btn-accent: #6d28d9;
   --btn-accent-hover: #7c3aed;

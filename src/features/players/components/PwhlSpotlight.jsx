@@ -54,7 +54,7 @@ export const PwhlSpotlightCard = ({ spotlight }) => (
 
 const SpotlightShareLabel = ({ className }) => (
   <div
-    className={`text-center text-[14px] font-bold uppercase tracking-[0.08em] text-violet-300 ${className}`}
+    className={`text-center text-[16px] font-bold uppercase tracking-[0.08em] text-violet-300 ${className}`}
     data-export-nudge={4}
   >
     PWHL Spotlight
@@ -85,7 +85,7 @@ const SpotlightShareEntry = ({ spotlight, size, nameClassName }) => (
 );
 
 export const PwhlSpotlightShareColumnEntry = ({ spotlight }) => (
-  <div className="-mx-2 rounded-[22px] bg-violet-500/10 px-2 pb-3 pt-2">
+  <div className="-mx-2 rounded-[22px] bg-violet-500/10 px-2 pb-5 pt-2">
     <SpotlightShareLabel className="mb-2" />
     <SpotlightShareEntry
       spotlight={spotlight}

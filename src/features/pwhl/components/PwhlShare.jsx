@@ -1,4 +1,12 @@
-import { Calendar, Ruler, Shield, Target, Users } from "lucide-react";
+import {
+  Calendar,
+  PieChart,
+  Ruler,
+  Shield,
+  Target,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
 import {
   formatCountingStat,
@@ -13,8 +21,22 @@ import { WarPercentileCardCompact } from "features/players/components/shareable/
 import {
   POSITION_LABELS,
   careerSpanLabel,
+  percent,
   seasonLabel,
+  shortSeasonLabel,
 } from "features/pwhl/format";
+import {
+  DevelopmentChart,
+  developmentSubtitle,
+} from "features/pwhl/components/PwhlCollegeDevelopment";
+import {
+  GoalieBoxScore,
+  TeamShareTable,
+  collegeProfileSubtitle,
+  goalieLegend,
+  isGoalieProfile,
+  shareLegend,
+} from "features/pwhl/components/PwhlCollegeProfile";
 import {
   ComingFromNhl,
   Headshot,
@@ -389,7 +411,193 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
   );
 };
 
+const SharePanel = ({ icon: Icon, title, subtitle, children }) => (
+  <div className="liquid-glass-strong flex min-w-0 flex-col rounded-[28px] px-6 py-5">
+    <div className="mb-3 flex items-center gap-3">
+      <Icon className="h-8 w-8 shrink-0 text-violet-300" />
+      <div className="min-w-0">
+        <h3 className="shareable-icon-label text-3xl font-bold text-white">
+          {title}
+        </h3>
+        {subtitle && (
+          <div
+            className="text-[17px] font-medium text-gray-400"
+            data-export-nudge={4}
+          >
+            {subtitle}
+          </div>
+        )}
+      </div>
+    </div>
+    {children}
+  </div>
+);
+
+const ProjectionTile = ({ pwhle }) => (
+  <div className="liquid-glass-strong flex flex-col items-center justify-center rounded-[28px] px-6 py-5 text-center">
+    <div
+      className="text-[1.6rem] font-bold text-gray-300"
+      data-export-nudge={12}
+    >
+      PWHLe
+    </div>
+    <div
+      className="-my-1.5 text-[6.5rem] font-extrabold leading-none tabular-nums text-violet-300"
+      data-export-nudge={46}
+    >
+      {pwhle ? percent(pwhle.value) : "–"}
+    </div>
+    {pwhle?.low != null && pwhle?.high != null && (
+      <div
+        className="text-[1.35rem] font-semibold text-gray-300"
+        data-export-nudge={10}
+      >
+        Range {percent(pwhle.low)}–{percent(pwhle.high)}
+      </div>
+    )}
+    {pwhle && (
+      <div className="text-[1.15rem] text-gray-400" data-export-nudge={8}>
+        {pwhle.ncaaTeam} · {seasonLabel(pwhle.ncaaSeason)}
+      </div>
+    )}
+  </div>
+);
+
+const RookieComp = ({ comp }) => (
+  <div className="flex min-w-0 items-center gap-4">
+    <Headshot
+      src={exportable(comp.headshot)}
+      name={comp.name}
+      size="h-[92px] w-[92px]"
+      forceDark
+    />
+    <div className="min-w-0">
+      <div className="text-[22px] font-bold leading-tight text-white">
+        {comp.name}
+      </div>
+      <div
+        className="flex min-w-0 whitespace-nowrap text-[17px] text-gray-400"
+        data-export-nudge={4}
+      >
+        <span className="truncate">{comp.ncaaTeam}</span>
+        <span className="shrink-0">
+          &nbsp;· {shortSeasonLabel(comp.ncaaSeason)}
+        </span>
+      </div>
+      <div
+        className="text-[15px] font-semibold text-gray-500"
+        data-export-nudge={4}
+      >
+        {percent(comp.similarity)}% match
+        {comp.peakSeason && ` · ${shortSeasonLabel(comp.peakSeason)} peak`}
+      </div>
+    </div>
+    <div
+      className="ml-2 shrink-0 text-[42px] font-extrabold leading-none tabular-nums text-violet-300"
+      data-export-nudge={10}
+    >
+      {percent(comp.peakImpact)}
+    </div>
+  </div>
+);
+
+export const PwhlRookieShareCard = ({ data }) => {
+  const { player } = data;
+  const isGoalie = player.position === "G";
+  const goalieProfile = isGoalieProfile(data.collegeProfile);
+  return (
+    <div
+      className="shareable-display-dark"
+      style={{
+        width: 1500,
+        display: "flex",
+        color: "white",
+        overflow: "hidden",
+        background: CARD_BACKGROUND,
+      }}
+    >
+      <BrandRail />
+      <div
+        style={{
+          flex: 1,
+          minWidth: 0,
+          padding: "22px 24px 20px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 14,
+        }}
+      >
+        <div className="grid grid-cols-[2.15fr_1fr] gap-3.5">
+          <HeaderCard
+            player={player}
+            biometrics={{ height: player.height }}
+            isCareer={false}
+          />
+          <ProjectionTile pwhle={data.pwhle} />
+        </div>
+        {data.pwhlStats && <StatsRow stats={data.pwhlStats} />}
+        <div className="grid grid-cols-2 gap-3.5">
+          {data.collegeProfile && (
+            <SharePanel
+              icon={goalieProfile ? Shield : PieChart}
+              title={goalieProfile ? "College Crease" : "College Production"}
+              subtitle={collegeProfileSubtitle(data.collegeProfile)}
+            >
+              {goalieProfile ? (
+                <GoalieBoxScore profile={data.collegeProfile} size="share" />
+              ) : (
+                <TeamShareTable
+                  shares={data.collegeProfile.teamShare}
+                  roster={data.collegeProfile.teamRoster}
+                  team={data.collegeProfile.team}
+                  size="share"
+                />
+              )}
+              <div
+                className="mt-3 text-[15px] text-gray-400"
+                data-export-nudge={4}
+              >
+                {goalieProfile
+                  ? goalieLegend(player.position)
+                  : shareLegend(player.position)}
+              </div>
+            </SharePanel>
+          )}
+          {data.development?.length > 0 && (
+            <SharePanel
+              icon={TrendingUp}
+              title="College Development"
+              subtitle={developmentSubtitle(isGoalie)}
+            >
+              <div className="flex flex-1 items-center">
+                <DevelopmentChart
+                  points={data.development}
+                  isGoalie={isGoalie}
+                  forceDark
+                />
+              </div>
+            </SharePanel>
+          )}
+        </div>
+        {data.comps?.length > 0 && (
+          <SharePanel icon={Users} title="PWHL Comps">
+            <div className="grid grid-cols-3 gap-6">
+              {data.comps.map((comp) => (
+                <RookieComp key={comp.playerId} comp={comp} />
+              ))}
+            </div>
+          </SharePanel>
+        )}
+        <div className="text-center text-2xl font-bold text-white/80">
+          Data from thepwhl.com and College Hockey News
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const shareFileName = (data, isCareer) => {
   const slug = data.player.name.replace(/\s+/g, "-").toLowerCase();
+  if (data.rookie) return `pwhl-${slug}-rookie`;
   return `pwhl-${slug}-${isCareer ? "career" : data.player.season}`;
 };

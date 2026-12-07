@@ -26,6 +26,7 @@ import { PwhlRookieProfile } from "features/pwhl/components/PwhlRookieProfile";
 import { PwhlSearch } from "features/pwhl/components/PwhlSearch";
 import {
   PwhlPlayerShareCard,
+  PwhlRookieShareCard,
   shareFileName,
 } from "features/pwhl/components/PwhlShare";
 import {
@@ -168,7 +169,12 @@ export const PwhlPlayer = () => {
         )}
         {error && <PwhlMessage tone="error">{error}</PwhlMessage>}
 
-        {data && isRookie && <PwhlRookieProfile data={data} />}
+        {data && isRookie && (
+          <PwhlRookieProfile
+            data={data}
+            onShareClick={() => setSharing(true)}
+          />
+        )}
 
         {data && !isRookie && (
           <div
@@ -271,7 +277,12 @@ export const PwhlPlayer = () => {
         onClose={() => setSharing(false)}
         fileName={data ? shareFileName(data, isCareer) : "pwhl-player"}
       >
-        {data && <PwhlPlayerShareCard data={data} isCareer={isCareer} />}
+        {data &&
+          (isRookie ? (
+            <PwhlRookieShareCard data={data} />
+          ) : (
+            <PwhlPlayerShareCard data={data} isCareer={isCareer} />
+          ))}
       </ShareableModal>
     </>
   );
