@@ -57,6 +57,10 @@ const TeamProfilePreview = lazyPage(
   "TeamProfilePreview"
 );
 const Roster = lazyPage(() => import("features/roster/Roster"), "Roster");
+const TeamProspects = lazyPage(
+  () => import("features/prospects/TeamProspects"),
+  "TeamProspects"
+);
 const LineBuilder = lazyPage(
   () => import("features/line-builder/LineBuilder"),
   "LineBuilder"
@@ -189,6 +193,7 @@ const App = () => {
                   element={<TeamProfilePreview />}
                 />
                 <Route path="/teams/roster" element={<Roster />} />
+                <Route path="/teams/prospects" element={<TeamProspects />} />
                 <Route path="/line-builder" element={<LineBuilder />} />
                 <Route path="/expansion-draft" element={<ExpansionDraft />} />
                 <Route

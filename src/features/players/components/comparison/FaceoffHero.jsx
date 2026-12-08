@@ -1,4 +1,12 @@
-import { ArrowLeftRight, Loader2, Plus, X } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Calendar,
+  Loader2,
+  Plus,
+  Ruler,
+  Scale,
+  X,
+} from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
 import { getArchetypeBadge } from "features/players/components/ArchetypeBadge";
 import { useTheme } from "providers/ThemeContext";
@@ -12,6 +20,7 @@ import {
   subjectColor,
   subjectInk,
   subjectTint,
+  toNumber,
 } from "./shared";
 
 const RING_RADIUS = 46;
@@ -79,6 +88,48 @@ const ImpactPortrait = ({ index, player, shareable }) => {
   );
 };
 
+const TeamLogo = ({ player, mirrored, shareable, theme }) => {
+  const logoUrl = player.team
+    ? playerUtils.getTeamLogoUrl(player.team, player.season, theme)
+    : null;
+  if (!logoUrl) return null;
+  const transform = shareable
+    ? playerUtils.getShareableTeamLogoTransform(logoUrl)
+    : playerUtils.getTeamLogoTransform(logoUrl);
+  return (
+    <img
+      src={shareable ? playerUtils.getCorsWrappedUrl(logoUrl) : logoUrl}
+      crossOrigin={shareable ? "anonymous" : undefined}
+      alt={`${player.team} logo`}
+      className={`team-logo-stroke absolute top-3 h-9 w-9 object-contain sm:top-5 sm:h-14 sm:w-14 export:top-5 export:h-20 export:w-20 ${mirrored ? "right-3 sm:right-5 export:right-6" : "left-3 sm:left-5 export:left-6"}`}
+      style={{ transform }}
+      onError={(event) => {
+        event.currentTarget.style.display = "none";
+      }}
+    />
+  );
+};
+
+const BioItem = ({ icon: Icon, children }) => (
+  <span className="inline-flex items-center gap-1">
+    <Icon className="h-3 w-3 shrink-0 text-sky-300 light:text-sky-600 sm:h-3.5 sm:w-3.5 export:h-4 export:w-4" />
+    {children}
+  </span>
+);
+
+const PlayerBio = ({ player, biometrics }) => {
+  const weight = toNumber(biometrics?.weight);
+  return (
+    <div className="relative mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium text-gray-300 light:text-gray-600 sm:text-sm export:text-base">
+      {biometrics?.height && <BioItem icon={Ruler}>{biometrics.height}</BioItem>}
+      {weight != null && (
+        <BioItem icon={Scale}>{Math.round(weight)} lb</BioItem>
+      )}
+      {player.age && <BioItem icon={Calendar}>Age {player.age}</BioItem>}
+    </div>
+  );
+};
+
 const SeasonControl = ({ entry, onSeasonChange, shareable }) => {
   const { player, availableSeasons } = entry.data;
   if (shareable) {
@@ -137,11 +188,12 @@ const PlayerHalf = ({ entry, index, onRemove, onSeasonChange, shareable }) => {
     return <EmptyHalf index={index} loading={Boolean(entry?.loading)} />;
   }
 
-  const { player } = entry.data;
+  const { player, biometrics } = entry.data;
   const archetypes = (player.archetypes || [])
     .map(getArchetypeBadge)
     .slice(0, 3);
   const mirrored = index === 1;
+  const theme = shareable ? "dark" : actualTheme;
 
   return (
     <article
@@ -150,22 +202,30 @@ const PlayerHalf = ({ entry, index, onRemove, onSeasonChange, shareable }) => {
         "--team-card-gradient": playerUtils.getTeamCardGradient(
           player.team,
           player.season,
-          shareable ? "dark" : actualTheme
+          theme
         ),
       }}
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(120% 70% at ${mirrored ? "100%" : "0%"} 100%, ${subjectTint(index, 22)}, transparent 60%)`,
-        }}
-        aria-hidden="true"
+      {!shareable && (
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: `radial-gradient(120% 70% at ${mirrored ? "100%" : "0%"} 100%, ${subjectTint(index, 22)}, transparent 60%)`,
+          }}
+          aria-hidden="true"
+        />
+      )}
+      <TeamLogo
+        player={player}
+        mirrored={mirrored}
+        shareable={shareable}
+        theme={theme}
       />
       {!shareable && (
         <button
           type="button"
           onClick={onRemove}
-          className={`absolute top-3 z-10 rounded-full bg-black/25 p-1.5 text-gray-300 transition hover:bg-black/40 hover:text-white light:bg-white/80 light:text-slate-600 light:hover:text-slate-900 ${mirrored ? "right-3" : "left-3"}`}
+          className={`absolute top-3 z-10 rounded-full bg-black/25 p-1.5 text-gray-300 transition hover:bg-black/40 hover:text-white light:bg-white/80 light:text-slate-600 light:hover:text-slate-900 ${mirrored ? "left-3" : "right-3"}`}
           aria-label={`Remove ${player.name} from comparison`}
         >
           <X className="h-3.5 w-3.5" />
@@ -193,10 +253,15 @@ const PlayerHalf = ({ entry, index, onRemove, onSeasonChange, shareable }) => {
           {player.name}
         </h3>
       </div>
-      <p className="relative mt-1 text-xs font-medium text-gray-400 light:text-gray-600 sm:text-sm">
-        {player.team} · {player.position}
-        {player.age ? ` · ${player.age}` : ""}
+      <p className="relative mt-1 text-xs font-medium text-gray-400 light:text-gray-600 sm:text-sm export:text-base">
+        <span className="sm:hidden export:hidden">{player.team}</span>
+        <span className="hidden sm:inline export:inline">
+          {playerUtils.getFullTeamName(player.team, player.season) ||
+            player.team}
+        </span>{" "}
+        · {player.position}
       </p>
+      <PlayerBio player={player} biometrics={biometrics} />
       {player.role && (
         <p
           className="relative mt-2 flex items-center justify-center gap-1.5 text-center text-xs font-semibold leading-snug sm:text-sm"
@@ -260,7 +325,7 @@ export const FaceoffHero = ({
   onSwap,
   shareable,
 }) => (
-  <div className="relative grid grid-cols-2 gap-2 sm:gap-4">
+  <div className="relative grid grid-cols-2 gap-2 sm:gap-4 export:gap-3.5">
     {[0, 1].map((index) => (
       <PlayerHalf
         key={index}

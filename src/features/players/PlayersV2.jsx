@@ -291,10 +291,10 @@ export const PlayersV2 = () => {
     >
       <span>Compare</span>
       <span
-        className={`relative h-5 w-9 rounded-full border transition-colors ${
+        className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
           compareMode
-            ? "border-lime-400 bg-lime-400 light:border-lime-600 light:bg-lime-600"
-            : "border-white/10 bg-white/10 light:border-slate-300 light:bg-slate-300"
+            ? "bg-lime-400 light:bg-lime-600"
+            : "bg-white/15 light:bg-slate-300"
         }`}
         aria-hidden="true"
       >

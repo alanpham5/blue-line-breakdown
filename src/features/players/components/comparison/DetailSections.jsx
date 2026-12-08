@@ -85,6 +85,28 @@ const labelPlacement = (angle) => {
   return { anchor, offsets: [-4, 12] };
 };
 
+const MIN_LABEL_GAP_DEGREES = 60;
+const LABEL_SPREAD_PASSES = 24;
+
+const spreadLabelAngles = (angles) => {
+  const count = angles.length;
+  if (count < 2) return angles;
+  const minGap = Math.min(MIN_LABEL_GAP_DEGREES, 360 / count);
+  const spread = [...angles];
+  for (let pass = 0; pass < LABEL_SPREAD_PASSES; pass += 1) {
+    for (let current = 0; current < count; current += 1) {
+      const next = (current + 1) % count;
+      const wraps = next === 0;
+      const gap = spread[next] + (wraps ? 360 : 0) - spread[current];
+      if (gap >= minGap) continue;
+      const push = (minGap - gap) / 2;
+      spread[current] -= push;
+      spread[next] += push;
+    }
+  }
+  return spread;
+};
+
 const TendencyPie = ({ index, tendencies, rivalTendencies }) => {
   const rivalPercentiles = percentilesByLabel(rivalTendencies);
   const wedges = layoutWedges(
@@ -92,6 +114,9 @@ const TendencyPie = ({ index, tendencies, rivalTendencies }) => {
       ...tendency,
       shade: TENDENCY_SHADES[order],
     }))
+  );
+  const labelAngles = spreadLabelAngles(
+    wedges.map((wedge) => (wedge.startAngle + wedge.endAngle) / 2)
   );
 
   return (
@@ -125,10 +150,10 @@ const TendencyPie = ({ index, tendencies, rivalTendencies }) => {
             className="transition-all duration-700 ease-out"
           />
         ))}
-        {wedges.map((wedge) => {
-          const middle = (wedge.startAngle + wedge.endAngle) / 2;
-          const point = polarPoint(PIE_LABEL_RADIUS, middle);
-          const { anchor, offsets } = labelPlacement(middle);
+        {wedges.map((wedge, wedgeIndex) => {
+          const labelAngle = labelAngles[wedgeIndex];
+          const point = polarPoint(PIE_LABEL_RADIUS, labelAngle);
+          const { anchor, offsets } = labelPlacement(labelAngle);
           const valueOpacity = trailsRival(
             wedge.percentile,
             rivalPercentiles.get(wedge.label)
@@ -587,7 +612,7 @@ const QualityBars = ({ rows }) => (
 );
 
 export const QualityComparison = ({ left, right, labels, isGoalie }) => (
-  <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 export:grid-cols-2 export:gap-6">
+  <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 export:grid-cols-2 export:gap-3.5">
     {qualityGroupsFor(isGoalie).map((group, groupIndex) => {
       const offensive = groupIndex === 0;
       return (

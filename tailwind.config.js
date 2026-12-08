@@ -16,7 +16,7 @@ module.exports = {
     plugin(function ({ addVariant }) {
       addVariant(
         "light",
-        "html.light &:not(.shareable-display-dark .comparison-root *)"
+        "html.light &:not(.shareable-display-dark .comparison-root *):not(.shareable-display-dark.prospect-share-root *)"
       );
       addVariant("export", ".shareable-display-dark &");
     }),

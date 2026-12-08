@@ -265,6 +265,24 @@ export const apiService = {
       }
     );
   },
+  fetchProspectTeams() {
+    return cachedRequest("/v2/prospects/teams", {
+      errorMessage: "Failed to fetch prospect systems",
+    });
+  },
+  fetchTeamProspects(team, limit = 10) {
+    const params = new URLSearchParams({ limit: String(limit) });
+    return cachedRequest(
+      `/v2/prospects/teams/${encodeURIComponent(team)}?${params.toString()}`,
+      { errorMessage: "Failed to fetch prospects" }
+    );
+  },
+  fetchProspect(playerId) {
+    return cachedRequest(
+      `/v2/prospects/players/${encodeURIComponent(playerId)}`,
+      { errorMessage: "Failed to fetch prospect" }
+    );
+  },
   searchTeamsV2(query, limit = 10, { signal } = {}) {
     const params = new URLSearchParams({
       q: query,

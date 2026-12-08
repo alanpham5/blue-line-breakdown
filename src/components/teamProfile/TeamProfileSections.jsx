@@ -104,6 +104,7 @@ export const TeamQualityCard = ({
   rank,
   teamCount,
   shareable = false,
+  children,
 }) => (
   <section
     className={`liquid-glass-strong force-dark-player-card flex h-full flex-col justify-center px-6 py-5 ${shareable ? "rounded-[28px]" : "min-h-[190px] rounded-[32px]"}`}
@@ -131,6 +132,7 @@ export const TeamQualityCard = ({
         shareable={shareable}
       />
     </div>
+    {children}
   </section>
 );
 

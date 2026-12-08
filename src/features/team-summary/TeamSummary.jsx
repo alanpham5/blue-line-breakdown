@@ -20,11 +20,13 @@ import { ShareableModal } from "components/ui/ShareableModal";
 import { BookmarkButton } from "components/ui/BookmarkButton";
 import { ENTITY_TYPES } from "lib/firebase/firestore";
 import { TeamProfileShareablePreview } from "features/team-summary/components/TeamProfileShareablePreview";
+import { FarmSystemLink } from "features/team-summary/components/FarmSystemLink";
 import { playerUtils } from "utils/playerUtils";
 import { useIsMobile } from "hooks/useIsMobile";
 import { useTheme } from "providers/ThemeContext";
 import { useSeasonTeams } from "hooks/useSeasonTeams";
 import { useTeamSeasons } from "hooks/useTeamSeasons";
+import { currentSeasonStart } from "utils/season";
 
 const getSeasonName = (season) =>
   `${season}-${(Number(season) + 1).toString().slice(-2)}`;
@@ -79,6 +81,7 @@ export const TeamSummary = ({ enablePageLoadAnimations = true }) => {
   const [teamClinchStatus, setTeamClinchStatus] = useState(null);
   const [error, setError] = useState("");
   const [showShareableModal, setShowShareableModal] = useState(false);
+  const [farmSystem, setFarmSystem] = useState(null);
   const seasonsList = useTeamSeasons();
   const { teams: teamsList, loading: loadingTeams } =
     useSeasonTeams(tempSeason);
@@ -88,6 +91,24 @@ export const TeamSummary = ({ enablePageLoadAnimations = true }) => {
       ? `${playerUtils.getFullTeamName(team, season)} | Blue Line Breakdown`
       : "Teams | Blue Line Breakdown";
   }, [season, team, teamSummaryData]);
+
+  useEffect(() => {
+    setFarmSystem(null);
+    if (!team || Number(season) !== currentSeasonStart()) return undefined;
+    let active = true;
+    apiService
+      .fetchProspectTeams()
+      .then((result) => {
+        if (!active) return;
+        setFarmSystem(
+          (result.teams || []).find((entry) => entry.team === team) || null
+        );
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [team, season]);
 
   useEffect(() => {
     if (tempTeam && teamsList.length && !teamsList.includes(tempTeam)) {
@@ -383,7 +404,11 @@ export const TeamSummary = ({ enablePageLoadAnimations = true }) => {
                   </div>
                 </div>
               </section>
-              <TeamQualityCard {...teamQuality} />
+              <TeamQualityCard {...teamQuality}>
+                {farmSystem && (
+                  <FarmSystemLink team={team} system={farmSystem} />
+                )}
+              </TeamQualityCard>
             </div>
 
             {identity.length > 0 && <TeamPlaystylePanel identity={identity} />}

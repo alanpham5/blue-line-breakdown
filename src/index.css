@@ -535,6 +535,11 @@ html.light .liquid-glass-strong {
   background: var(--glass-bg) !important;
 }
 
+.shareable-display-dark.shareable-borderless .liquid-glass,
+.shareable-display-dark.shareable-borderless .liquid-glass-strong {
+  border-color: transparent !important;
+}
+
 .shareable-display-dark .liquid-glass-strong {
   background: var(--glass-bg-strong) !important;
 }

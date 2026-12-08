@@ -135,8 +135,8 @@ export const PlayerComparison = ({
       )}
 
       {ready && (
-        <div className="mt-4 space-y-4 sm:mt-6 sm:space-y-6">
-          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-5 export:grid-cols-5">
+        <div className="mt-4 space-y-4 sm:mt-6 sm:space-y-6 export:mt-3.5 export:space-y-3.5">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-5 export:grid-cols-5 export:gap-3.5">
             <div className="lg:col-span-2 export:col-span-2">
               <Verdict verdict={verdict} labels={labels} />
             </div>
@@ -152,7 +152,7 @@ export const PlayerComparison = ({
           <div
             className={
               shareable && !isGoalie
-                ? "grid grid-cols-2 items-stretch gap-6"
+                ? "grid grid-cols-2 items-stretch gap-3.5"
                 : "space-y-4 sm:space-y-6"
             }
           >

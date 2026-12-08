@@ -104,7 +104,7 @@ export const ComparisonSection = ({
   className = "",
 }) => (
   <section
-    className={`liquid-glass-strong liquid-glass-animate relative overflow-hidden rounded-[32px] p-5 sm:p-6 ${className}`}
+    className={`liquid-glass-strong liquid-glass-animate relative overflow-hidden rounded-[32px] p-5 sm:p-6 export:rounded-[28px] ${className}`}
   >
     <header className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <div className="flex min-w-0 items-center gap-2">
