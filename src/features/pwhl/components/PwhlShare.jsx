@@ -404,7 +404,7 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
         </div>
 
         <div className="text-center text-2xl font-bold text-white/80">
-          Data from thepwhl.com
+          Data from HockeyTech and thepwhl.com
         </div>
       </div>
     </div>
