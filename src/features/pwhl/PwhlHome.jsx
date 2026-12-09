@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, Loader2, Shield, Trophy } from "lucide-react";
+import { ArrowRight, Shield, Trophy } from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
 import { pwhlApi } from "features/pwhl/api";
 import {
@@ -46,10 +46,51 @@ const useLoad = (load, deps) => {
   return state;
 };
 
-const Spinner = () => (
-  <div className="flex justify-center py-10">
-    <Loader2 className="pwhl-accent-text h-8 w-8 animate-spin" />
+const SkeletonBar = ({ className = "" }) => (
+  <div className={`bg-white/10 light:bg-slate-200 ${className}`} />
+);
+
+const LeaderColumnSkeleton = ({ rows = 5 }) => (
+  <div className="animate-pulse">
+    <SkeletonBar className="mb-3 ml-2 h-3 w-20 rounded" />
+    {Array.from({ length: rows }).map((_, index) => (
+      <div key={index} className="flex items-center gap-3 px-2 py-2">
+        <SkeletonBar className="h-3 w-4 rounded" />
+        <SkeletonBar className="h-10 w-10 shrink-0 rounded-full" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <SkeletonBar className="h-4 w-28 rounded-lg" />
+          <SkeletonBar className="h-3 w-16 rounded-lg" />
+        </div>
+        <SkeletonBar className="h-5 w-10 rounded-lg" />
+      </div>
+    ))}
   </div>
+);
+
+const TeamGridSkeleton = ({ tiles = 8 }) => (
+  <div className="grid animate-pulse grid-cols-2 gap-2 sm:grid-cols-4">
+    {Array.from({ length: tiles }).map((_, index) => (
+      <div key={index} className="flex flex-col items-center gap-2 px-3 py-4">
+        <SkeletonBar className="h-16 w-16 rounded-full" />
+        <SkeletonBar className="h-4 w-24 rounded-lg" />
+      </div>
+    ))}
+  </div>
+);
+
+const HomeSkeleton = () => (
+  <>
+    <PwhlPanel title="Impact Leaders" icon={Trophy}>
+      <div className="grid gap-4 md:grid-cols-3">
+        {POSITIONS.map((position) => (
+          <LeaderColumnSkeleton key={position} />
+        ))}
+      </div>
+    </PwhlPanel>
+    <PwhlPanel title="Teams" icon={Shield}>
+      <TeamGridSkeleton />
+    </PwhlPanel>
+  </>
 );
 
 const SeasonSelect = ({ seasons, value, onChange }) => (
@@ -97,7 +138,7 @@ const LeaderColumn = ({ position, season, limit }) => {
     () => pwhlApi.leaderboard(position, season),
     [position, season]
   );
-  if (loading && !data) return <Spinner />;
+  if (loading && !data) return <LeaderColumnSkeleton rows={limit} />;
   if (error) return <p className="text-sm text-rose-300">{error}</p>;
   return (
     <div>
@@ -116,7 +157,7 @@ const TeamGrid = ({ season }) => {
     () => pwhlApi.teams(season),
     [season]
   );
-  if (loading && !data) return <Spinner />;
+  if (loading && !data) return <TeamGridSkeleton />;
   if (error) return <p className="text-sm text-rose-300">{error}</p>;
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -171,6 +212,7 @@ export const PwhlHome = () => {
     <PwhlLayout>
       <PwhlSearch />
       {error && <PwhlMessage tone="error">{error}</PwhlMessage>}
+      {!leaderSeason && !error && <HomeSkeleton />}
       {leaderSeason && (
         <>
           <PwhlPanel
@@ -232,7 +274,7 @@ export const PwhlTeams = () => {
           )
         }
       >
-        {season ? <TeamGrid season={season} /> : <Spinner />}
+        {season ? <TeamGrid season={season} /> : <TeamGridSkeleton />}
       </PwhlPanel>
     </PwhlLayout>
   );

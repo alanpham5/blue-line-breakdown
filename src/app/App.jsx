@@ -66,6 +66,10 @@ const LineBuilder = lazyPage(
   "LineBuilder"
 );
 const Loader = lazyPage(() => import("features/loader/Loader"), "Loader");
+const DraftClass = lazyPage(
+  () => import("features/draft/DraftClass"),
+  "DraftClass"
+);
 const ExpansionDraft = lazyPage(
   () => import("features/expansion-draft/ExpansionDraft"),
   "ExpansionDraft"
@@ -195,6 +199,7 @@ const App = () => {
                 <Route path="/teams/roster" element={<Roster />} />
                 <Route path="/teams/prospects" element={<TeamProspects />} />
                 <Route path="/line-builder" element={<LineBuilder />} />
+                <Route path="/draft" element={<DraftClass />} />
                 <Route path="/expansion-draft" element={<ExpansionDraft />} />
                 <Route
                   path="/expansion-draft/result"

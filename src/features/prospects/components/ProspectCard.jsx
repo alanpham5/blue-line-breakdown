@@ -20,12 +20,14 @@ import { ProspectArchetypes } from "features/prospects/components/ProspectArchet
 import { getProspectArchetypes } from "features/prospects/prospectArchetypes";
 
 const NHLE_FULL_RING = 40;
+const RELATIVE_SAVE_RING_SPAN = 2;
 const LATEST_SEASON_ROWS = 6;
-const POSITION_NAMES = {
+export const POSITION_NAMES = {
   C: "Center",
   L: "Left Wing",
   R: "Right Wing",
   D: "Defense",
+  G: "Goalie",
 };
 const SEASON_COLUMNS = [
   { key: "gamesPlayed", label: "GP", tone: "text-white light:text-slate-900" },
@@ -42,6 +44,15 @@ const SEASON_COLUMNS = [
     label: "+/-",
     tone: "text-gray-300 light:text-slate-600",
     visibility: "hidden sm:table-cell export:table-cell",
+  },
+];
+const GOALIE_SEASON_COLUMNS = [
+  { key: "gamesPlayed", label: "GP", tone: "text-white light:text-slate-900" },
+  { key: "savePct", label: "SV%", tone: "text-sky-300 light:text-sky-700" },
+  {
+    key: "goalsAgainstAverage",
+    label: "GAA",
+    tone: "text-amber-300 light:text-amber-700",
   },
 ];
 const LEAGUE_TONES = {
@@ -100,17 +111,39 @@ const RING_STYLES = {
   },
 };
 
-const formatHeight = (inches) =>
+export const formatHeight = (inches) =>
   inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : null;
+
+export const formatSavePct = (value) =>
+  value === null || value === undefined
+    ? "–"
+    : value.toFixed(3).replace(/^0/, "");
+
+export const formatSigned = (value) =>
+  value === null || value === undefined
+    ? "–"
+    : `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
 
 const formatStat = (key, value) => {
   if (value === null || value === undefined) return "–";
   if (key === "plusMinus" && value > 0) return `+${value}`;
+  if (key === "savePct") return formatSavePct(value);
+  if (key === "goalsAgainstAverage") return value.toFixed(2);
   return value;
 };
 
 const formatOne = (value) =>
   value === null || value === undefined ? "–" : value.toFixed(1);
+
+const relativeSaveShare = (value) =>
+  Math.min(
+    1,
+    Math.max(
+      0,
+      ((value ?? -RELATIVE_SAVE_RING_SPAN) + RELATIVE_SAVE_RING_SPAN) /
+        (2 * RELATIVE_SAVE_RING_SPAN)
+    )
+  );
 
 const leagueTone = (league) => LEAGUE_TONES[LEAGUE_GROUPS[league] || "junior"];
 
@@ -119,7 +152,7 @@ export const draftLabel = (draft) =>
     ? `${draft.year} ${getOrdinal(draft.round)} round, #${draft.overall}`
     : "Undrafted";
 
-const Chip = ({ className, children }) => (
+export const Chip = ({ className, children }) => (
   <span
     className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${className}`}
   >
@@ -127,7 +160,7 @@ const Chip = ({ className, children }) => (
   </span>
 );
 
-const LeaguePill = ({ league }) => (
+export const LeaguePill = ({ league }) => (
   <Chip className={leagueTone(league)}>{league}</Chip>
 );
 
@@ -149,7 +182,38 @@ const RingLegend = ({ label, value, sub, tone }) => (
   </div>
 );
 
-const Projection = ({ projection, nhle }) => {
+const statRing = (nhle, goalie) => ({
+  key: "nhle",
+  share: goalie
+    ? relativeSaveShare(goalie.relativeSavePct)
+    : (nhle.points ?? 0) / NHLE_FULL_RING,
+  color: RING_STYLES.nhle.color,
+  glow: RING_STYLES.nhle.glow,
+  trackClassName: RING_STYLES.nhle.track,
+});
+
+const StatLegend = ({ nhle, goalie }) =>
+  goalie ? (
+    <RingLegend
+      label="SV% vs league"
+      value={formatSigned(goalie.relativeSavePct)}
+      sub={
+        goalie.season
+          ? `${formatSavePct(goalie.savePct)} · ${seasonSpan(goalie.season)}`
+          : formatSavePct(goalie.savePct)
+      }
+      tone={RING_STYLES.nhle.text}
+    />
+  ) : (
+    <RingLegend
+      label="NHLe points"
+      value={formatOne(nhle.points)}
+      sub={nhle.season ? `per 82 · ${nhleSeasons(nhle)}` : "per 82"}
+      tone={RING_STYLES.nhle.text}
+    />
+  );
+
+export const Projection = ({ projection, nhle, goalie }) => {
   const odds =
     typeof projection.nhlOdds === "number" ? projection.nhlOdds : null;
   return (
@@ -171,13 +235,7 @@ const Projection = ({ projection, nhle }) => {
             glow: RING_STYLES.peak.glow,
             trackClassName: RING_STYLES.peak.track,
           },
-          {
-            key: "nhle",
-            share: (nhle.points ?? 0) / NHLE_FULL_RING,
-            color: RING_STYLES.nhle.color,
-            glow: RING_STYLES.nhle.glow,
-            trackClassName: RING_STYLES.nhle.track,
-          },
+          statRing(nhle, goalie),
         ]}
       />
       <div className="grid gap-1.5">
@@ -191,12 +249,7 @@ const Projection = ({ projection, nhle }) => {
           value={formatOne(projection.peakIfNhl)}
           tone={RING_STYLES.peak.text}
         />
-        <RingLegend
-          label="NHLe points"
-          value={formatOne(nhle.points)}
-          sub={nhle.season ? `per 82 · ${nhleSeasons(nhle)}` : "per 82"}
-          tone={RING_STYLES.nhle.text}
-        />
+        <StatLegend nhle={nhle} goalie={goalie} />
       </div>
     </div>
   );
@@ -214,70 +267,79 @@ const draftYearLabel = (season, draft) => {
   return offset > 0 ? `DY+${offset}` : `DY${offset}`;
 };
 
-const SeasonTable = ({ seasons, draft }) => (
-  <table className="w-full border-separate border-spacing-y-1 text-xs tabular-nums sm:text-[13px] export:text-[13px]">
-    <thead>
-      <tr className="text-xs font-semibold text-gray-400 light:text-gray-500">
-        <th className="px-1.5 pb-1 text-left font-semibold sm:px-2">Season</th>
-        <th className="px-1 pb-1 text-left font-semibold sm:px-1.5">Team</th>
-        {SEASON_COLUMNS.map((column) => (
-          <th
-            key={column.key}
-            className={`px-1 pb-1 text-right font-semibold sm:px-1.5 ${column.visibility || ""}`}
-          >
-            {column.label}
+const SeasonTable = ({ seasons, draft, goalie }) => {
+  const columns = goalie ? GOALIE_SEASON_COLUMNS : SEASON_COLUMNS;
+  return (
+    <table className="w-full border-separate border-spacing-y-1 text-xs tabular-nums sm:text-[13px] export:text-[13px]">
+      <thead>
+        <tr className="text-xs font-semibold text-gray-400 light:text-gray-500">
+          <th className="px-1.5 pb-1 text-left font-semibold sm:px-2">
+            Season
           </th>
-        ))}
-        <th className="px-1.5 pb-1 text-right font-semibold sm:px-2">NHLe</th>
-      </tr>
-    </thead>
-    <tbody>
-      {seasons.map((line) => {
-        const draftYear = draftYearLabel(line.season, draft);
-        return (
-          <tr
-            key={`${line.season}-${line.league}-${line.team}`}
-            className="bg-white/[0.04] light:bg-slate-900/[0.035]"
-          >
-            <td className="whitespace-nowrap rounded-l-xl px-1.5 py-1.5 font-semibold leading-tight text-white light:text-gray-900 sm:px-2">
-              {seasonSpan(line.season)}
-              {draftYear && (
-                <div className="text-[11px] font-semibold text-lime-300/80 light:text-lime-700">
-                  {draftYear}
-                </div>
-              )}
-            </td>
-            <td className="w-full max-w-0 px-1 py-1.5 sm:px-1.5">
-              <span
-                className={`inline-block max-w-full truncate rounded-full px-2 py-px align-middle text-[11px] font-semibold ${leagueTone(line.league)}`}
-              >
-                {line.league}
-              </span>
-              <div className="truncate text-[11px] leading-tight text-gray-400 light:text-slate-500">
-                {line.team}
-              </div>
-            </td>
-            {SEASON_COLUMNS.map((column) => (
-              <td
-                key={column.key}
-                className={`px-1 py-1.5 text-right font-semibold sm:px-1.5 ${column.tone} ${column.visibility || ""}`}
-              >
-                {formatStat(column.key, line[column.key])}
-              </td>
-            ))}
-            <td
-              className={`rounded-r-xl px-1.5 py-1.5 text-right font-extrabold sm:px-2 ${RING_STYLES.nhle.text}`}
+          <th className="px-1 pb-1 text-left font-semibold sm:px-1.5">Team</th>
+          {columns.map((column) => (
+            <th
+              key={column.key}
+              className={`px-1 pb-1 text-right font-semibold sm:px-1.5 ${column.visibility || ""}`}
             >
-              {formatOne(line.nhlePoints)}
-            </td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
-);
+              {column.label}
+            </th>
+          ))}
+          <th className="px-1.5 pb-1 text-right font-semibold sm:px-2">
+            {goalie ? "vs Lg" : "NHLe"}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {seasons.map((line) => {
+          const draftYear = draftYearLabel(line.season, draft);
+          return (
+            <tr
+              key={`${line.season}-${line.league}-${line.team}`}
+              className="bg-white/[0.04] light:bg-slate-900/[0.035]"
+            >
+              <td className="whitespace-nowrap rounded-l-xl px-1.5 py-1.5 font-semibold leading-tight text-white light:text-gray-900 sm:px-2">
+                {seasonSpan(line.season)}
+                {draftYear && (
+                  <div className="text-[11px] font-semibold text-lime-300/80 light:text-lime-700">
+                    {draftYear}
+                  </div>
+                )}
+              </td>
+              <td className="w-full max-w-0 px-1 py-1.5 sm:px-1.5">
+                <span
+                  className={`inline-block max-w-full truncate rounded-full px-2 py-px align-middle text-[11px] font-semibold ${leagueTone(line.league)}`}
+                >
+                  {line.league}
+                </span>
+                <div className="truncate text-[11px] leading-tight text-gray-400 light:text-slate-500">
+                  {line.team}
+                </div>
+              </td>
+              {columns.map((column) => (
+                <td
+                  key={column.key}
+                  className={`px-1 py-1.5 text-right font-semibold sm:px-1.5 ${column.tone} ${column.visibility || ""}`}
+                >
+                  {formatStat(column.key, line[column.key])}
+                </td>
+              ))}
+              <td
+                className={`rounded-r-xl px-1.5 py-1.5 text-right font-extrabold sm:px-2 ${RING_STYLES.nhle.text}`}
+              >
+                {goalie
+                  ? formatSigned(line.relativeSavePct)
+                  : formatOne(line.nhlePoints)}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+};
 
-const SectionTitle = ({ icon: Icon, tone, action, children }) => (
+export const SectionTitle = ({ icon: Icon, tone, action, children }) => (
   <div className="mb-1 flex min-h-[28px] items-center gap-2 px-1">
     <Icon className={`h-4 w-4 ${tone}`} />
     <h4 className="text-base font-bold tracking-display text-white light:text-gray-900">
@@ -287,7 +349,7 @@ const SectionTitle = ({ icon: Icon, tone, action, children }) => (
   </div>
 );
 
-const SeasonsSection = ({ seasons, draft, shareable }) => {
+export const SeasonsSection = ({ seasons, draft, shareable, goalie }) => {
   const [showOlder, setShowOlder] = useState(false);
   const hasOlder = seasons.length > LATEST_SEASON_ROWS;
   const canToggle = hasOlder && !shareable;
@@ -317,7 +379,7 @@ const SeasonsSection = ({ seasons, draft, shareable }) => {
         Seasons
       </SectionTitle>
       {seasons.length > 0 ? (
-        <SeasonTable seasons={shown} draft={draft} />
+        <SeasonTable seasons={shown} draft={draft} goalie={goalie} />
       ) : (
         <p className="px-1 text-sm text-gray-400 light:text-gray-500">
           No league seasons on record.
@@ -372,12 +434,15 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
   const teamColor = playerUtils.getTeamColor(prospect.team, null, theme);
   const headshot = prospect.headshot || playerUtils.getDefaultHeadshot();
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const isGoalie = prospect.position === "G";
   const hasNhlTime =
     prospect.priorNhlGames > 0 ||
     prospect.seasons.some((line) => line.league === "NHL");
   const bio = [
     prospect.age ? `${prospect.age.toFixed(1)} years old` : null,
-    prospect.shoots ? `Shoots ${prospect.shoots}` : null,
+    prospect.shoots
+      ? `${isGoalie ? "Catches" : "Shoots"} ${prospect.shoots}`
+      : null,
     formatHeight(prospect.heightInches),
     prospect.weightPounds ? `${prospect.weightPounds} lb` : null,
   ].filter(Boolean);
@@ -444,10 +509,14 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
         </div>
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5 export:flex-row export:items-center export:gap-5">
           <ProspectArchetypes
-            archetypes={getProspectArchetypes(prospect)}
+            archetypes={isGoalie ? [] : getProspectArchetypes(prospect)}
             forceDark={shareable}
           />
-          <Projection projection={prospect.projection} nhle={prospect.nhle} />
+          <Projection
+            projection={prospect.projection}
+            nhle={prospect.nhle}
+            goalie={prospect.goalie}
+          />
         </div>
       </div>
 
@@ -464,6 +533,7 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
           seasons={prospect.seasons}
           draft={prospect.draft}
           shareable={shareable}
+          goalie={isGoalie}
         />
         <section className="min-w-0">
           <SectionTitle

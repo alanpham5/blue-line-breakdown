@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Users, Shield, Info, Trophy, Layers } from "lucide-react";
+import { Users, Shield, Info, Trophy, Layers, ListOrdered } from "lucide-react";
 import { AccountMenu } from "features/auth/components/AccountMenu";
 import { linesPath } from "hooks/useLinesEnabled";
+import { draftPath, useDraftEnabled } from "hooks/useDraftEnabled";
 const SHOW_EXPANSION_NAV = false;
 const navLinkClassName = ({ isActive }) =>
   [
@@ -20,6 +21,7 @@ const bottomNavLinkClassName = ({ isActive }) =>
   ].join(" ");
 export const Header = () => {
   const [isVisible, setIsVisible] = useState(true);
+  const draftEnabled = useDraftEnabled();
   useEffect(() => {
     let ticking = false;
     let lastY = window.pageYOffset;
@@ -118,9 +120,33 @@ export const Header = () => {
                       </span>
                     </NavLink>
                   </li>
+                  {draftEnabled && (
+                    <li>
+                      <NavLink
+                        to={draftPath("/draft")}
+                        className={navLinkClassName}
+                      >
+                        <span className="flex items-center gap-1.5">
+                          Draft
+                          <span
+                            className="inline-flex items-center rounded-full px-1.5 py-0.5 text-[0.6rem] font-bold"
+                            style={{
+                              background: "var(--btn-accent)",
+                              color: "var(--btn-accent-text)",
+                            }}
+                          >
+                            Beta
+                          </span>
+                        </span>
+                      </NavLink>
+                    </li>
+                  )}
                   {SHOW_EXPANSION_NAV && (
                     <li>
-                      <NavLink to="/expansion-draft" className={navLinkClassName}>
+                      <NavLink
+                        to="/expansion-draft"
+                        className={navLinkClassName}
+                      >
                         <span className="flex items-center gap-1.5">
                           Expansion
                           <span
@@ -185,6 +211,26 @@ export const Header = () => {
             </div>
             <span>Lines</span>
           </NavLink>
+          {draftEnabled && (
+            <NavLink
+              to={draftPath("/draft")}
+              className={bottomNavLinkClassName}
+            >
+              <div className="relative">
+                <ListOrdered className="h-5 w-5 mb-0.5" />
+                <span
+                  className="absolute -top-1 -right-6 inline-flex items-center rounded-full px-1 text-[0.5rem] font-bold"
+                  style={{
+                    background: "var(--btn-accent)",
+                    color: "var(--btn-accent-text)",
+                  }}
+                >
+                  Beta
+                </span>
+              </div>
+              <span>Draft</span>
+            </NavLink>
+          )}
           {SHOW_EXPANSION_NAV && (
             <NavLink to="/expansion-draft" className={bottomNavLinkClassName}>
               <div className="relative">

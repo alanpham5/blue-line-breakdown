@@ -277,6 +277,19 @@ export const apiService = {
       { errorMessage: "Failed to fetch prospects" }
     );
   },
+  fetchDraftClass({ limit = 32, offset = 0, round, sort, team, year } = {}) {
+    const params = new URLSearchParams({
+      limit: String(limit),
+      offset: String(offset),
+    });
+    if (round) params.set("round", String(round));
+    if (sort) params.set("sort", sort);
+    if (team) params.set("team", team);
+    if (year) params.set("year", String(year));
+    return cachedRequest(`/v2/prospects/draft?${params.toString()}`, {
+      errorMessage: "Failed to fetch the draft class",
+    });
+  },
   fetchProspect(playerId) {
     return cachedRequest(
       `/v2/prospects/players/${encodeURIComponent(playerId)}`,

@@ -14,6 +14,7 @@ const STATIC_PAGE_TITLES = {
   "/teams/profile-preview": "Team Profile Preview",
   "/teams/roster": "Roster",
   "/line-builder": "Line Builder",
+  "/draft": "Draft Class",
   "/expansion-draft": "Expansion Draft",
   "/expansion-draft/result": "Expansion Draft Results",
   "/expansion-draft/leaderboard": "Expansion Draft Leaderboard",
