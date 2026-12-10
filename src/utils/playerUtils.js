@@ -73,6 +73,15 @@ export const playerUtils = {
     if (playerId === 8480068 && parseInt(season) === 2026) {
       return "/poehling.png";
     }
+    if (playerId === 8484806 && parseInt(season) === 2026) {
+      return "/dickinson.jpg";
+    }
+    if (playerId === 8475200 && parseInt(season) === 2026) {
+      return "/orlov.png";
+    }
+    if (playerId === 8484859 && parseInt(season) === 2026) {
+      return "/solberg.png";
+    }
     if (playerId === 8471675 && parseInt(season) === 2009) {
       return "/crosby.png";
     }
