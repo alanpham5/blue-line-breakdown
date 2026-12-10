@@ -116,20 +116,17 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
             .filter(Boolean)
             .join("  •  ")}
         </div>
-        <div
-          className="mt-2 flex items-center gap-6 text-[1.25rem] font-medium text-gray-300"
-          data-export-nudge={6}
-        >
+        <div className="mt-2 flex items-center gap-6 text-[1.25rem] font-medium text-gray-300">
           {biometrics?.height && (
             <span className="inline-flex items-center gap-2">
               <Ruler className="h-5 w-5 text-violet-300" />
-              {biometrics.height}
+              <span data-export-nudge={6}>{biometrics.height}</span>
             </span>
           )}
           {player.age && (
             <span className="inline-flex items-center gap-2">
               <Calendar className="h-5 w-5 text-violet-300" />
-              Age {player.age}
+              <span data-export-nudge={6}>Age {player.age}</span>
             </span>
           )}
         </div>
