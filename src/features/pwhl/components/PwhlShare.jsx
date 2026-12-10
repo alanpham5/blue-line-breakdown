@@ -539,7 +539,6 @@ export const PwhlRookieShareCard = ({ data }) => {
           />
           <ProjectionTile pwhle={data.pwhle} />
         </div>
-        {data.pwhlStats && <StatsRow stats={data.pwhlStats} />}
         <div className="grid grid-cols-2 gap-3.5">
           {data.collegeProfile && (
             <SharePanel
