@@ -120,13 +120,13 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
           {biometrics?.height && (
             <span className="inline-flex items-center gap-2">
               <Ruler className="h-5 w-5 text-violet-300" />
-              <span data-export-nudge={6}>{biometrics.height}</span>
+              <span data-export-nudge={10}>{biometrics.height}</span>
             </span>
           )}
           {player.age && (
             <span className="inline-flex items-center gap-2">
               <Calendar className="h-5 w-5 text-violet-300" />
-              <span data-export-nudge={6}>Age {player.age}</span>
+              <span data-export-nudge={10}>Age {player.age}</span>
             </span>
           )}
         </div>
