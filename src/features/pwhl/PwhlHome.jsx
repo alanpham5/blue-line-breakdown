@@ -118,7 +118,12 @@ const LeaderRow = ({ player, rank }) => (
     <span className="w-5 text-right text-sm font-bold text-gray-500">
       {rank}
     </span>
-    <Headshot src={player.headshot} name={player.name} size="h-10 w-10" />
+    <Headshot
+      src={player.headshot}
+      name={player.name}
+      team={player.team}
+      size="h-10 w-10"
+    />
     <div className="min-w-0 flex-1">
       <FitText className="font-semibold text-white light:text-gray-900">
         {player.name}

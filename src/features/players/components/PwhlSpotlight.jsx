@@ -35,6 +35,7 @@ export const PwhlSpotlightCard = ({ spotlight }) => (
         <Headshot
           src={spotlight.headshot}
           name={spotlight.name}
+          team={spotlight.team}
           size="h-16 w-16 sm:h-20 sm:w-20"
         />
         <SpotlightBadge
@@ -67,6 +68,7 @@ const SpotlightShareEntry = ({ spotlight, size, nameClassName }) => (
       <Headshot
         src={playerUtils.getCorsWrappedUrl(spotlight.headshot)}
         name={spotlight.name}
+        team={spotlight.team}
         size={size}
         forceDark
       />

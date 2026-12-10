@@ -62,7 +62,12 @@ const GOALIE_METRIC_GROUPS = [
 const leaderHref = (player) => playerPath(player.playerId, player.season);
 
 const LeaderAvatar = ({ player }) => (
-  <Headshot src={player.headshot} name={player.name} size="h-8 w-8" />
+  <Headshot
+    src={player.headshot}
+    name={player.name}
+    team={player.team}
+    size="h-8 w-8"
+  />
 );
 
 const teamOptions = (players) =>

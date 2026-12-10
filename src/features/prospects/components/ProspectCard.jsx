@@ -111,6 +111,11 @@ const RING_STYLES = {
   },
 };
 
+const BUST_RISK_TONE = "text-amber-400 light:text-amber-600";
+
+const formatPercent = (share) =>
+  share === null ? "–" : `${Math.round(share * 100)}%`;
+
 export const formatHeight = (inches) =>
   inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : null;
 
@@ -216,6 +221,8 @@ const StatLegend = ({ nhle, goalie }) =>
 export const Projection = ({ projection, nhle, goalie }) => {
   const odds =
     typeof projection.nhlOdds === "number" ? projection.nhlOdds : null;
+  const bustRisk =
+    typeof projection.bustRisk === "number" ? projection.bustRisk : null;
   return (
     <div className="flex items-center gap-4">
       <ActivityRings
@@ -239,11 +246,20 @@ export const Projection = ({ projection, nhle, goalie }) => {
         ]}
       />
       <div className="grid gap-1.5">
-        <RingLegend
-          label="NHL odds"
-          value={odds === null ? "–" : `${Math.round(odds * 100)}%`}
-          tone={RING_STYLES.odds.text}
-        />
+        <div className="flex gap-5">
+          <RingLegend
+            label="NHL odds"
+            value={formatPercent(odds)}
+            tone={RING_STYLES.odds.text}
+          />
+          {bustRisk !== null && (
+            <RingLegend
+              label="Bust risk"
+              value={formatPercent(bustRisk)}
+              tone={BUST_RISK_TONE}
+            />
+          )}
+        </div>
         <RingLegend
           label="eImpact if NHL"
           value={formatOne(projection.peakIfNhl)}

@@ -140,7 +140,7 @@ const SortHeader = ({ column, sort, onSort, align }) => {
   );
 };
 
-const RosterTable = ({ players, columns, season }) => {
+const RosterTable = ({ players, columns, season, team }) => {
   const [sort, setSort] = useState({ key: "impact", direction: "desc" });
   const allColumns = [nameColumn, ...columns, IMPACT_COLUMN];
   const sortColumn =
@@ -195,6 +195,7 @@ const RosterTable = ({ players, columns, season }) => {
                   <Headshot
                     src={player.headshot}
                     name={player.name}
+                    team={team}
                     size="hidden h-9 w-9 sm:block"
                   />
                   <FitText as="span" className="min-w-0 flex-1">
@@ -323,6 +324,7 @@ export const PwhlRoster = () => {
                   players={data[group.key]}
                   columns={group.columns}
                   season={data.season}
+                  team={data.team.id}
                 />
               </PwhlPanel>
             )

@@ -17,6 +17,7 @@ import {
 import silhouetteForDark from "features/pwhl/assets/skater-silhouette-light.png";
 import silhouetteForLight from "features/pwhl/assets/skater-silhouette-dark.png";
 import nhlShield from "features/pwhl/assets/nhl-shield.png";
+import sanJoseSeaLion from "features/pwhl/assets/san-jose-sea-lion.jpg";
 import { FitText } from "features/pwhl/components/FitText";
 import { isSantaHatMonth } from "utils/santaHat";
 
@@ -65,9 +66,22 @@ const SantaHat = () => (
   />
 );
 
-const HeadshotFrame = ({ src, name, size, ring, forceDark, santaHat }) => {
+const TEAM_FALLBACK_HEADSHOTS = { SJ: sanJoseSeaLion };
+
+const teamFallbackHeadshot = (team) => TEAM_FALLBACK_HEADSHOTS[team] || null;
+
+const HeadshotFrame = ({
+  src,
+  name,
+  team,
+  size,
+  ring,
+  forceDark,
+  santaHat,
+}) => {
   const [failed, setFailed] = useState(false);
   const hasPhoto = Boolean(src) && !failed;
+  const fallback = teamFallbackHeadshot(team);
   return (
     <div className={`${size} relative shrink-0`}>
       <div
@@ -82,6 +96,12 @@ const HeadshotFrame = ({ src, name, size, ring, forceDark, santaHat }) => {
             onError={() => setFailed(true)}
             className="h-full w-full object-cover"
           />
+        ) : fallback ? (
+          <img
+            src={fallback}
+            alt={name}
+            className="h-full w-full object-cover"
+          />
         ) : (
           <Silhouette name={name} forceDark={forceDark} />
         )}
@@ -94,6 +114,7 @@ const HeadshotFrame = ({ src, name, size, ring, forceDark, santaHat }) => {
 export const Headshot = ({
   src,
   name,
+  team,
   size = "h-16 w-16",
   ring = false,
   forceDark = false,
@@ -103,6 +124,7 @@ export const Headshot = ({
     key={src || "none"}
     src={src}
     name={name}
+    team={team}
     size={size}
     ring={ring}
     forceDark={forceDark}
@@ -150,6 +172,7 @@ export const PwhlPlayerHeader = ({
           <Headshot
             src={player.headshot}
             name={player.name}
+            team={player.team}
             size="h-28 w-28 lg:h-32 lg:w-32"
             ring
           />
@@ -235,13 +258,19 @@ export const PlayerTile = ({
   valueLabel = "Impact",
   showLogo = false,
   santaHat = true,
+  team = player.team,
 }) => (
   <Link
     to={href}
     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     className="group flex min-w-0 flex-col items-center rounded-3xl px-2 py-3 text-center transition hover:-translate-y-1 hover:bg-white/[0.04] light:hover:bg-slate-900/[0.03]"
   >
-    <Headshot src={player.headshot} name={player.name} santaHat={santaHat} />
+    <Headshot
+      src={player.headshot}
+      name={player.name}
+      team={team}
+      santaHat={santaHat}
+    />
     <FitText className="mt-2 w-full text-sm font-semibold text-white light:text-gray-900">
       {player.name}
     </FitText>

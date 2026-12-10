@@ -138,6 +138,7 @@ export const PwhlSearch = ({
                   <Headshot
                     src={result.headshot}
                     name={result.name}
+                    team={result.team || result.latestTeam}
                     size="h-9 w-9"
                   />
                 )}

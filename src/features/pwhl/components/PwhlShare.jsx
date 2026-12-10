@@ -95,6 +95,7 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
       <Headshot
         src={exportable(player.headshot)}
         name={player.name}
+        team={player.team}
         size="h-[150px] w-[150px]"
         ring
         forceDark
@@ -185,6 +186,7 @@ const StatsRow = ({ stats }) => {
 const SimilarEntry = ({
   name,
   headshot,
+  team,
   detail,
   similarity,
   santaHat = true,
@@ -194,6 +196,7 @@ const SimilarEntry = ({
       <Headshot
         src={exportable(headshot)}
         name={name}
+        team={team}
         size="h-[92px] w-[92px]"
         forceDark
         santaHat={santaHat}
@@ -222,6 +225,7 @@ const SimilarEntries = ({ players, isCareer }) =>
       key={`${similar.playerId}-${similar.season}`}
       name={similar.name}
       headshot={similar.headshot}
+      team={similar.team}
       similarity={similar.similarity}
       detail={similarDetail(similar, isCareer)}
     />

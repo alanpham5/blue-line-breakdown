@@ -55,6 +55,7 @@ const TopPlayers = ({ data }) => {
               <PlayerTile
                 key={player.playerId}
                 player={player}
+                team={data.teamId}
                 href={playerPath(player.playerId, data.season)}
                 value={percent(player.impactPercentile)}
               />

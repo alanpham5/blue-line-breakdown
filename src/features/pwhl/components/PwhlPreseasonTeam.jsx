@@ -41,9 +41,14 @@ const PlayerName = ({ player }) => {
   );
 };
 
-const RosterRow = ({ player }) => (
+const RosterRow = ({ player, team }) => (
   <li className="flex items-center gap-3 py-2.5">
-    <Headshot src={player.headshot} name={player.name} size="h-11 w-11" />
+    <Headshot
+      src={player.headshot}
+      name={player.name}
+      team={team}
+      size="h-11 w-11"
+    />
     <div className="min-w-0 flex-1">
       <PlayerName player={player} />
       <div className="truncate text-xs text-gray-400 light:text-gray-500">
@@ -62,12 +67,12 @@ const RosterRow = ({ player }) => (
   </li>
 );
 
-const RosterGroup = ({ title, icon, players }) => (
+const RosterGroup = ({ title, icon, players, team }) => (
   <PwhlPanel title={title} icon={icon}>
     {players.length ? (
       <ul className="divide-y divide-white/10 light:divide-slate-900/10">
         {players.map((player) => (
-          <RosterRow key={player.playerId} player={player} />
+          <RosterRow key={player.playerId} player={player} team={team} />
         ))}
       </ul>
     ) : (
@@ -92,6 +97,7 @@ export const PwhlPreseasonTeam = ({ data, onSeasonChange }) => (
           title={title}
           icon={icon}
           players={data[key] || []}
+          team={data.teamId}
         />
       ))}
     </div>
