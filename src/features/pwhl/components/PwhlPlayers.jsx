@@ -19,6 +19,7 @@ import silhouetteForLight from "features/pwhl/assets/skater-silhouette-dark.png"
 import nhlShield from "features/pwhl/assets/nhl-shield.png";
 import sanJoseSeaLion from "features/pwhl/assets/san-jose-sea-lion.jpg";
 import { FitText } from "features/pwhl/components/FitText";
+import { localHeadshot } from "features/pwhl/localHeadshots";
 import { isSantaHatMonth } from "utils/santaHat";
 
 export const TeamLogo = ({ src, name, className = "h-5 w-5" }) =>
@@ -79,8 +80,10 @@ const HeadshotFrame = ({
   forceDark,
   santaHat,
 }) => {
-  const [failed, setFailed] = useState(false);
-  const hasPhoto = Boolean(src) && !failed;
+  const photos = [localHeadshot(name), src].filter(Boolean);
+  const [failedCount, setFailedCount] = useState(0);
+  const photo = photos[failedCount];
+  const hasPhoto = Boolean(photo);
   const fallback = teamFallbackHeadshot(team);
   return (
     <div className={`${size} relative shrink-0`}>
@@ -91,9 +94,10 @@ const HeadshotFrame = ({
       >
         {hasPhoto ? (
           <img
-            src={src}
+            key={photo}
+            src={photo}
             alt={name}
-            onError={() => setFailed(true)}
+            onError={() => setFailedCount((count) => count + 1)}
             className="h-full w-full object-cover"
           />
         ) : fallback ? (
@@ -121,7 +125,7 @@ export const Headshot = ({
   santaHat = true,
 }) => (
   <HeadshotFrame
-    key={src || "none"}
+    key={`${src || "none"}|${name || ""}`}
     src={src}
     name={name}
     team={team}
