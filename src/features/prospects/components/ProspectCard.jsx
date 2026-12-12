@@ -17,6 +17,10 @@ import { ActivityRings } from "features/prospects/components/ActivityRings";
 import { CompCloud } from "features/prospects/components/CompCloud";
 import { RING_CYAN, RING_GREEN, RING_RED } from "features/prospects/ringColors";
 import { ProspectArchetypes } from "features/prospects/components/ProspectArchetypes";
+import {
+  RoleCell,
+  rolesBySeason,
+} from "features/prospects/components/RoleProjection";
 import { getProspectArchetypes } from "features/prospects/prospectArchetypes";
 
 const NHLE_FULL_RING = 40;
@@ -283,8 +287,10 @@ const draftYearLabel = (season, draft) => {
   return offset > 0 ? `DY+${offset}` : `DY${offset}`;
 };
 
-const SeasonTable = ({ seasons, draft, goalie }) => {
+const SeasonTable = ({ seasons, draft, goalie, roleProjections }) => {
   const columns = goalie ? GOALIE_SEASON_COLUMNS : SEASON_COLUMNS;
+  const roles = rolesBySeason(roleProjections);
+  const showRoles = !goalie && roles.size > 0;
   return (
     <table className="w-full border-separate border-spacing-y-1 text-xs tabular-nums sm:text-[13px] export:text-[13px]">
       <thead>
@@ -303,12 +309,22 @@ const SeasonTable = ({ seasons, draft, goalie }) => {
           ))}
           <th className="px-1.5 pb-1 text-right font-semibold sm:px-2">
             {goalie ? "vs Lg" : "NHLe"}
+            {showRoles && (
+              <span className="sm:hidden export:hidden"> / Proj. Role</span>
+            )}
           </th>
+          {showRoles && (
+            <th className="hidden px-1.5 pb-1 text-right font-semibold sm:table-cell sm:px-2 export:table-cell">
+              Proj. Role
+            </th>
+          )}
         </tr>
       </thead>
       <tbody>
-        {seasons.map((line) => {
+        {seasons.map((line, index) => {
           const draftYear = draftYearLabel(line.season, draft);
+          const firstOfSeason =
+            index === 0 || seasons[index - 1].season !== line.season;
           return (
             <tr
               key={`${line.season}-${line.league}-${line.team}`}
@@ -341,12 +357,24 @@ const SeasonTable = ({ seasons, draft, goalie }) => {
                 </td>
               ))}
               <td
-                className={`rounded-r-xl px-1.5 py-1.5 text-right font-extrabold sm:px-2 ${RING_STYLES.nhle.text}`}
+                className={`rounded-r-xl px-1.5 py-1.5 text-right font-extrabold sm:px-2 ${showRoles ? "sm:rounded-r-none export:rounded-r-none" : ""} ${RING_STYLES.nhle.text}`}
               >
                 {goalie
                   ? formatSigned(line.relativeSavePct)
                   : formatOne(line.nhlePoints)}
+                {showRoles && firstOfSeason && roles.has(line.season) && (
+                  <div className="mt-0.5 text-[10px] font-semibold text-white light:text-gray-900 sm:hidden export:hidden">
+                    <RoleCell projection={roles.get(line.season)} compact />
+                  </div>
+                )}
               </td>
+              {showRoles && (
+                <td className="hidden rounded-r-xl px-1.5 py-1.5 text-right text-xs font-semibold text-white light:text-gray-900 sm:table-cell sm:px-2 export:table-cell">
+                  {firstOfSeason && (
+                    <RoleCell projection={roles.get(line.season)} />
+                  )}
+                </td>
+              )}
             </tr>
           );
         })}
@@ -365,7 +393,13 @@ export const SectionTitle = ({ icon: Icon, tone, action, children }) => (
   </div>
 );
 
-export const SeasonsSection = ({ seasons, draft, shareable, goalie }) => {
+export const SeasonsSection = ({
+  seasons,
+  draft,
+  shareable,
+  goalie,
+  roleProjections,
+}) => {
   const [showOlder, setShowOlder] = useState(false);
   const hasOlder = seasons.length > LATEST_SEASON_ROWS;
   const canToggle = hasOlder && !shareable;
@@ -395,7 +429,12 @@ export const SeasonsSection = ({ seasons, draft, shareable, goalie }) => {
         Seasons
       </SectionTitle>
       {seasons.length > 0 ? (
-        <SeasonTable seasons={shown} draft={draft} goalie={goalie} />
+        <SeasonTable
+          seasons={shown}
+          draft={draft}
+          goalie={goalie}
+          roleProjections={roleProjections}
+        />
       ) : (
         <p className="px-1 text-sm text-gray-400 light:text-gray-500">
           No league seasons on record.
@@ -550,6 +589,7 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
           draft={prospect.draft}
           shareable={shareable}
           goalie={isGoalie}
+          roleProjections={prospect.roleProjections}
         />
         <section className="min-w-0">
           <SectionTitle

@@ -21,7 +21,11 @@ const recentSeason = (result, currentSeason) =>
     ? Number(result.latestSeason)
     : null;
 
+const prospectCardPath = (result) =>
+  `/teams/prospects?team=${encodeURIComponent(result.prospectTeam)}&prospect=${result.playerId}`;
+
 const playerPagePath = (result, currentSeason) => {
+  if (result.prospectTeam) return prospectCardPath(result);
   const season = recentSeason(result, currentSeason);
   return season
     ? `/players/v2/${result.playerId}?season=${season}`
@@ -30,6 +34,10 @@ const playerPagePath = (result, currentSeason) => {
 
 const prefetchPlayerPage = (result, currentSeason) => {
   if (result?.type !== "player" || !result.playerId) return;
+  if (result.prospectTeam) {
+    apiService.fetchTeamProspects(result.prospectTeam).catch(() => {});
+    return;
+  }
   const season = recentSeason(result, currentSeason);
   const request = season
     ? apiService.fetchPlayerProfileV2(result.playerId, season)
@@ -93,6 +101,8 @@ export const GeneralSearch = ({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const isPlayerScope = scope === "players";
+  const opensProspectCards =
+    !onResultSelect && playerResultPath === playerPagePath;
   const isTeamScope = scope === "teams";
   const [localIndex, setLocalIndex] = useState(null);
   const currentSeason = localIndex?.currentSeason ?? null;
@@ -129,6 +139,7 @@ export const GeneralSearch = ({
       const localResults = matchSearchIndex(localIndex, trimmed, {
         scope,
         limit: 10,
+        includeProspects: opensProspectCards,
       });
       if (localResults.length > 0) {
         setResults(localResults);
@@ -189,7 +200,15 @@ export const GeneralSearch = ({
       window.clearTimeout(timeoutId);
       controller.abort();
     };
-  }, [currentSeason, isPlayerScope, isTeamScope, localIndex, query, scope]);
+  }, [
+    currentSeason,
+    isPlayerScope,
+    isTeamScope,
+    localIndex,
+    opensProspectCards,
+    query,
+    scope,
+  ]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -465,7 +484,7 @@ export const GeneralSearch = ({
                           <span>
                             {isTeam
                               ? `${result.team} · Team`
-                              : `${result.team || "NHL"} · ${result.position}`}
+                              : `${result.team || "NHL"} · ${result.position}${result.prospectTeam ? " prospect" : ""}`}
                           </span>
                         </p>
                       </div>

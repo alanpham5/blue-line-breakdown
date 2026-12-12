@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Loader2, Sprout } from "lucide-react";
 import { apiService } from "lib/api/apiService";
@@ -58,10 +58,14 @@ const FarmSystemCard = ({ system }) => {
   );
 };
 
+const prospectCardId = (playerId) => `prospect-${playerId}`;
+
 export const TeamProspects = () => {
   const [searchParams] = useSearchParams();
   const { actualTheme } = useTheme();
   const team = (searchParams.get("team") || "").toUpperCase();
+  const focusedProspect = Number(searchParams.get("prospect")) || null;
+  const scrolledToRef = useRef(null);
   const season = currentSeasonStart();
   const [data, setData] = useState(null);
   const [system, setSystem] = useState(null);
@@ -124,6 +128,25 @@ export const TeamProspects = () => {
     : null;
   const prospects = data?.prospects || [];
   const hiddenCount = (data?.prospectCount || 0) - prospects.length;
+  const focusedLoaded = prospects.some(
+    (prospect) => prospect.playerId === focusedProspect
+  );
+
+  useEffect(() => {
+    if (!focusedProspect || !data || loading) return;
+    if (!focusedLoaded) {
+      if (hiddenCount > 0) setShowAll(true);
+      return;
+    }
+    const key = `${team}-${focusedProspect}`;
+    if (scrolledToRef.current === key) return;
+    scrolledToRef.current = key;
+    window.requestAnimationFrame(() =>
+      document
+        .getElementById(prospectCardId(focusedProspect))
+        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+    );
+  }, [data, focusedLoaded, focusedProspect, hiddenCount, loading, team]);
 
   return (
     <div className="min-h-screen ice-background px-4 pb-10 pt-5 text-white light:text-gray-900 sm:px-6 sm:py-8">
@@ -192,11 +215,16 @@ export const TeamProspects = () => {
             className={`space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
           >
             {prospects.map((prospect) => (
-              <ProspectCard
+              <div
                 key={prospect.playerId}
-                prospect={prospect}
-                onShare={() => setSharedProspect(prospect)}
-              />
+                id={prospectCardId(prospect.playerId)}
+                className="scroll-mt-24"
+              >
+                <ProspectCard
+                  prospect={prospect}
+                  onShare={() => setSharedProspect(prospect)}
+                />
+              </div>
             ))}
             {(hiddenCount > 0 || showAll) && (
               <div className="flex justify-center pt-2">

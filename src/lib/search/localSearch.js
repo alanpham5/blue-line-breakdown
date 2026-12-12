@@ -20,23 +20,55 @@ const toEntry = (fields) => {
   };
 };
 
-const buildIndex = ({ players = [], teams = [], currentSeason = null }) => {
+const prospectOnlyEntries = (prospects, profiledIds) =>
+  prospects
+    .filter(([playerId]) => !profiledIds.has(playerId))
+    .map(([playerId, name, position, team, latestSeason]) =>
+      toEntry({
+        type: "player",
+        playerId,
+        name,
+        position,
+        team,
+        latestSeason,
+        prominence: 0,
+        prospectTeam: team,
+        nhlProfile: false,
+        active: true,
+      })
+    );
+
+const buildIndex = ({
+  players = [],
+  teams = [],
+  prospects = [],
+  currentSeason = null,
+}) => {
   const newestSeason = Math.max(0, ...players.map((player) => player[4]));
+  const prospectTeams = new Map(
+    prospects.map(([playerId, , , team]) => [playerId, team])
+  );
+  const profiledIds = new Set(players.map(([playerId]) => playerId));
   return {
     currentSeason,
-    players: players.map(
-      ([playerId, name, position, team, latestSeason, prominence = 0]) =>
-        toEntry({
-          type: "player",
-          playerId,
-          name,
-          position,
-          team,
-          latestSeason,
-          prominence,
-          active: latestSeason >= newestSeason - 1,
-        })
-    ),
+    players: [
+      ...players.map(
+        ([playerId, name, position, team, latestSeason, prominence = 0]) =>
+          toEntry({
+            type: "player",
+            playerId,
+            name,
+            position,
+            team,
+            latestSeason,
+            prominence,
+            prospectTeam: prospectTeams.get(playerId) ?? null,
+            nhlProfile: true,
+            active: latestSeason >= newestSeason - 1,
+          })
+      ),
+      ...prospectOnlyEntries(prospects, profiledIds),
+    ],
     teams: teams.map(([team, name, latestSeason]) => {
       const entry = toEntry({
         type: "team",
@@ -93,16 +125,23 @@ const byScoreThenProminence = (a, b) =>
   a.name.length - b.name.length ||
   a.name.localeCompare(b.name);
 
-export const searchIndex = (index, rawQuery, { scope = "all", limit = 10 }) => {
+export const searchIndex = (
+  index,
+  rawQuery,
+  { scope = "all", limit = 10, includeProspects = false }
+) => {
   const query = normalize(rawQuery);
   if (query.length < LOCAL_SEARCH_MIN_LENGTH) return [];
   const tokens = query.split(" ");
+  const players = includeProspects
+    ? index.players
+    : index.players.filter((entry) => entry.nhlProfile);
   const pools =
     scope === "players"
-      ? index.players
+      ? players
       : scope === "teams"
         ? index.teams
-        : [...index.players, ...index.teams];
+        : [...players, ...index.teams];
   return pools
     .map((entry) => ({ entry, score: scoreEntry(entry, query, tokens) }))
     .filter(({ score }) => score > 0)
@@ -110,6 +149,16 @@ export const searchIndex = (index, rawQuery, { scope = "all", limit = 10 }) => {
     .sort(byScoreThenProminence)
     .slice(0, limit)
     .map(
-      ({ normalized, parts, score, active, prominence, ...result }) => result
+      ({
+        normalized,
+        parts,
+        score,
+        active,
+        prominence,
+        nhlProfile,
+        prospectTeam,
+        ...result
+      }) =>
+        includeProspects && prospectTeam ? { ...result, prospectTeam } : result
     );
 };
