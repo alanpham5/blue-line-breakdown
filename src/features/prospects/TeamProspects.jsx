@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Loader2, Sprout } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { Loader2, Sprout } from "lucide-react";
 import { apiService } from "lib/api/apiService";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
@@ -11,6 +11,7 @@ import { useTheme } from "providers/ThemeContext";
 import { ProspectCard } from "features/prospects/components/ProspectCard";
 import { ActivityRings } from "features/prospects/components/ActivityRings";
 import { ProspectShareablePreview } from "features/prospects/components/ProspectShareablePreview";
+import { ProspectsNav } from "features/prospects/components/ProspectsNav";
 import { ShareableModal } from "components/ui/ShareableModal";
 
 const TOP_COUNT = 10;
@@ -68,7 +69,7 @@ export const TeamProspects = () => {
   const scrolledToRef = useRef(null);
   const season = currentSeasonStart();
   const [data, setData] = useState(null);
-  const [system, setSystem] = useState(null);
+  const [prospectTeams, setProspectTeams] = useState([]);
   const [showAll, setShowAll] = useState(false);
   const [sharedProspect, setSharedProspect] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -104,21 +105,17 @@ export const TeamProspects = () => {
   }, [team, showAll]);
 
   useEffect(() => {
-    if (!team) return;
     let active = true;
     apiService
       .fetchProspectTeams()
-      .then((result) => {
-        if (!active) return;
-        setSystem(
-          (result.teams || []).find((entry) => entry.team === team) || null
-        );
-      })
-      .catch(() => active && setSystem(null));
+      .then((result) => active && setProspectTeams(result.teams || []))
+      .catch(() => active && setProspectTeams([]));
     return () => {
       active = false;
     };
-  }, [team]);
+  }, []);
+
+  const system = prospectTeams.find((entry) => entry.team === team) || null;
 
   const teamCardGradient = team
     ? playerUtils.getTeamCardGradient(team, season, actualTheme)
@@ -153,12 +150,7 @@ export const TeamProspects = () => {
       <div className="mx-auto max-w-6xl">
         <Header />
         {team && (
-          <Link
-            to={`/teams?team=${encodeURIComponent(team)}&season=${season}`}
-            className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-400 transition-colors hover:text-gray-200 light:text-slate-500 light:hover:text-slate-700"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Team
-          </Link>
+          <ProspectsNav team={team} season={season} teams={prospectTeams} />
         )}
 
         {team && (
