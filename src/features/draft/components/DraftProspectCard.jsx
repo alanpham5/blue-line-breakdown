@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronDown, Users } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
 import { useTheme } from "providers/ThemeContext";
 import { CompCloud } from "features/prospects/components/CompCloud";
+import { formatClubName } from "features/prospects/formatClubName";
 import { ProspectArchetypes } from "features/prospects/components/ProspectArchetypes";
 import { getProspectArchetypes } from "features/prospects/prospectArchetypes";
 import {
@@ -146,7 +147,9 @@ export const DraftProspectCard = ({ prospect }) => {
             </p>
             <div className="flex flex-wrap items-center gap-1.5 text-sm text-gray-300 light:text-gray-600">
               {prospect.league && <LeaguePill league={prospect.league} />}
-              <span className="min-w-0 truncate">{prospect.club || "–"}</span>
+              <span className="min-w-0 truncate">
+                {formatClubName(prospect.club) || "–"}
+              </span>
             </div>
           </div>
         </div>

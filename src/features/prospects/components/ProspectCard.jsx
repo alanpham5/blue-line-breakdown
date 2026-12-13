@@ -15,6 +15,7 @@ import { getOrdinal } from "utils/ordinal";
 import { useTheme } from "providers/ThemeContext";
 import { ActivityRings } from "features/prospects/components/ActivityRings";
 import { CompCloud } from "features/prospects/components/CompCloud";
+import { formatClubName } from "features/prospects/formatClubName";
 import { RING_CYAN, RING_GREEN, RING_RED } from "features/prospects/ringColors";
 import { ProspectArchetypes } from "features/prospects/components/ProspectArchetypes";
 import {
@@ -345,7 +346,7 @@ const SeasonTable = ({ seasons, draft, goalie, roleProjections }) => {
                   {line.league}
                 </span>
                 <div className="truncate text-[11px] leading-tight text-gray-400 light:text-slate-500">
-                  {line.team}
+                  {formatClubName(line.team)}
                 </div>
               </td>
               {columns.map((column) => (
@@ -553,7 +554,9 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
             </p>
             <div className="flex flex-wrap items-center gap-1.5 text-sm text-gray-300 light:text-gray-600">
               {prospect.league && <LeaguePill league={prospect.league} />}
-              <span className="min-w-0 truncate">{prospect.club || "–"}</span>
+              <span className="min-w-0 truncate">
+                {formatClubName(prospect.club) || "–"}
+              </span>
               {!prospect.playingThisSeason && (
                 <span className="text-xs text-gray-500">
                   no games this season
