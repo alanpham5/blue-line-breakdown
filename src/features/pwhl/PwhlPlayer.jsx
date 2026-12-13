@@ -48,7 +48,7 @@ const SIMILAR_TITLES = {
   G: "Similar Goalies",
 };
 
-const usePlayer = (playerId, season, similarSeason) => {
+const usePlayer = (playerId, season, similarSeason, setSearchParams) => {
   const [state, setState] = useState({
     data: null,
     career: false,
@@ -67,20 +67,20 @@ const usePlayer = (playerId, season, similarSeason) => {
         (data) =>
           !cancelled && setState({ data, career, error: "", loading: false })
       )
-      .catch(
-        (error) =>
-          !cancelled &&
-          setState({
-            data: null,
-            career,
-            error: error.message,
-            loading: false,
-          })
-      );
+      .catch((error) => {
+        if (cancelled) return;
+        // A rostered veteran may not have played this season yet.
+        const latest = error.availableSeasons?.[0];
+        if (error.status === 404 && latest && Number(season) > latest) {
+          setSearchParams({ season: String(latest) }, { replace: true });
+          return;
+        }
+        setState({ data: null, career, error: error.message, loading: false });
+      });
     return () => {
       cancelled = true;
     };
-  }, [playerId, season, similarSeason]);
+  }, [playerId, season, similarSeason, setSearchParams]);
   return state;
 };
 
@@ -111,7 +111,8 @@ export const PwhlPlayer = () => {
   const { data, career, error, loading } = usePlayer(
     playerId,
     season,
-    similarSeason
+    similarSeason,
+    setSearchParams
   );
   const isCareer = data ? career : !season;
   const isGoalie = data?.player?.position === "G";
@@ -129,9 +130,15 @@ export const PwhlPlayer = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // The early-season picker can omit an uncombined current profile.
+  const seasons = [...(data?.availableSeasons || [])];
+  const profileSeason = data?.player?.season;
+  if (!isCareer && profileSeason && !seasons.includes(profileSeason)) {
+    seasons.unshift(profileSeason);
+  }
   const seasonOptions = [
     { value: CAREER, label: "Career" },
-    ...(data?.availableSeasons || []).map((value) => ({
+    ...seasons.map((value) => ({
       value: String(value),
       label: pickerSeasonLabel(value, data?.combinedSeason),
     })),

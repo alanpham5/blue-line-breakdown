@@ -23,7 +23,8 @@ const ratingValue = (rating) =>
     ? "—"
     : percent(rating.value);
 
-const PlayerName = ({ player }) => {
+const PlayerName = ({ player, season }) => {
+  const isProjection = player.rating?.kind === "pwhle";
   const name = (
     <FitText className="text-sm font-semibold text-white light:text-gray-900">
       {player.name}
@@ -31,7 +32,7 @@ const PlayerName = ({ player }) => {
   );
   return player.hasPage ? (
     <Link
-      to={playerPath(player.playerId)}
+      to={playerPath(player.playerId, isProjection ? undefined : season)}
       className="block min-w-0 hover:opacity-80"
     >
       {name}
@@ -41,7 +42,7 @@ const PlayerName = ({ player }) => {
   );
 };
 
-const RosterRow = ({ player, team }) => (
+const RosterRow = ({ player, team, season }) => (
   <li className="flex items-center gap-3 py-2.5">
     <Headshot
       src={player.headshot}
@@ -50,7 +51,7 @@ const RosterRow = ({ player, team }) => (
       size="h-11 w-11"
     />
     <div className="min-w-0 flex-1">
-      <PlayerName player={player} />
+      <PlayerName player={player} season={season} />
       <div className="truncate text-xs text-gray-400 light:text-gray-500">
         {ratingDetail(player.rating)}
       </div>
@@ -67,12 +68,17 @@ const RosterRow = ({ player, team }) => (
   </li>
 );
 
-const RosterGroup = ({ title, icon, players, team }) => (
+const RosterGroup = ({ title, icon, players, team, season }) => (
   <PwhlPanel title={title} icon={icon}>
     {players.length ? (
       <ul className="divide-y divide-white/10 light:divide-slate-900/10">
         {players.map((player) => (
-          <RosterRow key={player.playerId} player={player} team={team} />
+          <RosterRow
+            key={player.playerId}
+            player={player}
+            team={team}
+            season={season}
+          />
         ))}
       </ul>
     ) : (
@@ -98,6 +104,7 @@ export const PwhlPreseasonTeam = ({ data, onSeasonChange }) => (
           icon={icon}
           players={data[key] || []}
           team={data.teamId}
+          season={data.season}
         />
       ))}
     </div>

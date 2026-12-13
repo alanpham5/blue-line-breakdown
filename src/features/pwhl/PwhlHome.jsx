@@ -9,6 +9,7 @@ import {
   percent,
   pickerSeasonLabel,
   playerPath,
+  seasonLabel,
   teamPath,
 } from "features/pwhl/format";
 import {
@@ -93,7 +94,7 @@ const HomeSkeleton = () => (
   </>
 );
 
-const SeasonSelect = ({ seasons, combinedSeason, value, onChange }) => (
+const SeasonSelect = ({ seasons, value, onChange }) => (
   <div className="w-36">
     <AppSelect
       placeholder="Season"
@@ -103,7 +104,7 @@ const SeasonSelect = ({ seasons, combinedSeason, value, onChange }) => (
     >
       {seasons.map((season) => (
         <option key={season} value={String(season)}>
-          {pickerSeasonLabel(season, combinedSeason)}
+          {seasonLabel(season)}
         </option>
       ))}
     </AppSelect>
@@ -195,19 +196,13 @@ const useDefaultSeason = () => {
     leaderSeasons: leaders.data?.availableSeasons || [],
     leaderCombinedSeason: leaders.data?.combinedSeason,
     teamSeasons: seasons.data?.seasons || [],
-    teamCombinedSeason: seasons.data?.combinedSeason,
     error: leaders.error || seasons.error,
   };
 };
 
 export const PwhlHome = () => {
-  const {
-    leaderSeason,
-    leaderCombinedSeason,
-    teamSeasons,
-    teamCombinedSeason,
-    error,
-  } = useDefaultSeason();
+  const { leaderSeason, leaderCombinedSeason, teamSeasons, error } =
+    useDefaultSeason();
   const [loaderFinished, setLoaderFinished] = useState(hasShownHomeContent);
   const teamSeason = teamSeasons[0] || leaderSeason;
   useEffect(() => {
@@ -254,7 +249,7 @@ export const PwhlHome = () => {
           </PwhlPanel>
           <PwhlPanel
             title="Teams"
-            subtitle={`${pickerSeasonLabel(teamSeason, teamCombinedSeason)} season`}
+            subtitle={`${seasonLabel(teamSeason)} Season`}
             icon={Shield}
           >
             <TeamGrid season={teamSeason} />
@@ -267,7 +262,7 @@ export const PwhlHome = () => {
 
 export const PwhlTeams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { leaderSeason, teamSeasons, teamCombinedSeason } = useDefaultSeason();
+  const { leaderSeason, teamSeasons } = useDefaultSeason();
   const season = searchParams.get("season") || teamSeasons[0] || leaderSeason;
   useEffect(() => {
     document.title = "PWHL Teams | Blue Line Breakdown";
@@ -281,7 +276,6 @@ export const PwhlTeams = () => {
           teamSeasons.length > 0 && (
             <SeasonSelect
               seasons={teamSeasons}
-              combinedSeason={teamCombinedSeason}
               value={season}
               onChange={(value) => setSearchParams({ season: value })}
             />
