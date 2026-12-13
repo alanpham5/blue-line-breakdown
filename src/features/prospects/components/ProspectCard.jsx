@@ -288,6 +288,9 @@ const draftYearLabel = (season, draft) => {
   return offset > 0 ? `DY+${offset}` : `DY${offset}`;
 };
 
+const clubNames = (team) =>
+  (formatClubName(team) || "").split(/\s*\/\s*/).filter(Boolean);
+
 const SeasonTable = ({
   seasons,
   draft,
@@ -345,15 +348,20 @@ const SeasonTable = ({
                   </div>
                 )}
               </td>
-              <td className="w-full max-w-0 px-1 py-1.5 sm:px-1.5">
+              <td className="w-full max-w-0 px-1 py-1.5 sm:px-1.5 export:max-w-none">
                 <span
                   className={`inline-block max-w-full truncate rounded-full px-2 py-px align-middle text-[11px] font-semibold ${leagueTone(line.league)}`}
                 >
                   {line.league}
                 </span>
-                <div className="truncate text-[11px] leading-tight text-gray-400 light:text-slate-500">
-                  {formatClubName(line.team)}
-                </div>
+                {clubNames(line.team).map((club) => (
+                  <div
+                    key={club}
+                    className="truncate text-[11px] leading-tight text-gray-400 light:text-slate-500 export:overflow-visible export:whitespace-normal"
+                  >
+                    {club}
+                  </div>
+                ))}
               </td>
               {columns.map((column) => (
                 <td
@@ -593,7 +601,7 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
         />
       )}
       <div
-        className={`mt-5 gap-5 md:grid lg:grid-cols-2 export:grid export:grid-cols-2 ${detailsOpen || shareable ? "grid" : "hidden"}`}
+        className={`mt-5 gap-5 md:grid lg:grid-cols-2 export:grid export:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] ${detailsOpen || shareable ? "grid" : "hidden"}`}
       >
         <SeasonsSection
           boldPoints
