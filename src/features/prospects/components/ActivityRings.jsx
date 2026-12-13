@@ -15,7 +15,7 @@ export const ActivityRings = ({ rings, className = "h-24 w-24" }) => {
 
   return (
     <svg
-      className={`${className} -rotate-90 shrink-0`}
+      className={`${className} shrink-0`}
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       aria-hidden="true"
     >
@@ -24,7 +24,7 @@ export const ActivityRings = ({ rings, className = "h-24 w-24" }) => {
         const circumference = 2 * Math.PI * radius;
         const share = filled ? clampShare(ring.share) : 0;
         return (
-          <g key={ring.key}>
+          <g key={ring.key} transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}>
             <circle
               cx={SIZE / 2}
               cy={SIZE / 2}

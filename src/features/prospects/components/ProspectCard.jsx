@@ -358,7 +358,7 @@ const SeasonTable = ({
               {columns.map((column) => (
                 <td
                   key={column.key}
-                  className={`px-1 py-1.5 text-right sm:px-1.5 ${boldPoints && column.key === "points" ? "font-bold" : "font-semibold"} ${column.tone} ${column.visibility || ""}`}
+                  className={`px-1 py-1.5 text-right sm:px-1.5 ${boldPoints && column.key === "points" ? "text-[1.15em] font-black" : "font-semibold"} ${column.tone} ${column.visibility || ""}`}
                 >
                   {formatStat(column.key, line[column.key])}
                 </td>
