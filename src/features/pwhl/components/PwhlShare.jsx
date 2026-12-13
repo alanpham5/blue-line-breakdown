@@ -24,6 +24,7 @@ import {
   percent,
   seasonLabel,
   shortSeasonLabel,
+  playerSeasonLabel,
 } from "features/pwhl/format";
 import {
   DevelopmentChart,
@@ -87,9 +88,7 @@ const BrandRail = () => (
 );
 
 const HeaderCard = ({ player, biometrics, isCareer }) => {
-  const seasonText = isCareer
-    ? careerSpanLabel(player.firstSeason, player.lastSeason)
-    : seasonLabel(player.season);
+  const seasonText = playerSeasonLabel(player);
   return (
     <div className="liquid-glass-strong flex min-w-0 items-center gap-6 rounded-[28px] px-6 py-5">
       <Headshot

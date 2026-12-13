@@ -7,8 +7,8 @@ import {
   POSITION_PLURALS,
   hideBrokenImage,
   percent,
+  pickerSeasonLabel,
   playerPath,
-  seasonLabel,
   teamPath,
 } from "features/pwhl/format";
 import {
@@ -93,7 +93,7 @@ const HomeSkeleton = () => (
   </>
 );
 
-const SeasonSelect = ({ seasons, value, onChange }) => (
+const SeasonSelect = ({ seasons, combinedSeason, value, onChange }) => (
   <div className="w-36">
     <AppSelect
       placeholder="Season"
@@ -103,7 +103,7 @@ const SeasonSelect = ({ seasons, value, onChange }) => (
     >
       {seasons.map((season) => (
         <option key={season} value={String(season)}>
-          {seasonLabel(season)}
+          {pickerSeasonLabel(season, combinedSeason)}
         </option>
       ))}
     </AppSelect>
@@ -193,13 +193,21 @@ const useDefaultSeason = () => {
   return {
     leaderSeason: leaders.data?.season,
     leaderSeasons: leaders.data?.availableSeasons || [],
+    leaderCombinedSeason: leaders.data?.combinedSeason,
     teamSeasons: seasons.data?.seasons || [],
+    teamCombinedSeason: seasons.data?.combinedSeason,
     error: leaders.error || seasons.error,
   };
 };
 
 export const PwhlHome = () => {
-  const { leaderSeason, teamSeasons, error } = useDefaultSeason();
+  const {
+    leaderSeason,
+    leaderCombinedSeason,
+    teamSeasons,
+    teamCombinedSeason,
+    error,
+  } = useDefaultSeason();
   const [loaderFinished, setLoaderFinished] = useState(hasShownHomeContent);
   const teamSeason = teamSeasons[0] || leaderSeason;
   useEffect(() => {
@@ -222,7 +230,7 @@ export const PwhlHome = () => {
         <>
           <PwhlPanel
             title="Impact Leaders"
-            subtitle={`${seasonLabel(leaderSeason)} season`}
+            subtitle={`${pickerSeasonLabel(leaderSeason, leaderCombinedSeason)} season`}
             icon={Trophy}
             action={
               <Link
@@ -246,7 +254,7 @@ export const PwhlHome = () => {
           </PwhlPanel>
           <PwhlPanel
             title="Teams"
-            subtitle={`${seasonLabel(teamSeason)} season`}
+            subtitle={`${pickerSeasonLabel(teamSeason, teamCombinedSeason)} season`}
             icon={Shield}
           >
             <TeamGrid season={teamSeason} />
@@ -259,7 +267,7 @@ export const PwhlHome = () => {
 
 export const PwhlTeams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { leaderSeason, teamSeasons } = useDefaultSeason();
+  const { leaderSeason, teamSeasons, teamCombinedSeason } = useDefaultSeason();
   const season = searchParams.get("season") || teamSeasons[0] || leaderSeason;
   useEffect(() => {
     document.title = "PWHL Teams | Blue Line Breakdown";
@@ -273,6 +281,7 @@ export const PwhlTeams = () => {
           teamSeasons.length > 0 && (
             <SeasonSelect
               seasons={teamSeasons}
+              combinedSeason={teamCombinedSeason}
               value={season}
               onChange={(value) => setSearchParams({ season: value })}
             />

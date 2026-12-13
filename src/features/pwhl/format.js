@@ -9,6 +9,17 @@ export const careerSpanLabel = (firstSeason, lastSeason) =>
     ? seasonLabel(firstSeason)
     : `${firstSeason}-${String(Number(lastSeason) + 1).slice(-2)}`;
 
+export const playerSeasonLabel = (player) =>
+  careerSpanLabel(
+    player.firstSeason ?? player.season,
+    player.lastSeason ?? player.season
+  );
+
+export const pickerSeasonLabel = (season, combinedSeason) =>
+  Number(season) === Number(combinedSeason?.season)
+    ? careerSpanLabel(combinedSeason.firstSeason, combinedSeason.season)
+    : seasonLabel(season);
+
 export const playerPath = (playerId, season) =>
   `/pwhl/players/${playerId}${season ? `?season=${season}` : ""}`;
 

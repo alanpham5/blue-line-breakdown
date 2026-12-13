@@ -13,6 +13,7 @@ import {
   playerPath,
   seasonLabel,
   teamPath,
+  playerSeasonLabel,
 } from "features/pwhl/format";
 import silhouetteForDark from "features/pwhl/assets/skater-silhouette-light.png";
 import silhouetteForLight from "features/pwhl/assets/skater-silhouette-dark.png";
@@ -151,9 +152,7 @@ export const PwhlPlayerHeader = ({
   isCareer,
   onShareClick,
 }) => {
-  const seasonText = isCareer
-    ? careerSpanLabel(player.firstSeason, player.lastSeason)
-    : seasonLabel(player.season);
+  const seasonText = playerSeasonLabel(player);
   const teamHref =
     player.teamHasPage === false
       ? null

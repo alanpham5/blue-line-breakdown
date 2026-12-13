@@ -14,7 +14,7 @@ import { pwhlApi } from "features/pwhl/api";
 import {
   POSITION_PLURALS,
   playerPath,
-  seasonLabel,
+  pickerSeasonLabel,
 } from "features/pwhl/format";
 import { PwhlLayout, PwhlMessage } from "features/pwhl/components/PwhlLayout";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
@@ -166,7 +166,7 @@ export const PwhlLeaders = () => {
           >
             {(data?.availableSeasons || []).map((value) => (
               <option key={value} value={String(value)}>
-                {seasonLabel(value)}
+                {pickerSeasonLabel(value, data?.combinedSeason)}
               </option>
             ))}
           </AppSelect>

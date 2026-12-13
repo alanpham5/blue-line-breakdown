@@ -16,7 +16,7 @@ import { PlayerQualityCard } from "features/players/components/PlayerQualityCard
 import { PlayerTendenciesCard } from "features/players/components/PlayerTendenciesCard";
 import { WarPercentileCard } from "features/players/components/WarPercentileCard";
 import { pwhlApi } from "features/pwhl/api";
-import { seasonLabel } from "features/pwhl/format";
+import { pickerSeasonLabel } from "features/pwhl/format";
 import {
   PwhlLayout,
   PwhlMessage,
@@ -133,7 +133,7 @@ export const PwhlPlayer = () => {
     { value: CAREER, label: "Career" },
     ...(data?.availableSeasons || []).map((value) => ({
       value: String(value),
-      label: seasonLabel(value),
+      label: pickerSeasonLabel(value, data?.combinedSeason),
     })),
   ];
 
