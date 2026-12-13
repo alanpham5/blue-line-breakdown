@@ -288,7 +288,13 @@ const draftYearLabel = (season, draft) => {
   return offset > 0 ? `DY+${offset}` : `DY${offset}`;
 };
 
-const SeasonTable = ({ seasons, draft, goalie, roleProjections }) => {
+const SeasonTable = ({
+  seasons,
+  draft,
+  goalie,
+  roleProjections,
+  boldPoints,
+}) => {
   const columns = goalie ? GOALIE_SEASON_COLUMNS : SEASON_COLUMNS;
   const roles = rolesBySeason(roleProjections);
   const showRoles = !goalie && roles.size > 0;
@@ -352,7 +358,7 @@ const SeasonTable = ({ seasons, draft, goalie, roleProjections }) => {
               {columns.map((column) => (
                 <td
                   key={column.key}
-                  className={`px-1 py-1.5 text-right font-semibold sm:px-1.5 ${column.tone} ${column.visibility || ""}`}
+                  className={`px-1 py-1.5 text-right sm:px-1.5 ${boldPoints && column.key === "points" ? "font-bold" : "font-semibold"} ${column.tone} ${column.visibility || ""}`}
                 >
                   {formatStat(column.key, line[column.key])}
                 </td>
@@ -400,6 +406,7 @@ export const SeasonsSection = ({
   shareable,
   goalie,
   roleProjections,
+  boldPoints,
 }) => {
   const [showOlder, setShowOlder] = useState(false);
   const hasOlder = seasons.length > LATEST_SEASON_ROWS;
@@ -435,6 +442,7 @@ export const SeasonsSection = ({
           draft={draft}
           goalie={goalie}
           roleProjections={roleProjections}
+          boldPoints={boldPoints}
         />
       ) : (
         <p className="px-1 text-sm text-gray-400 light:text-gray-500">
@@ -588,6 +596,7 @@ export const ProspectCard = ({ prospect, shareable = false, onShare }) => {
         className={`mt-5 gap-5 md:grid lg:grid-cols-2 export:grid export:grid-cols-2 ${detailsOpen || shareable ? "grid" : "hidden"}`}
       >
         <SeasonsSection
+          boldPoints
           seasons={prospect.seasons}
           draft={prospect.draft}
           shareable={shareable}
