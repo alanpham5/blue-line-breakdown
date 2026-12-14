@@ -163,7 +163,7 @@ export const PlayerLinesShareablePreview = ({
               title="With / Without"
               lines={[
                 `${formatToi(wowy.together.minutes)} together`,
-                "5-on-5 shares of each split",
+                "5-on-5 shares and net xG/60 by split",
               ]}
             />
           ) : (

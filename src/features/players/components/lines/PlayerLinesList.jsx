@@ -24,15 +24,10 @@ export const SORT_OPTIONS = [
     label: item.name,
     player: true,
   })),
-  ...SHARE_STATS.map((stat) => ({
+  ...[...SHARE_STATS, ...TRANSITION_STATS].map((stat) => ({
     value: stat.key,
     label: stat.label,
-    measured: `${stat.short}%`,
-  })),
-  ...TRANSITION_STATS.map((stat) => ({
-    value: stat.key,
-    label: stat.label,
-    measured: `${stat.short}%`,
+    measured: stat.measured,
   })),
 ];
 export const MODES = [
@@ -49,13 +44,13 @@ const COLUMNS = [
     key: stat.key,
     label: stat.label,
     short: stat.key === "goals" ? "GF:GA" : stat.short,
-    measured: `${stat.short}%`,
+    measured: stat.measured,
   })),
   ...TRANSITION_STATS.map((stat) => ({
     key: stat.key,
     label: stat.label,
     short: stat.short,
-    measured: `${stat.short}%`,
+    measured: stat.measured,
     description: `${stat.label}: success rate of ${stat.name}`,
     transition: true,
     from: "xl",
@@ -97,21 +92,28 @@ const scoringField = (key) =>
   PLAYER_SCORING.find((item) => item.key === key)?.field;
 
 const sortValue = (unit, key, mode) => {
-  if (key === "minutes" || key === "gamesPlayed") return unit[key] ?? -1;
+  if (key === "minutes" || key === "gamesPlayed") return unit[key];
   const field = scoringField(key);
-  if (field) return unit.scoring?.[field] ?? -1;
+  if (field) return unit.scoring?.[field];
   const stat = isTransitionKey(key)
     ? unit.transitions?.[key]
     : unit.stats?.[key];
-  const value = mode === "percentile" ? stat?.percentile : stat?.value;
-  return value ?? -1;
+  return mode === "percentile" ? stat?.percentile : stat?.value;
+};
+
+const compareMissingLast = (a, b, direction) => {
+  if (a == null || b == null) return (a == null) - (b == null);
+  return direction * (b - a);
 };
 
 export const sortUnits = (units, sort, mode) => {
   const direction = sort.dir === "asc" ? -1 : 1;
-  return [...units].sort(
-    (a, b) =>
-      direction * (sortValue(b, sort.key, mode) - sortValue(a, sort.key, mode))
+  return [...units].sort((a, b) =>
+    compareMissingLast(
+      sortValue(a, sort.key, mode),
+      sortValue(b, sort.key, mode),
+      direction
+    )
   );
 };
 

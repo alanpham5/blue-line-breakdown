@@ -8,10 +8,18 @@ export const SHARE_STATS = [
     key: "possession",
     label: "Possession",
     short: "CF",
+    measured: "CF%",
     name: "shot attempts",
   },
-  { key: "chances", label: "Chances", short: "xGF", name: "expected goals" },
-  { key: "goals", label: "Goals", short: "GF", name: "goals" },
+  {
+    key: "chances",
+    label: "Chances",
+    short: "xG",
+    measured: "Net xG",
+    name: "expected goals",
+    net: true,
+  },
+  { key: "goals", label: "Goals", short: "GF", measured: "GF%", name: "goals" },
 ];
 
 export const TRANSITION_STATS = [
@@ -19,6 +27,7 @@ export const TRANSITION_STATS = [
     key: "ozEntries",
     label: "pOZ Entries",
     short: "pOZEn",
+    measured: "pOZEn%",
     name: "proxied offensive zone entries",
     transition: true,
   },
@@ -26,6 +35,7 @@ export const TRANSITION_STATS = [
     key: "dzExits",
     label: "pDZ Exits",
     short: "pDZEx",
+    measured: "pDZEx%",
     name: "proxied defensive zone exits",
     transition: true,
   },
@@ -42,6 +52,15 @@ export const formatToi = (minutes) => {
 export const formatShare = (value) =>
   value == null ? "-" : `${(Number(value) * 100).toFixed(1)}%`;
 
+const signed = (value, decimals) => {
+  const rounded = Number(value).toFixed(decimals);
+  if (Number(rounded) === 0) return (0).toFixed(decimals);
+  return `${value > 0 ? "+" : "−"}${Math.abs(value).toFixed(decimals)}`;
+};
+
+export const formatNet = (value, decimals = 2) =>
+  value == null ? "-" : signed(Number(value), decimals);
+
 const toneColor = (percentile, onLight) => {
   const hue = getPercentileHue(percentile);
   return hue == null ? undefined : `hsl(${hue}, 85%, ${onLight ? 40 : 60}%)`;
@@ -57,14 +76,18 @@ const useOnLight = (shareable) => {
   return !shareable && actualTheme === "light";
 };
 
-const formatDelta = (delta) => {
-  const points = Math.round(delta * 1000) / 10;
-  if (points === 0) return "±0.0";
-  return `${points > 0 ? "+" : "−"}${Math.abs(points).toFixed(1)}`;
+const deltaAmount = (delta, stat) =>
+  stat?.net ? Math.round(delta * 100) / 100 : Math.round(delta * 1000) / 10;
+
+const formatDelta = (delta, stat) => {
+  const amount = deltaAmount(delta, stat);
+  const decimals = stat?.net ? 2 : 1;
+  if (amount === 0) return `±${(0).toFixed(decimals)}`;
+  return `${amount > 0 ? "+" : "−"}${Math.abs(amount).toFixed(decimals)}`;
 };
 
-const deltaTone = (delta, shareable) => {
-  if (Math.round(delta * 1000) === 0) {
+const deltaTone = (delta, stat, shareable) => {
+  if (deltaAmount(delta, stat) === 0) {
     return shareable ? "text-gray-400" : "text-gray-400 light:text-slate-600";
   }
   if (delta > 0) {
@@ -75,59 +98,111 @@ const deltaTone = (delta, shareable) => {
   return shareable ? "text-rose-400" : "text-rose-400 light:text-rose-700";
 };
 
-export const ShareTooltipContent = ({ stat, values }) => {
-  const decimals = stat.key === "chances" ? 2 : 0;
+const TooltipRow = ({ label, value }) => (
+  <div className="flex justify-between gap-3 tabular-nums">
+    <span>{label}</span>
+    <span className="font-semibold">{value}</span>
+  </div>
+);
+
+const NetTooltipRows = ({ stat, values }) => {
+  const perSixty = values.net !== undefined;
+  const total = perSixty ? values.net : values.value;
   return (
-    <div className="space-y-1.5">
-      <div className="font-semibold text-white light:text-gray-900">
-        {stat.label} · {stat.short}%
-      </div>
-      {stat.transition ? (
-        <div className="flex justify-between gap-3 tabular-nums">
-          <span>Successful</span>
-          <span className="font-semibold">
-            {formatCount(values.for, 0)}/{formatCount(values.opportunities, 0)}
-          </span>
-        </div>
-      ) : (
-        <>
-          <div className="flex justify-between gap-3 tabular-nums">
-            <span>{stat.short} for</span>
-            <span className="font-semibold">
-              {formatCount(values.for, decimals)}
-            </span>
-          </div>
-          <div className="flex justify-between gap-3 tabular-nums">
-            <span>{stat.short} against</span>
-            <span className="font-semibold">
-              {formatCount(values.against, decimals)}
-            </span>
-          </div>
-        </>
+    <>
+      <TooltipRow
+        label={`${stat.short} for`}
+        value={formatCount(values.for, 2)}
+      />
+      <TooltipRow
+        label={`${stat.short} against`}
+        value={formatCount(values.against, 2)}
+      />
+      <TooltipRow label={`Net ${stat.name}`} value={formatNet(total)} />
+      {perSixty && (
+        <TooltipRow label="Net per 60" value={formatNet(values.value)} />
       )}
-      <div className="flex justify-between gap-3 tabular-nums">
-        <span>
-          {stat.transition ? "Success rate" : `Share of ${stat.name}`}
-        </span>
-        <span className="font-semibold">{formatShare(values.value)}</span>
-      </div>
-      {values.adjusted != null && (
-        <div className="flex justify-between gap-3 tabular-nums">
-          <span>Sample-adjusted</span>
-          <span className="font-semibold">{formatShare(values.adjusted)}</span>
-        </div>
-      )}
-      {values.percentile != null && (
-        <div className="flex justify-between gap-3 tabular-nums">
-          <span>League percentile</span>
-          <span className="font-semibold">{getOrdinal(values.percentile)}</span>
-        </div>
-      )}
-    </div>
+      <TooltipRow
+        label={`Share of ${stat.name}`}
+        value={formatShare(values.share)}
+      />
+    </>
   );
 };
 
-const barDisplay = (values, mode, onLight = false) => {
+const ShareTooltipRows = ({ stat, values }) => (
+  <>
+    {stat.transition ? (
+      <div className="flex justify-between gap-3 tabular-nums">
+        <span>Successful</span>
+        <span className="font-semibold">
+          {formatCount(values.for, 0)}/{formatCount(values.opportunities, 0)}
+        </span>
+      </div>
+    ) : (
+      <>
+        <div className="flex justify-between gap-3 tabular-nums">
+          <span>{stat.short} for</span>
+          <span className="font-semibold">{formatCount(values.for, 0)}</span>
+        </div>
+        <div className="flex justify-between gap-3 tabular-nums">
+          <span>{stat.short} against</span>
+          <span className="font-semibold">
+            {formatCount(values.against, 0)}
+          </span>
+        </div>
+      </>
+    )}
+    <div className="flex justify-between gap-3 tabular-nums">
+      <span>{stat.transition ? "Success rate" : `Share of ${stat.name}`}</span>
+      <span className="font-semibold">{formatShare(values.value)}</span>
+    </div>
+    {values.adjusted != null && (
+      <div className="flex justify-between gap-3 tabular-nums">
+        <span>Sample-adjusted</span>
+        <span className="font-semibold">{formatShare(values.adjusted)}</span>
+      </div>
+    )}
+  </>
+);
+
+export const ShareTooltipContent = ({ stat, values }) => (
+  <div className="space-y-1.5">
+    <div className="font-semibold text-white light:text-gray-900">
+      {stat.label} · {stat.measured}
+    </div>
+    {stat.net ? (
+      <NetTooltipRows stat={stat} values={values} />
+    ) : (
+      <ShareTooltipRows stat={stat} values={values} />
+    )}
+    {values.percentile != null && (
+      <TooltipRow
+        label="League percentile"
+        value={getOrdinal(values.percentile)}
+      />
+    )}
+  </div>
+);
+
+const netTone = (values, onLight) =>
+  values?.percentile != null
+    ? toneColor(values.percentile, onLight)
+    : toneColor(values?.value > 0 ? 75 : values?.value < 0 ? 25 : 50, onLight);
+
+const netDisplay = (values, onLight) => ({
+  showPercentile: false,
+  amount: values?.value ?? null,
+  width:
+    values?.value == null
+      ? 0
+      : Math.min(100, Math.max(0, values.percentile ?? 50)),
+  color: values?.value == null ? undefined : netTone(values, onLight),
+  label: formatNet(values?.value),
+});
+
+const barDisplay = (stat, values, mode, onLight = false) => {
+  if (stat?.net && mode !== "percentile") return netDisplay(values, onLight);
   const showPercentile = mode === "percentile";
   const amount = showPercentile
     ? values?.percentile
@@ -174,10 +249,10 @@ const BarBody = ({ stat, display, delta, shareable = false }) => (
         </span>
         {delta != null && (
           <span
-            className={`font-semibold ${deltaTone(delta, shareable)} ${shareable ? "text-base" : "text-[11px] tabular-nums sm:text-xs"}`}
+            className={`font-semibold ${deltaTone(delta, stat, shareable)} ${shareable ? "text-base" : "text-[11px] tabular-nums sm:text-xs"}`}
             data-export-nudge={shareable ? 6 : undefined}
           >
-            {formatDelta(delta)}
+            {formatDelta(delta, stat)}
           </span>
         )}
       </span>
@@ -207,7 +282,7 @@ export const ShareBar = ({
   delta,
   shareable = false,
 }) => {
-  const display = barDisplay(values, mode, useOnLight(shareable));
+  const display = barDisplay(stat, values, mode, useOnLight(shareable));
   if (shareable) {
     return (
       <div className="block w-full min-w-0">
@@ -224,7 +299,7 @@ export const ShareBar = ({
       <button
         type="button"
         className="block w-full min-w-0 cursor-default rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-[#7ee340]"
-        aria-label={`${stat.label}: ${display.label}${delta != null ? `, ${formatDelta(delta)} vs together` : ""}`}
+        aria-label={`${stat.label}: ${display.label}${delta != null ? `, ${formatDelta(delta, stat)} vs together` : ""}`}
       >
         <BarBody stat={stat} display={display} delta={delta} />
       </button>
@@ -246,9 +321,8 @@ const ringLabel = (stat, display, values) => {
     return `${formatCount(values.for, 0)}:${formatCount(values.against, 0)}`;
   }
   if (display.amount == null) return "-";
-  return display.showPercentile
-    ? String(Math.round(display.amount))
-    : display.amount.toFixed(1);
+  if (display.showPercentile) return String(Math.round(display.amount));
+  return stat?.net ? formatNet(display.amount, 1) : display.amount.toFixed(1);
 };
 
 const ringTextSize = (label, display, shareable) => {
@@ -315,7 +389,7 @@ export const ShareRing = ({
   shareable = false,
   visibility = "flex",
 }) => {
-  const display = barDisplay(values, mode, useOnLight(shareable));
+  const display = barDisplay(stat, values, mode, useOnLight(shareable));
   if (shareable) {
     return (
       <div className="flex justify-center">

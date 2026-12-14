@@ -4,13 +4,25 @@ import { AppSelect } from "components/ui/AppSelect";
 import { apiService } from "lib/api/apiService";
 import { playerUtils } from "utils/playerUtils";
 import { WithSantaHat } from "components/ui/SantaHat";
+import { getOrdinal } from "utils/ordinal";
 import {
   SHARE_STATS,
   ShareBar,
   formatToi,
 } from "features/players/components/lines/ShareBar";
 
+const SPLIT_STATS = SHARE_STATS.map((stat) =>
+  stat.net ? { ...stat, label: `${stat.label} / 60` } : stat
+);
+
 const formatRate = (value) => (value == null ? "-" : Number(value).toFixed(2));
+
+const rateLine = (stat, values) => {
+  const rates = `${formatRate(values.for60)} for · ${formatRate(values.against60)} against per 60`;
+  return stat.net && values.percentile != null
+    ? `${rates} · ${getOrdinal(values.percentile)} pct`
+    : rates;
+};
 
 export const useWithWithout = (playerId, teammateId, season) => {
   const [state, setState] = useState({
@@ -96,7 +108,7 @@ const SplitCard = ({
         <div
           className={`flex flex-1 flex-col ${shareable ? "gap-6" : "gap-5"}`}
         >
-          {SHARE_STATS.map((stat) => {
+          {SPLIT_STATS.map((stat) => {
             const values = split.stats[stat.key];
             return (
               <div key={stat.key}>
@@ -116,8 +128,7 @@ const SplitCard = ({
                   className={`text-gray-500 ${shareable ? "mt-2 text-base" : "mt-1.5 text-xs tabular-nums light:text-slate-600"}`}
                   data-export-nudge={shareable ? 5 : undefined}
                 >
-                  {formatRate(values.for60)} for ·{" "}
-                  {formatRate(values.against60)} against per 60
+                  {rateLine(stat, values)}
                 </p>
               </div>
             );
