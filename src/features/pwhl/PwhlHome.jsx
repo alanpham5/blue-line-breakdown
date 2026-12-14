@@ -218,13 +218,14 @@ export const PwhlHome = () => {
   }
   return (
     <PwhlLayout>
-      <PwhlSearch />
+      <PwhlSearch animate />
       {error && <PwhlMessage tone="error">{error}</PwhlMessage>}
       {!leaderSeason && !error && <HomeSkeleton />}
       {leaderSeason && (
         <>
           <PwhlPanel
             title="Impact Leaders"
+            className="fade-in-up-delay-1"
             subtitle={`${pickerSeasonLabel(leaderSeason, leaderCombinedSeason)} season`}
             icon={Trophy}
             action={
@@ -249,6 +250,7 @@ export const PwhlHome = () => {
           </PwhlPanel>
           <PwhlPanel
             title="Teams"
+            className="fade-in-up-delay-2"
             subtitle={`${seasonLabel(teamSeason)} Season`}
             icon={Shield}
           >

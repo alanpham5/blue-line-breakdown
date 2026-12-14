@@ -13,6 +13,7 @@ import SantaHat from "components/ui/SantaHat";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { GeneralSearch } from "components/search/GeneralSearch";
+import { PwhlBanner } from "features/splash/components/PwhlBanner";
 import { LoadingScreen } from "components/ui/LoadingScreen";
 import { useTheme } from "providers/ThemeContext";
 import {
@@ -241,7 +242,14 @@ export const Splashscreen = ({ enablePageLoadAnimations = true }) => {
           <Header />
 
           <div className="space-y-12">
-            <GeneralSearch compact />
+            <div className="space-y-4">
+              <GeneralSearch compact />
+              <div
+                className={enablePageLoadAnimations ? "fade-in-up-delay-1" : ""}
+              >
+                <PwhlBanner />
+              </div>
+            </div>
 
             <section
               className={`space-y-4 ${enablePageLoadAnimations ? "fade-in-up-delay-1" : ""}`}

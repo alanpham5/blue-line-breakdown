@@ -16,6 +16,7 @@ const resultPath = (result) =>
 
 export const PwhlSearch = ({
   placeholder = "Search PWHL players or teams",
+  animate = false,
 }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
@@ -80,7 +81,11 @@ export const PwhlSearch = ({
 
   return (
     <div ref={containerRef} className="relative z-40">
-      <div className="liquid-glass-strong rounded-[32px] p-4">
+      <div
+        className={`liquid-glass-strong rounded-[32px] p-4 ${
+          animate ? "liquid-glass-animate" : ""
+        }`}
+      >
         <div className="relative">
           <Search className="app-field-icon absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" />
           <input
