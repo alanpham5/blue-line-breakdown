@@ -13,10 +13,7 @@ import SantaHat from "components/ui/SantaHat";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { GeneralSearch } from "components/search/GeneralSearch";
-import {
-  PwhlBanner,
-  preloadPwhlBanner,
-} from "features/splash/components/PwhlBanner";
+import { PwhlBanner } from "features/splash/components/PwhlBanner";
 import { LoadingScreen } from "components/ui/LoadingScreen";
 import { useTheme } from "providers/ThemeContext";
 import {
@@ -42,9 +39,6 @@ export const Splashscreen = ({ enablePageLoadAnimations = true }) => {
   const scrollContainerRef = useRef(null);
   useEffect(() => {
     document.title = "Blue Line Breakdown";
-  }, []);
-  useEffect(() => {
-    preloadPwhlBanner().catch(() => {});
   }, []);
   const [scrollEdges, setScrollEdges] = useState({
     atStart: true,

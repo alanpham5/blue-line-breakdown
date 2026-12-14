@@ -1,14 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { pwhlApi } from "features/pwhl/api";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
-import { localHeadshot } from "features/pwhl/localHeadshots";
+import bannerPlayers from "data/pwhlBannerPlayers.json";
 
-const MIN_IMPACT = 95;
 const HEADSHOT_COUNT = 3;
-const POSITIONS = ["F", "D", "G"];
-const TOP_PLAYERS_PER_POSITION = 20;
 const HEADSHOT_SIZE = "h-9 w-9 sm:h-12 sm:w-12";
 
 const pickRandom = (items, count) => {
@@ -20,71 +16,33 @@ const pickRandom = (items, count) => {
   return pool.slice(0, count);
 };
 
-const preloadHeadshot = (player) => {
-  const url = localHeadshot(player.name) || player.headshot;
-  if (url) new Image().src = url;
-};
-
-export const preloadPwhlBanner = async () => {
-  const boards = await Promise.all(
-    POSITIONS.map((position) =>
-      pwhlApi.leaderboard(position, null, TOP_PLAYERS_PER_POSITION)
-    )
-  );
-  const elite = boards
-    .flatMap((board) => board.players)
-    .filter((player) => player.impactPercentile > MIN_IMPACT);
-  elite.forEach(preloadHeadshot);
-  return elite;
-};
-
-const useEliteHeadshots = () => {
-  const [players, setPlayers] = useState(null);
-  useEffect(() => {
-    let cancelled = false;
-    preloadPwhlBanner()
-      .catch(() => [])
-      .then((elite) => {
-        if (!cancelled) setPlayers(pickRandom(elite, HEADSHOT_COUNT));
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return players;
-};
+const useBannerPlayers = () =>
+  useState(() => pickRandom(bannerPlayers, HEADSHOT_COUNT))[0];
 
 const HeadshotStack = ({ players }) => {
-  if (players && players.length === 0) return null;
+  if (players.length === 0) return null;
   return (
     <div className="flex shrink-0 -space-x-2.5 sm:-space-x-3">
-      {players
-        ? players.map((player) => (
-            <div
-              key={player.playerId}
-              className="rounded-full ring-2 ring-[#0b1220] light:ring-white"
-            >
-              <Headshot
-                src={player.headshot}
-                name={player.name}
-                team={player.team}
-                size={HEADSHOT_SIZE}
-                santaHat={false}
-              />
-            </div>
-          ))
-        : Array.from({ length: HEADSHOT_COUNT }).map((_, index) => (
-            <div
-              key={index}
-              className={`${HEADSHOT_SIZE} animate-pulse rounded-full bg-violet-500/20 ring-2 ring-[#0b1220] light:bg-violet-200 light:ring-white`}
-            />
-          ))}
+      {players.map((player) => (
+        <div
+          key={player.playerId}
+          className="rounded-full ring-2 ring-[#0b1220] light:ring-white"
+        >
+          <Headshot
+            src={player.headshot}
+            name={player.name}
+            team={player.team}
+            size={HEADSHOT_SIZE}
+            santaHat={false}
+          />
+        </div>
+      ))}
     </div>
   );
 };
 
 export const PwhlBanner = () => {
-  const players = useEliteHeadshots();
+  const players = useBannerPlayers();
   return (
     <Link
       to="/pwhl"

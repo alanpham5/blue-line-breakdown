@@ -1,0 +1,39 @@
+name: Update PWHL Banner Players
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 10 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node scripts/updatePwhlBannerPlayers.mjs
+        env:
+          PWHL_API_URL: ${{ vars.PWHL_API_URL }}
+
+      - name: Commit & Push changes
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "pwhl-banner-bot"
+          git config user.email "bot@github.com"
+          git add src/data/pwhlBannerPlayers.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update PWHL banner players"
+          git remote set-url origin https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git
+          git push origin HEAD:main
