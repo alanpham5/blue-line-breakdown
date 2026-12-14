@@ -89,7 +89,7 @@ export const playerUtils = {
       return "/celebrini.jpg";
     }
     if (playerId === 8484227 && parseInt(season) === 2026) {
-      return "/smith.png";
+      return "/smith-sims.png";
     }
     if (playerId === 8471675 && parseInt(season) === 2009) {
       return "/crosby.png";

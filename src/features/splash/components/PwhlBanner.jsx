@@ -3,10 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { pwhlApi } from "features/pwhl/api";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
+import { localHeadshot } from "features/pwhl/localHeadshots";
 
 const MIN_IMPACT = 95;
 const HEADSHOT_COUNT = 3;
 const POSITIONS = ["F", "D", "G"];
+const TOP_PLAYERS_PER_POSITION = 20;
 const HEADSHOT_SIZE = "h-9 w-9 sm:h-12 sm:w-12";
 
 const pickRandom = (items, count) => {
@@ -18,24 +20,32 @@ const pickRandom = (items, count) => {
   return pool.slice(0, count);
 };
 
-const loadEliteHeadshots = async () => {
+const preloadHeadshot = (player) => {
+  const url = localHeadshot(player.name) || player.headshot;
+  if (url) new Image().src = url;
+};
+
+export const preloadPwhlBanner = async () => {
   const boards = await Promise.all(
-    POSITIONS.map((position) => pwhlApi.leaderboard(position))
+    POSITIONS.map((position) =>
+      pwhlApi.leaderboard(position, null, TOP_PLAYERS_PER_POSITION)
+    )
   );
   const elite = boards
     .flatMap((board) => board.players)
     .filter((player) => player.impactPercentile > MIN_IMPACT);
-  return pickRandom(elite, HEADSHOT_COUNT);
+  elite.forEach(preloadHeadshot);
+  return elite;
 };
 
 const useEliteHeadshots = () => {
   const [players, setPlayers] = useState(null);
   useEffect(() => {
     let cancelled = false;
-    loadEliteHeadshots()
+    preloadPwhlBanner()
       .catch(() => [])
-      .then((picked) => {
-        if (!cancelled) setPlayers(picked);
+      .then((elite) => {
+        if (!cancelled) setPlayers(pickRandom(elite, HEADSHOT_COUNT));
       });
     return () => {
       cancelled = true;

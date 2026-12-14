@@ -49,8 +49,8 @@ export const pwhlApi = {
   player: (playerId, season, similarSeason) =>
     request(`/players/${playerId}${query({ season, similarSeason })}`),
   career: (playerId) => request(`/players/${playerId}/career`),
-  leaderboard: (position, season) =>
-    request(`/leaderboard${query({ position, season })}`),
+  leaderboard: (position, season, limit) =>
+    request(`/leaderboard${query({ position, season, limit })}`),
   teams: (season) => request(`/teams${query({ season })}`),
   teamSeasons: () => request("/teams/seasons"),
   team: (team, season) => request(`/teams/${team}${query({ season })}`),
