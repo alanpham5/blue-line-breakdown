@@ -237,7 +237,7 @@ users/{uid}                      (owner-only)
 
 expansion_drafts/{draftId}       (public read)
 
-auth_tokens/{uuid}               (public read; no client writes)
+auth_tokens/{uuid}               (Admin SDK only; no client access)
   { uid, type: 'verify'|'reset', used, expiresAt, createdAt }
 
 mail/{autoId}                    (no client access; Admin SDK + extension only)
@@ -252,7 +252,7 @@ mail/{autoId}                    (no client access; Admin SDK + extension only)
 | `users/{uid}/bookmarks/{id}` | owner | owner only |
 | `users/{uid}/drafts/{id}` | owner | owner only |
 | `expansion_drafts/{id}` | public | create: verified email + ownership; update: likes only; delete: owner |
-| `auth_tokens/{tokenId}` | public | Admin SDK only |
+| `auth_tokens/{tokenId}` | Admin SDK only | Admin SDK only |
 | `mail/{docId}` | none | Admin SDK only (Trigger Email extension) |
 
 ---
