@@ -257,7 +257,7 @@ const RinkHeatmap = ({ areasByName }) => {
 
 const RangeStat = ({ label, total }) => (
   <div className="rounded-xl border border-white/[0.05] bg-white/[0.025] px-1 py-1.5 text-center light:border-slate-200 light:bg-white/55">
-    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.06em] text-gray-400 light:text-gray-500">
+    <p className="text-[0.7rem] font-semibold text-gray-400 light:text-gray-500">
       {label}
     </p>
     <p

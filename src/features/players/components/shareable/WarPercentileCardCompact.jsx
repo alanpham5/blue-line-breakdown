@@ -92,7 +92,7 @@ export const WarPercentileCardCompact = ({
         <div className="mt-3 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3">
           <div className="flex items-center gap-2 text-gray-400">
             <ArrowRightLeft className="h-5 w-5 text-[#7dcb48]" />
-            <span className="shareable-role-label text-base font-semibold uppercase tracking-[0.12em]">
+            <span className="shareable-role-label text-base font-semibold">
               SVA/60
             </span>
           </div>
@@ -116,7 +116,7 @@ export const WarPercentileCardCompact = ({
         <div className="mt-3 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3">
           <div className="flex items-center gap-2 text-gray-400">
             <User className="h-5 w-5 text-sky-300" />
-            <span className="shareable-role-label text-base font-semibold uppercase tracking-[0.12em]">
+            <span className="shareable-role-label text-base font-semibold">
               Role
             </span>
           </div>

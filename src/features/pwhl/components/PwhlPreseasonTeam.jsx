@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
 import { Hand, Shield, Users } from "lucide-react";
-import { percent, playerPath, shortSeasonLabel } from "features/pwhl/format";
+import {
+  careerSpanLabel,
+  percent,
+  playerPath,
+  shortCareerSpanLabel,
+} from "features/pwhl/format";
 import { PwhlPanel } from "features/pwhl/components/PwhlLayout";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
 import { FitText } from "features/pwhl/components/FitText";
@@ -15,7 +20,7 @@ const GROUPS = [
 const ratingDetail = (rating) => {
   if (!rating) return "First PWHL season";
   if (rating.kind === "pwhle") return `PWHLe · ${rating.source}`;
-  return `Impact · ${shortSeasonLabel(rating.season)}`;
+  return `Impact · ${shortCareerSpanLabel(rating.firstSeason ?? rating.season, rating.season)}`;
 };
 
 const ratingValue = (rating) =>
@@ -92,9 +97,13 @@ export const PwhlPreseasonTeam = ({ data, onSeasonChange }) => (
     <PwhlTeamHeader data={data} onSeasonChange={onSeasonChange}>
       <p className="mt-3 text-sm text-gray-400 light:text-gray-600">
         Team stats open once every team has played {data.openAfterGames} games.
-        Until then, returning players show their latest PWHL impact and
-        first-year players show their impact this season once they reach{" "}
-        {data.openAfterGames} games, or a PWHLe projection from their last NCAA
+        {data.combinedSeason &&
+          ` Returning players show their ${careerSpanLabel(
+            data.combinedSeason.firstSeason,
+            data.combinedSeason.season
+          )} impact until every team reaches ${data.combinedSeason.untilGames} games, or their latest PWHL impact if they haven't played yet.`}{" "}
+        First-year players show their impact this season once they reach{" "}
+        {data.openAfterGames} games, and a PWHLe projection from their last NCAA
         season before that.
       </p>
     </PwhlTeamHeader>

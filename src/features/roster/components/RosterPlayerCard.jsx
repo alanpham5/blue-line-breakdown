@@ -96,7 +96,7 @@ export const RosterPlayerCard = ({
           </span>
         </div>
         <div className="mt-1.5 flex items-center gap-1.5">
-          <span className="text-[0.6rem] font-semibold uppercase tracking-wide text-gray-400 light:text-gray-500">
+          <span className="text-[0.7rem] font-semibold text-gray-400 light:text-gray-500">
             Impact
           </span>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06] light:bg-gray-200">

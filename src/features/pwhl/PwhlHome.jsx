@@ -148,7 +148,7 @@ const LeaderColumn = ({ position, season, limit }) => {
   if (error) return <p className="text-sm text-rose-300">{error}</p>;
   return (
     <div>
-      <h3 className="mb-2 px-2 text-xs font-bold uppercase tracking-[0.14em] text-gray-400 light:text-gray-500">
+      <h3 className="mb-2 px-2 text-xs font-bold text-gray-400 light:text-gray-500">
         {POSITION_PLURALS[position]}
       </h3>
       {data.players.slice(0, limit).map((player, index) => (

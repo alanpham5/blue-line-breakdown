@@ -230,6 +230,7 @@ export const PlayerLeaderboard = () => {
                 players={visiblePlayers}
                 position={data.position}
                 teamRelative={scope === TEAM_SCOPE}
+                showGroupHeaders
               />
             </>
           )}

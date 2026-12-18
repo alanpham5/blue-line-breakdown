@@ -73,8 +73,8 @@ export const TeamImpactPlayersSection = ({
       <div
         className={
           shareable
-            ? "grid grid-cols-3 divide-x divide-white/[0.07] light:divide-slate-200"
-            : "grid divide-y divide-white/[0.07] light:divide-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0"
+            ? "grid grid-cols-3"
+            : "grid divide-y divide-white/[0.07] light:divide-slate-200 md:grid-cols-3 md:divide-y-0"
         }
       >
         {Object.entries(groups).map(([groupKey, players]) => {
@@ -86,7 +86,7 @@ export const TeamImpactPlayersSection = ({
             >
               <div className="mb-3 flex items-center justify-between gap-3">
                 <h3
-                  className={`font-bold uppercase tracking-[0.08em] ${style.accent} ${shareable ? "text-base" : "text-sm"}`}
+                  className={`font-bold ${style.accent} ${shareable ? "text-base" : "text-sm"}`}
                 >
                   {style.label}
                 </h3>

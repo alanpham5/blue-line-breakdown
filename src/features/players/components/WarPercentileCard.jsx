@@ -14,9 +14,7 @@ const ShiftValueRow = ({ value, percentile }) => (
   <div className="mt-2 flex w-full min-w-0 items-center justify-between gap-3 border-t border-white/10 pt-2.5 light:border-slate-200 sm:mt-3 sm:pt-3">
     <div className="flex shrink-0 items-center gap-2 text-gray-400 light:text-gray-500">
       <ArrowRightLeft className="h-4 w-4 text-[#7dcb48]" />
-      <span className="text-xs font-semibold uppercase tracking-[0.12em]">
-        SVA/60
-      </span>
+      <span className="text-xs font-semibold">SVA/60</span>
       <Tooltip
         id="shift-value-added"
         position="bottom"
@@ -162,9 +160,7 @@ export const WarPercentileCard = ({
         <div className="mt-2 flex min-w-0 items-center justify-between gap-3 border-t border-white/10 pt-2.5 light:border-slate-200 sm:mt-3 sm:pt-3">
           <div className="flex shrink-0 items-center gap-2 text-gray-400 light:text-gray-500">
             <User className="h-4 w-4 text-sky-300 light:text-sky-600" />
-            <span className="text-xs font-semibold uppercase tracking-[0.12em]">
-              Role
-            </span>
+            <span className="text-xs font-semibold">Role</span>
           </div>
           <div className="min-w-0 text-right text-sm font-semibold leading-tight text-white light:text-gray-900 sm:text-[0.95rem]">
             {role}

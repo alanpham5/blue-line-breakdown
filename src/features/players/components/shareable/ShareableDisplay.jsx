@@ -155,7 +155,7 @@ export const ShareableDisplay = ({ playerData }) => {
                       NHL EDGE
                     </h3>
                   </div>
-                  <div className="grid grid-cols-6 divide-x divide-white/10 text-center">
+                  <div className="grid grid-cols-6 text-center">
                     {metricsOrder.map((statKey) => {
                       const val = playerData.edgeValues[statKey];
                       const percentile = percentiles.edge[statKey];

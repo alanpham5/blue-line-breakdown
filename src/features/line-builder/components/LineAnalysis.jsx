@@ -72,7 +72,7 @@ const Eyebrow = ({ children }) => {
   return (
     <h3
       className={themed(
-        "text-[0.65rem] font-bold uppercase tracking-wide text-gray-400 light:text-slate-500"
+        "text-[0.7rem] font-bold text-gray-400 light:text-slate-500"
       )}
     >
       <Nudge px={NUDGE.eyebrow}>{children}</Nudge>
@@ -138,7 +138,7 @@ const PlayerRow = ({ player, blurb, roleStat, season, href, theme }) => {
           </span>
           <span
             className={themed(
-              "shrink-0 rounded-full bg-sky-500/15 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-sky-300 light:text-sky-600"
+              "shrink-0 rounded-full bg-sky-500/15 px-2 py-0.5 text-[0.7rem] font-bold text-sky-300 light:text-sky-600"
             )}
           >
             <Nudge px={NUDGE.pill}>{player.lineRole}</Nudge>
@@ -195,7 +195,7 @@ const RatingTile = ({ label, value, stat, statLabel }) => {
       >
         <span
           className={themed(
-            "text-[0.62rem] font-bold uppercase tracking-wide text-gray-400 light:text-slate-500"
+            "text-[0.7rem] font-bold text-gray-400 light:text-slate-500"
           )}
         >
           <Nudge px={NUDGE.tileLabel}>{label}</Nudge>
@@ -279,7 +279,7 @@ const SummaryCard = ({ analysis, season, playerHref, theme, onShare }) => {
         <div className="min-w-0">
           <span
             className={themed(
-              "inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-sky-300 light:text-sky-600"
+              "inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-1 text-[0.7rem] font-bold text-sky-300 light:text-sky-600"
             )}
           >
             <Nudge px={NUDGE.pill}>
@@ -518,8 +518,8 @@ export const LineAnalysis = ({ analysis, season, playerHref, onLoadUnit }) => {
         )}
         {history.length > 0 && (
           <div className="mt-4 border-t border-white/10 pt-3 light:border-slate-200">
-            <h4 className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-400 light:text-slate-500">
-              Played together
+            <h4 className="mb-2 text-xs font-bold text-gray-400 light:text-slate-500">
+              Played Together
             </h4>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {history.slice(0, 3).map((entry) => (

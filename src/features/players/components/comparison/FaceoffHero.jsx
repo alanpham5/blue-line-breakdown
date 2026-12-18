@@ -131,11 +131,11 @@ const PlayerBio = ({ player, biometrics }) => {
 };
 
 const SeasonControl = ({ entry, onSeasonChange, shareable }) => {
-  const { player, availableSeasons } = entry.data;
+  const { player, availableSeasons, combinedSeason } = entry.data;
   if (shareable) {
     return (
       <div className="text-base font-bold tabular-nums text-white">
-        {compactSeason(player.season)}
+        {compactSeason(player.season, combinedSeason)}
       </div>
     );
   }
@@ -148,7 +148,7 @@ const SeasonControl = ({ entry, onSeasonChange, shareable }) => {
     >
       {(availableSeasons || []).map((season) => (
         <option key={season} value={season}>
-          {compactSeason(season)}
+          {compactSeason(season, combinedSeason)}
         </option>
       ))}
     </AppSelect>

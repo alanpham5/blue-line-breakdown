@@ -328,7 +328,7 @@ export const Roster = () => {
       : null;
   const renderExtras = (label, players) => (
     <div className="mt-4 border-t border-white/10 pt-4 light:border-slate-200">
-      <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wide text-gray-400 light:text-gray-500">
+      <h4 className="mb-2.5 text-xs font-bold text-gray-400 light:text-gray-500">
         {label}
       </h4>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

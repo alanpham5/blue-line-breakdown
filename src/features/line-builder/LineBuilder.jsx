@@ -160,7 +160,7 @@ export const LineBuilder = () => {
               Line Builder
             </h2>
             <span
-              className="inline-flex items-center rounded-full px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide"
+              className="inline-flex items-center rounded-full px-2 py-0.5 text-[0.7rem] font-bold"
               style={{
                 background: "var(--btn-accent)",
                 color: "var(--btn-accent-text)",

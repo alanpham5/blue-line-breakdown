@@ -22,7 +22,7 @@ export const ShotMixPreview = () => {
         <Header />
         <main className="space-y-6">
           <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
-            <div className="inline-flex w-fit items-center rounded-full border border-violet-300/15 bg-violet-300/[0.07] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-violet-200 light:border-violet-300/50 light:bg-violet-100 light:text-violet-700">
+            <div className="inline-flex w-fit items-center rounded-full border border-violet-300/15 bg-violet-300/[0.07] px-3 py-1 text-xs font-semibold text-violet-200 light:border-violet-300/50 light:bg-violet-100 light:text-violet-700">
               Shot mix concept · 2025-26 play-by-play
             </div>
             <div className="flex flex-wrap gap-2">

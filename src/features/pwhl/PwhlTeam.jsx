@@ -19,6 +19,7 @@ import {
   PwhlMessage,
   PwhlPanel,
 } from "features/pwhl/components/PwhlLayout";
+import { CombinedRatingNote } from "features/pwhl/components/CombinedRatingNote";
 import { PlayerTile } from "features/pwhl/components/PwhlPlayers";
 import { FitTextGroup } from "features/pwhl/components/FitText";
 import { PwhlTeamHeader } from "features/pwhl/components/PwhlTeamHeader";
@@ -41,13 +42,13 @@ const TopPlayers = ({ data }) => {
     ["G", data.topGoalies],
   ];
   return (
-    <FitTextGroup className="grid divide-y divide-white/10 light:divide-slate-900/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+    <FitTextGroup className="grid divide-y divide-white/10 light:divide-slate-900/10 md:grid-cols-3 md:divide-y-0">
       {groups.map(([position, players]) => (
         <section
           key={position}
           className="py-4 first:pt-0 last:pb-0 md:px-5 md:py-0 md:first:pl-0 md:last:pr-0"
         >
-          <h3 className="mb-1 text-center text-xs font-bold uppercase tracking-[0.14em] text-gray-400 light:text-gray-500">
+          <h3 className="mb-1 text-center text-xs font-bold text-gray-400 light:text-gray-500">
             {POSITION_PLURALS[position]}
           </h3>
           <div className="grid auto-cols-fr grid-flow-col gap-1">
@@ -166,6 +167,7 @@ export const PwhlTeam = () => {
             }
           >
             <TopPlayers data={data} />
+            <CombinedRatingNote combinedSeason={data.combinedSeason} />
           </PwhlPanel>
         </div>
       )}

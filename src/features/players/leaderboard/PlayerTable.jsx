@@ -26,12 +26,12 @@ const GROUP_LABELS = {
   deployment: "Usage",
   shotMix: "Shooting",
   tendencies: "Tendencies",
-  edge: "Skating",
+  edge: "EDGE",
   shotStopping: "Shot Stopping",
   workload: "Workload",
 };
 
-const GROUP_DIVIDER = "border-l border-white/10 light:border-slate-200";
+const GROUP_SPACING = "pl-4";
 
 const PLAYER_SORT_KEYS = new Set([
   "leaguePercentile",
@@ -147,7 +147,7 @@ export const PlayerTable = ({
   const groupStarts = new Set(
     showGroupHeaders ? metricGroups.map((group) => group.keys[0]) : []
   );
-  const dividerFor = (key) => (groupStarts.has(key) ? GROUP_DIVIDER : "");
+  const spacingFor = (key) => (groupStarts.has(key) ? GROUP_SPACING : "");
   const leadingColumns =
     4 + (isMobile ? 0 : 1) + (showWeight ? 1 : 0) + (showShiftValue ? 1 : 0);
 
@@ -210,14 +210,14 @@ export const PlayerTable = ({
         <table className="w-full border-collapse text-sm">
           <thead>
             {showGroupHeaders && (
-              <tr className="text-[0.7rem] uppercase tracking-[0.08em]">
+              <tr className="text-xs">
                 <th className="sticky left-0 z-10 bg-[var(--glass-bg-strong)]" />
                 <th colSpan={leadingColumns - 1} />
                 {metricGroups.map((group) => (
                   <th
                     key={group.type}
                     colSpan={group.keys.length}
-                    className={`px-2 pb-1 pt-2 text-center font-bold ${GROUP_DIVIDER} ${groupHeaderColor(group.type)}`}
+                    className={`px-2 pb-1 pt-2 text-center font-bold ${GROUP_SPACING} ${groupHeaderColor(group.type)}`}
                   >
                     <span className="whitespace-nowrap">
                       {group.label || GROUP_LABELS[group.type] || group.type}
@@ -227,7 +227,7 @@ export const PlayerTable = ({
                 ))}
               </tr>
             )}
-            <tr className="text-xs uppercase tracking-wide text-gray-400 light:text-slate-500">
+            <tr className="text-xs text-gray-400 light:text-slate-500">
               <th className="sticky left-0 z-10 bg-[var(--glass-bg-strong)] px-2 py-2 text-left font-semibold">
                 Player
               </th>
@@ -285,7 +285,7 @@ export const PlayerTable = ({
                     sort={sort}
                     onSort={handleSort}
                     accent={accent}
-                    className={`min-w-[3.5rem] ${groupHeaderColor(group.type)} ${dividerFor(key)}`}
+                    className={`min-w-[3.5rem] ${groupHeaderColor(group.type)} ${spacingFor(key)}`}
                   />
                 ))
               )}
@@ -361,7 +361,7 @@ export const PlayerTable = ({
                     return (
                       <td
                         key={key}
-                        className={`px-2 py-2 text-right font-medium text-white light:text-gray-900 ${dividerFor(key)}`}
+                        className={`px-2 py-2 text-right font-medium text-white light:text-gray-900 ${spacingFor(key)}`}
                         style={{ background: cell.tint }}
                         title={metricCellTitle(player, key)}
                       >

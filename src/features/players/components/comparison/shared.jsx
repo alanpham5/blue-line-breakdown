@@ -5,8 +5,13 @@ export const subjectInk = (index) => `var(--subject-ink-${index})`;
 export const subjectTint = (index, percent) =>
   `rgb(var(--subject-rgb-${index}) / ${percent / 100})`;
 
-export const compactSeason = (season) =>
-  `${season}–${String(Number(season) + 1).slice(-2)}`;
+export const compactSeason = (season, combinedSeason = null) => {
+  const firstSeason =
+    Number(season) === Number(combinedSeason?.season)
+      ? combinedSeason.firstSeason
+      : season;
+  return `${firstSeason}–${String(Number(season) + 1).slice(-2)}`;
+};
 
 export const formatPercentile = (value) =>
   typeof value === "number" && Number.isFinite(value)
@@ -31,8 +36,8 @@ const initialedName = (name = "") =>
 export const buildSubjectLabels = (left, right, isSamePlayer) => {
   if (isSamePlayer) {
     return [
-      compactSeason(left.player.season),
-      compactSeason(right.player.season),
+      compactSeason(left.player.season, left.combinedSeason),
+      compactSeason(right.player.season, right.combinedSeason),
     ];
   }
   const leftLast = lastName(left.player.name) || left.player.name;

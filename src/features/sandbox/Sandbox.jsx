@@ -60,7 +60,7 @@ const groupedMetricOptions = () => {
 
 const MetricSelect = ({ label, value, onChange }) => (
   <label className="block">
-    <span className="mb-1 block px-1 text-xs font-semibold uppercase tracking-wide text-gray-400 light:text-gray-500">
+    <span className="mb-1 block px-1 text-xs font-semibold text-gray-400 light:text-gray-500">
       {label}
     </span>
     <AppSelect
@@ -145,7 +145,7 @@ const PointsTable = ({ points, xMetric, yMetric }) => (
   <div className="max-h-[460px] overflow-auto">
     <table className="w-full border-collapse text-sm">
       <thead className="sticky top-0 bg-[var(--glass-bg-strong)]">
-        <tr className="text-xs uppercase tracking-wide text-gray-400 light:text-slate-500">
+        <tr className="text-xs text-gray-400 light:text-slate-500">
           <th className="px-2 py-2 text-left font-semibold">Player</th>
           <th className="px-2 py-2 text-left font-semibold">Team</th>
           <th className="px-2 py-2 text-left font-semibold">Pos</th>
@@ -289,7 +289,7 @@ export const Sandbox = () => {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <label className="block">
-                <span className="mb-1 block px-1 text-xs font-semibold uppercase tracking-wide text-gray-400 light:text-gray-500">
+                <span className="mb-1 block px-1 text-xs font-semibold text-gray-400 light:text-gray-500">
                   Skaters
                 </span>
                 <AppSelect
@@ -306,7 +306,7 @@ export const Sandbox = () => {
                 </AppSelect>
               </label>
               <label className="block">
-                <span className="mb-1 block px-1 text-xs font-semibold uppercase tracking-wide text-gray-400 light:text-gray-500">
+                <span className="mb-1 block px-1 text-xs font-semibold text-gray-400 light:text-gray-500">
                   Season
                 </span>
                 <AppSelect

@@ -1,6 +1,5 @@
+import { tendencyTitleColor } from "features/players/components/tendencyTitleColors";
 import { getOrdinal } from "utils/ordinal";
-
-export const SHOOT_BLUE = "#32ade6";
 
 export const SHOT_TYPE_SHADES = {
   Wrist: { fill: "#a8e6ff" },
@@ -10,8 +9,7 @@ export const SHOT_TYPE_SHADES = {
   "Tip & Deflection": { fill: "#5658e0" },
 };
 
-const SHORT_LABELS = { "Tip & Deflection": "Tip" };
-const PHONE_LABELS = { Backhand: "Back" };
+const SHORT_LABELS = { "Tip & Deflection": "Tip", Backhand: "Back" };
 
 const chartedShots = (shotMix) =>
   shotMix.shots
@@ -53,65 +51,87 @@ const ShotMixBar = ({ shots, shareable }) => {
   );
 };
 
-const ShotTile = ({ shot, shareable }) => (
+const tileClass = (shareable) =>
+  `min-w-0 rounded-xl border border-white/[0.05] bg-white/[0.025] text-center ${shareable ? "px-1 py-2.5" : "px-1 py-1.5 light:border-slate-200 light:bg-white/55"}`;
+
+const tileLabelClass = (shareable) =>
+  `font-semibold text-gray-200 ${shareable ? "text-base" : "text-[0.7rem] light:text-gray-800"}`;
+
+const tileMutedClass = (shareable) =>
+  `whitespace-nowrap font-medium tabular-nums text-gray-400 ${shareable ? "text-base leading-tight" : "text-xs light:text-gray-500"}`;
+
+const ShotTile = ({ shot, shareable }) => {
+  const label = SHORT_LABELS[shot.label] || shot.label;
+  return (
+    <div className={tileClass(shareable)}>
+      <div
+        className={`flex items-center justify-center ${shareable ? "gap-1.5" : "gap-1 xl:gap-1.5"} ${tileLabelClass(shareable)}`}
+      >
+        <span
+          className={`shrink-0 rounded-full ${shareable ? "h-2.5 w-2.5" : "h-1.5 w-1.5"}`}
+          style={{ backgroundColor: shot.shade.fill }}
+        />
+        <span
+          className="truncate"
+          data-export-nudge={exportNudge(shareable, 6)}
+        >
+          {label}
+        </span>
+      </div>
+      <div
+        className={`flex items-baseline justify-center whitespace-nowrap font-bold tabular-nums text-white ${shareable ? "gap-1 text-lg leading-tight" : "mt-0.5 gap-0.5 text-xs light:text-gray-900 sm:gap-1 sm:text-sm lg:gap-0.5 lg:text-xs xl:gap-1 xl:text-sm"}`}
+        data-export-nudge={exportNudge(shareable, 8)}
+      >
+        {shot.attempts}
+        <span
+          className={`font-medium text-gray-400 ${shareable ? "text-sm" : "text-[0.65rem] light:text-gray-500 sm:text-xs lg:text-[0.65rem] xl:text-xs"}`}
+        >
+          {shareLabel(shot.share)}
+        </span>
+      </div>
+      <div
+        className={tileMutedClass(shareable)}
+        data-export-nudge={exportNudge(shareable, 8)}
+      >
+        {percentileLabel(shot.percentile)}
+      </div>
+    </div>
+  );
+};
+
+const AverageDistanceCard = ({ distance, shareable }) => (
   <div
-    className={`min-w-0 rounded-xl border border-white/[0.05] bg-white/[0.025] text-center ${shareable ? "px-2 py-2.5" : "px-1 py-1.5 light:border-slate-200 light:bg-white/55 sm:px-1.5"}`}
+    className={`flex min-w-0 items-center rounded-xl border border-white/[0.05] bg-white/[0.025] ${shareable ? "flex-col justify-center gap-2 px-2 py-3 text-center" : "justify-between gap-3 px-3 py-2 light:border-slate-200 light:bg-white/55 sm:flex-col sm:justify-center sm:gap-1.5 sm:px-2 sm:text-center"}`}
+    title={`Average shot-on-goal distance over ${distance.shots} shots, from inside 89 ft. Percentile ranks closer shooters higher.`}
   >
     <div
-      className={`flex items-center justify-center font-semibold ${shareable ? "gap-1.5" : "gap-1 sm:gap-1.5"} text-gray-200 ${shareable ? "text-base" : "text-[0.7rem] light:text-gray-800"}`}
-    >
-      <span
-        className={`shrink-0 rounded-full ${shareable ? "h-2.5 w-2.5" : "h-1.5 w-1.5"}`}
-        style={{ backgroundColor: shot.shade.fill }}
-      />
-      {shareable ? (
-        <span className="truncate" data-export-nudge={6}>
-          {SHORT_LABELS[shot.label] || shot.label}
-        </span>
-      ) : (
-        <>
-          <span className="truncate sm:hidden">
-            {PHONE_LABELS[shot.label] || SHORT_LABELS[shot.label] || shot.label}
-          </span>
-          <span className="hidden truncate sm:inline">
-            {SHORT_LABELS[shot.label] || shot.label}
-          </span>
-        </>
-      )}
-    </div>
-    <div
-      className={`flex items-baseline justify-center gap-1 whitespace-nowrap font-bold tabular-nums text-white ${shareable ? "text-2xl leading-tight" : "mt-0.5 text-sm light:text-gray-900"}`}
-      data-export-nudge={exportNudge(shareable, 8)}
-    >
-      {shot.attempts}
-      <span
-        className={`font-medium text-gray-400 light:text-gray-500 ${shareable ? "text-lg" : "text-xs"}`}
-      >
-        {shareLabel(shot.share)}
-      </span>
-    </div>
-    <div
-      className={`whitespace-nowrap font-medium tabular-nums text-gray-400 ${shareable ? "text-lg leading-tight" : "text-xs light:text-gray-500"}`}
-      data-export-nudge={exportNudge(shareable, 8)}
-    >
-      {percentileLabel(shot.percentile)}
-    </div>
-  </div>
-);
-
-const HeaderStat = ({ label, shareable, title, children }) => (
-  <div className="text-right" title={title}>
-    <div
-      className={`whitespace-nowrap font-bold tabular-nums text-white ${shareable ? "text-xl" : "text-sm light:text-gray-900"}`}
+      className={`whitespace-nowrap font-semibold ${shareable ? "text-base" : "text-xs"} ${tendencyTitleColor("Shoot", shareable)}`}
       data-export-nudge={exportNudge(shareable, 6)}
     >
-      {children}
+      {shareable ? "Avg Dist" : "Avg Distance"}
     </div>
     <div
-      className={`font-semibold uppercase tracking-[0.04em] text-gray-500 ${shareable ? "text-[0.72rem]" : "text-[0.6rem]"}`}
-      data-export-nudge={exportNudge(shareable, 5)}
+      className={
+        shareable
+          ? ""
+          : "flex items-baseline gap-2.5 sm:flex-col sm:items-center sm:gap-0.5"
+      }
     >
-      {label}
+      <div
+        className={`whitespace-nowrap font-bold tabular-nums text-white ${shareable ? "text-3xl leading-none" : "text-xl leading-tight light:text-gray-900 sm:text-2xl sm:leading-tight"}`}
+        data-export-nudge={exportNudge(shareable, 8)}
+      >
+        {distance.average}
+        <span className={`ml-1 ${tileMutedClass(shareable)}`}>ft</span>
+      </div>
+      {distance.percentile != null && (
+        <div
+          className={`${tileMutedClass(shareable)} ${shareable ? "mt-1.5" : ""}`}
+          data-export-nudge={exportNudge(shareable, 8)}
+        >
+          {getOrdinal(distance.percentile)}
+        </div>
+      )}
     </div>
   </div>
 );
@@ -134,60 +154,39 @@ export const ShotMixStrip = ({
         className={`rounded-2xl transition-colors duration-300 ${shareable ? "" : "p-2.5"} ${linked ? "bg-[#32ade6]/[0.08] ring-1 ring-[#32ade6]/40" : "ring-1 ring-transparent"}`}
       >
         <div
-          className={`relative flex items-center justify-between gap-3 pl-3.5 ${shareable ? "mb-3" : "mb-2.5"}`}
+          className={`grid ${shareable ? "gap-3" : "gap-2 sm:gap-2.5"} ${shotMix.distance ? (shareable ? "grid-cols-[minmax(0,1fr)_21%]" : "sm:grid-cols-[minmax(0,1fr)_23%]") : ""}`}
         >
-          <span
-            className="absolute inset-y-0.5 left-0 w-1 rounded-full shadow-[0_0_12px_currentColor]"
-            style={{ backgroundColor: SHOOT_BLUE, color: SHOOT_BLUE }}
-          />
           <div className="min-w-0">
-            <h4
-              className={`font-semibold text-gray-200 ${shareable ? "text-xl" : "text-sm light:text-gray-800"}`}
+            <div
+              className={`flex items-baseline ${shareable ? "mb-3 gap-2.5" : "mb-2.5 gap-2"}`}
               data-export-nudge={exportNudge(shareable, 6)}
             >
-              Shot Mix
-            </h4>
+              <h4
+                className={`font-semibold ${shareable ? "text-xl" : "text-sm"} ${tendencyTitleColor("Shoot", shareable)}`}
+              >
+                Shot Mix
+              </h4>
+              <span
+                className={`font-medium tabular-nums text-gray-400 ${shareable ? "text-lg" : "text-xs light:text-gray-500"}`}
+              >
+                {shotMix.attempts} unblocked
+              </span>
+            </div>
+            <ShotMixBar shots={shots} shareable={shareable} />
+            <div
+              className={`grid grid-cols-5 ${shareable ? "mt-3 gap-2" : "mt-2.5 gap-1.5"}`}
+            >
+              {shots.map((shot) => (
+                <ShotTile key={shot.label} shot={shot} shareable={shareable} />
+              ))}
+            </div>
           </div>
-          <div
-            className={`flex shrink-0 items-stretch ${shareable ? "gap-4" : "gap-3"}`}
-          >
-            {shotMix.distance && (
-              <>
-                <HeaderStat
-                  label="avg dist"
-                  shareable={shareable}
-                  title={`Average shot-on-goal distance over ${shotMix.distance.shots} shots, from inside 89 ft. Percentile ranks closer shooters higher.`}
-                >
-                  {shotMix.distance.average}
-                  <span
-                    className={`font-medium text-gray-400 light:text-gray-500 ${shareable ? "text-base" : "text-[0.65rem]"}`}
-                  >
-                    {" "}
-                    ft
-                  </span>
-                  {shotMix.distance.percentile != null && (
-                    <span
-                      className={`ml-1.5 font-medium text-gray-400 light:text-gray-500 ${shareable ? "text-base" : "text-xs"}`}
-                    >
-                      {getOrdinal(shotMix.distance.percentile)}
-                    </span>
-                  )}
-                </HeaderStat>
-                <span className="w-px self-stretch bg-white/[0.08] light:bg-slate-200" />
-              </>
-            )}
-            <HeaderStat label="unblocked" shareable={shareable}>
-              {shotMix.attempts}
-            </HeaderStat>
-          </div>
-        </div>
-        <ShotMixBar shots={shots} shareable={shareable} />
-        <div
-          className={`grid grid-cols-5 ${shareable ? "mt-3 gap-2" : "mt-2.5 gap-1.5"}`}
-        >
-          {shots.map((shot) => (
-            <ShotTile key={shot.label} shot={shot} shareable={shareable} />
-          ))}
+          {shotMix.distance && (
+            <AverageDistanceCard
+              distance={shotMix.distance}
+              shareable={shareable}
+            />
+          )}
         </div>
       </div>
     </div>

@@ -218,13 +218,15 @@ export const PwhlAbout = () => {
           </Paragraph>
           <Paragraph>
             Until the new season opens, each team page lists its current roster.
-            Returning players show their impact from their latest PWHL season.
-            First-year players who played NCAA Division I hockey in either of
-            the last two seasons show a PWHLe instead: the impact projected from
-            their last college season. It is fitted on earlier rookies, using
-            how their college scoring, shooting, blocks and save percentage
-            turned into PWHL impact, and refitted with every new rookie class.
-            College stats come from College Hockey News.
+            Returning players show their impact from this season and last season
+            combined, or from their latest PWHL season if they haven&apos;t
+            played yet. Ratings stay combined until every team has played 15
+            games. First-year players who played NCAA Division I hockey in
+            either of the last two seasons show a PWHLe instead: the impact
+            projected from their last college season. It is fitted on earlier
+            rookies, using how their college scoring, shooting, blocks and save
+            percentage turned into PWHL impact, and refitted with every new
+            rookie class. College stats come from College Hockey News.
           </Paragraph>
           <Paragraph>
             Until a first-year player reaches that same game mark, their page

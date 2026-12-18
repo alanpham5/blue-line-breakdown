@@ -41,5 +41,8 @@ export const hideBrokenImage = (event) => {
   event.currentTarget.style.visibility = "hidden";
 };
 
+export const shortCareerSpanLabel = (firstSeason, lastSeason) =>
+  `${String(firstSeason).slice(-2)}-${String(Number(lastSeason) + 1).slice(-2)}`;
+
 export const shortSeasonLabel = (season) =>
-  `${String(season).slice(-2)}-${String(Number(season) + 1).slice(-2)}`;
+  shortCareerSpanLabel(season, season);

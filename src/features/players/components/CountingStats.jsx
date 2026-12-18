@@ -76,7 +76,7 @@ export const CountingStats = ({ stats }) => {
       };
   return (
     <div className="liquid-glass-strong liquid-glass-animate rounded-[32px] p-4 sm:p-6">
-      <div className="grid grid-flow-col auto-cols-fr divide-x divide-white/10 light:divide-slate-200 text-center">
+      <div className="grid grid-flow-col auto-cols-fr text-center">
         {statsOrder.map((statKey) => (
           <div
             key={statKey}

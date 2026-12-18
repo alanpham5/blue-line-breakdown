@@ -67,15 +67,13 @@ const LineRow = ({ label, unit, team, season }) => {
   return (
     <div className="liquid-glass rounded-[20px] px-4 py-3">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <span className="text-xs font-bold uppercase tracking-wide text-gray-300">
-          {label}
-        </span>
+        <span className="text-xs font-bold text-gray-300">{label}</span>
         <div className="flex items-center gap-3">
           <MiniStat label="Off" value={r.offense} />
           <MiniStat label="Def" value={r.defense} />
           <MiniStat label="Phy" value={r.physicality} />
-          <div className="flex items-center gap-1 border-l border-white/10 pl-3">
-            <span className="text-[0.6rem] font-semibold uppercase tracking-wide text-gray-400">
+          <div className="flex items-center gap-1">
+            <span className="text-[0.7rem] font-semibold text-gray-400">
               Ovr
             </span>
             <span
@@ -102,9 +100,7 @@ const LineRow = ({ label, unit, team, season }) => {
 };
 const MiniStat = ({ label, value }) => (
   <div className="flex items-center gap-1">
-    <span className="text-[0.6rem] font-semibold uppercase tracking-wide text-gray-400">
-      {label}
-    </span>
+    <span className="text-[0.7rem] font-semibold text-gray-400">{label}</span>
     <span className="text-sm font-bold" style={{ color: ratingColor(value) }}>
       {fmt(value)}
     </span>

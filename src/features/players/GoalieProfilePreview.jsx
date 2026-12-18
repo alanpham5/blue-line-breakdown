@@ -232,7 +232,7 @@ export const GoalieProfilePreview = () => {
 
         <main className="space-y-8 sm:space-y-10">
           <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
-            <div className="inline-flex w-fit items-center rounded-full border border-cyan-300/15 bg-cyan-300/[0.07] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-cyan-200 light:border-cyan-300/50 light:bg-cyan-100 light:text-cyan-700">
+            <div className="inline-flex w-fit items-center rounded-full border border-cyan-300/15 bg-cyan-300/[0.07] px-3 py-1 text-xs font-semibold text-cyan-200 light:border-cyan-300/50 light:bg-cyan-100 light:text-cyan-700">
               Goalie profile concept · sample data
             </div>
             <div className="flex flex-wrap items-center gap-4">

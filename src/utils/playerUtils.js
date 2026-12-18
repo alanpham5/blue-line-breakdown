@@ -827,15 +827,17 @@ export const playerUtils = {
   isCurrentSeason(season, currentSeason) {
     return currentSeason != null && Number(season) === Number(currentSeason);
   },
-  formatSeasonLabel(season, currentSeason) {
-    return this.isCurrentSeason(season, currentSeason)
-      ? "Current"
+  formatSeasonLabel(season, currentSeason, combinedSeason = null) {
+    if (this.isCurrentSeason(season, currentSeason)) return "Current";
+    return Number(season) === Number(combinedSeason?.season)
+      ? this.formatCareerSpan(combinedSeason.firstSeason, combinedSeason.season)
       : this.formatSeason(season);
   },
   formatCombinedSeasons(combined) {
-    return combined.seasons
-      .map((season) => this.formatSeason(season))
-      .join(" + ");
+    return this.formatCareerSpan(
+      Math.min(...combined.seasons),
+      Math.max(...combined.seasons)
+    );
   },
   formatCareerSpan(firstSeason, lastSeason) {
     if (firstSeason === lastSeason) return this.formatSeason(firstSeason);

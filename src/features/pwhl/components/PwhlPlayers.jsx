@@ -416,7 +416,7 @@ export const SeasonsTable = ({ seasons, isGoalie, playerId }) => {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[520px] text-sm">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wider text-gray-400 light:text-gray-500">
+          <tr className="text-left text-xs text-gray-400 light:text-gray-500">
             <th className="py-2 pr-3 font-semibold">Season</th>
             <th className="py-2 pr-3 font-semibold">Team</th>
             <th className="py-2 pr-3 text-right font-semibold">Impact</th>

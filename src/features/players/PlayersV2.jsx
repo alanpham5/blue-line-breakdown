@@ -42,14 +42,14 @@ const IMPACT_TOOLTIPS = {
     season:
       "Season impact from save quality, goals saved above expected, danger-tier performance, and workload, ranked against eligible goalies.",
     combined:
-      "Early-season impact blends this season and last season, each ranked against eligible goalies and weighted by ice time.",
+      "With fewer than 10 games this season, impact blends this season and last season, each ranked against eligible goalies and weighted by ice time.",
   },
   skater: {
     title: "5-on-5 Player Impact",
     season:
       "Season impact from production, offensive and defensive results, and harder defensive minutes, ranked against eligible players at the same position.",
     combined:
-      "Early-season impact blends this season and last season, each ranked against eligible players at the same position and weighted by ice time.",
+      "With fewer than 10 games this season, impact blends this season and last season, each ranked against eligible players at the same position and weighted by ice time.",
   },
 };
 
@@ -389,7 +389,8 @@ export const PlayersV2 = () => {
                               >
                                 {playerUtils.formatSeasonLabel(
                                   availableSeason,
-                                  currentSeason
+                                  currentSeason,
+                                  playerData.combinedSeason
                                 )}
                               </option>
                             )

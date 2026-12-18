@@ -13,6 +13,7 @@ import {
   archetypeBadgeGroups,
   getArchetypeBadge,
 } from "features/players/components/ArchetypeBadge";
+import { tendencyTitleColor } from "features/players/components/tendencyTitleColors";
 import { getPercentileColor } from "utils/percentileColor";
 
 const accents = {
@@ -121,12 +122,10 @@ const archetypeCriteria = {
 const skaterTendencies = [
   {
     label: "Shoot",
-    color: "#32ade6",
     components: [{ label: "Individual shot attempts per 60", influence: 3 }],
   },
   {
     label: "Offensive Buildup",
-    color: "#af52de",
     components: [
       { label: "Primary assists per 60", influence: 3 },
       { label: "Secondary assists per 60", influence: 2 },
@@ -136,7 +135,6 @@ const skaterTendencies = [
   },
   {
     label: "Physical Pressure",
-    color: "#ffcc00",
     components: [
       { label: "Hits per 60 defending minutes", influence: 3 },
       { label: "Penalties drawn per 60", influence: 2 },
@@ -145,7 +143,6 @@ const skaterTendencies = [
   },
   {
     label: "Shot Blocking",
-    color: "#34c759",
     components: [
       { label: "Blocks per on-ice shot attempt against", influence: 3 },
     ],
@@ -155,10 +152,9 @@ const skaterTendencies = [
 const goalieTendencies = [
   {
     label: "Puck Freeze",
-    color: "#5ac8fa",
     body: "Shots covered for a whistle",
   },
-  { label: "Rebounds", color: "#ff9f0a", body: "Shots that become rebounds" },
+  { label: "Rebounds", body: "Shots that become rebounds" },
 ];
 
 const offensiveQuality = [
@@ -744,13 +740,11 @@ export const MetricsTab = () => {
             <InfluenceLegend accent="violet" />
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {skaterTendencies.map(({ label, color, components }) => (
-              <InsetCard key={label} className="relative overflow-hidden pl-6">
-                <span
-                  className="absolute inset-y-3 left-2.5 w-1 rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-                <h4 className="mb-3 font-semibold text-gray-100 light:text-gray-900">
+            {skaterTendencies.map(({ label, components }) => (
+              <InsetCard key={label}>
+                <h4
+                  className={`mb-3 font-semibold ${tendencyTitleColor(label)}`}
+                >
                   {label}
                 </h4>
                 <InfluenceBreakdown components={components} accent="violet" />
@@ -762,16 +756,11 @@ export const MetricsTab = () => {
         <div>
           <GroupLabel>Goalie Actions · Per Shot on Goal</GroupLabel>
           <div className="grid gap-3 sm:grid-cols-2">
-            {goalieTendencies.map(({ label, color, body }) => (
-              <InsetCard
-                key={label}
-                className="relative overflow-hidden !py-3 pl-6"
-              >
-                <span
-                  className="absolute inset-y-3 left-2.5 w-1 rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-                <h4 className="text-sm font-semibold text-gray-100 light:text-gray-900">
+            {goalieTendencies.map(({ label, body }) => (
+              <InsetCard key={label} className="!py-3">
+                <h4
+                  className={`text-sm font-semibold ${tendencyTitleColor(label)}`}
+                >
                   {label}
                 </h4>
                 <p className="text-sm text-gray-400 light:text-gray-600">

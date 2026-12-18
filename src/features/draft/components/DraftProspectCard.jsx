@@ -76,7 +76,7 @@ const PickGap = ({ modelRank, pick }) => {
 
 const ModelRankTile = ({ modelRank, pick }) => (
   <div className="flex min-w-[5.5rem] shrink-0 flex-col items-center justify-center rounded-[22px] bg-[#3d8deb]/20 px-3 py-2.5 text-center light:bg-[#d4e8fc]">
-    <span className="text-[11px] font-bold uppercase tracking-wider text-[#a9d0fd] light:text-[#256fd4]">
+    <span className="text-xs font-bold text-[#a9d0fd] light:text-[#256fd4]">
       Model
     </span>
     <span className="text-3xl font-extrabold leading-none tabular-nums tracking-display text-white light:text-gray-900">

@@ -23,7 +23,7 @@ const SpotlightBadge = ({ similarity, className }) => (
 
 export const PwhlSpotlightCard = ({ spotlight }) => (
   <div className="-mt-8 rounded-3xl bg-violet-500/[0.08] pt-2.5 light:bg-violet-500/[0.07]">
-    <div className="flex h-5 items-center justify-center text-[0.75rem] font-bold uppercase tracking-[0.12em] text-violet-300 light:text-violet-600">
+    <div className="flex h-5 items-center justify-center text-[0.75rem] font-bold text-violet-300 light:text-violet-600">
       PWHL Spotlight
     </div>
     <Link
@@ -55,7 +55,7 @@ export const PwhlSpotlightCard = ({ spotlight }) => (
 
 const SpotlightShareLabel = ({ className }) => (
   <div
-    className={`text-center text-[16px] font-bold uppercase tracking-[0.08em] text-violet-300 ${className}`}
+    className={`text-center text-[16px] font-bold text-violet-300 ${className}`}
     data-export-nudge={4}
   >
     PWHL Spotlight

@@ -32,7 +32,7 @@ export const ImpactTrendCardCompact = ({
             <div className="shareable-war-score text-[2.25rem] font-bold leading-none tracking-display text-white">
               {latest.impactPercentile.toFixed(1)}
             </div>
-            <div className="mt-1 text-base font-semibold uppercase tracking-[0.1em] text-gray-400">
+            <div className="mt-1 text-base font-semibold text-gray-400">
               {formatShortSeason(latest.season, currentSeason)}
             </div>
           </div>
@@ -50,7 +50,7 @@ export const ImpactTrendCardCompact = ({
         <div className="mt-2 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3">
           <div className="flex items-center gap-2 text-gray-400">
             <User className="h-5 w-5 text-sky-300" />
-            <span className="shareable-role-label text-base font-semibold uppercase tracking-[0.12em]">
+            <span className="shareable-role-label text-base font-semibold">
               Career Role
             </span>
           </div>

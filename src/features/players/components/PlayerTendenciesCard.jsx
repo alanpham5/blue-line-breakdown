@@ -9,6 +9,7 @@ import {
   layoutRing,
   layoutWedges,
 } from "features/players/components/tendencyChart";
+import { tendencyTitleColor } from "features/players/components/tendencyTitleColors";
 import { getOrdinal } from "utils/ordinal";
 
 const SHOOT_LABEL = "Shoot";
@@ -107,7 +108,7 @@ const DonutCenterValue = ({ tendency, share, shareable }) => (
       {Math.round(share)}%
     </span>
     <span
-      className={`${shareable ? "mt-1 text-[0.8rem]" : "mt-0.5 text-[0.6rem]"} font-semibold uppercase tracking-[0.08em] text-gray-400 light:text-gray-500`}
+      className={`${shareable ? "mt-1 text-[0.9rem]" : "mt-0.5 text-[0.7rem]"} font-semibold text-gray-400 light:text-gray-500`}
       data-export-nudge={shareable ? 3 : undefined}
     >
       {tendency.label}
@@ -212,7 +213,7 @@ const TendencyPercentileChips = ({ tendencies, shareable }) => (
           >
             {Math.round(tendency.percentile)}
           </span>
-          <span className="shareable-tendency-chip-unit text-[0.55rem] font-semibold uppercase text-gray-500">
+          <span className="shareable-tendency-chip-unit text-[0.65rem] font-semibold text-gray-500">
             pctl
           </span>
         </span>
@@ -419,24 +420,17 @@ export const PlayerTendenciesCard = ({
               {legendTendencies.map((tendency) => (
                 <div
                   key={tendency.label}
-                  className={`relative overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.025] transition-all duration-300 light:border-slate-200 light:bg-white/55 ${shareable ? "flex items-center px-4 py-3" : "px-4 py-2.5"} ${dimmed(tendency) ? "opacity-40" : ""} ${shootLinked && isShoot(tendency) ? "ring-1 ring-[#32ade6]/50" : ""}`}
+                  className={`overflow-hidden rounded-2xl border border-white/[0.05] bg-white/[0.025] transition-all duration-300 light:border-slate-200 light:bg-white/55 ${shareable ? "flex items-center px-4 py-3" : "px-4 py-2.5"} ${dimmed(tendency) ? "opacity-40" : ""} ${shootLinked && isShoot(tendency) ? "ring-1 ring-[#32ade6]/50" : ""}`}
                   {...shootHover(tendency)}
                 >
-                  <span
-                    className="absolute inset-y-2 left-2.5 w-1 rounded-full shadow-[0_0_12px_currentColor]"
-                    style={{
-                      backgroundColor: tendency.colors.middle,
-                      color: tendency.colors.middle,
-                    }}
-                  />
                   <div className="w-full min-w-0 text-center">
                     <p
-                      className={`${shareable ? "text-lg" : "text-sm"} truncate text-center font-semibold text-gray-200 light:text-gray-800`}
+                      className={`${shareable ? "text-lg" : "text-sm"} truncate text-center font-semibold ${tendencyTitleColor(tendency.label, shareable)}`}
                     >
                       {tendency.label}
                     </p>
                     <div
-                      className={`${shareable ? "mt-1" : "mt-1.5"} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] divide-x divide-white/[0.08] light:divide-slate-200`}
+                      className={`${shareable ? "mt-1" : "mt-1.5"} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`}
                     >
                       <div
                         className={`${shareable ? "flex-col gap-1.5" : "items-baseline gap-1"} flex min-w-0 justify-center px-2 text-center`}
@@ -448,7 +442,7 @@ export const PlayerTendenciesCard = ({
                           {tendency.percentage}%
                         </span>
                         <span
-                          className={`${shareable ? "text-[0.72rem] leading-tight" : "text-[0.62rem]"} font-semibold uppercase tracking-[0.06em] text-gray-500 light:text-gray-500`}
+                          className={`${shareable ? "text-base leading-tight" : "text-[0.7rem]"} font-semibold text-gray-500 light:text-gray-500`}
                         >
                           events
                         </span>
@@ -463,9 +457,9 @@ export const PlayerTendenciesCard = ({
                           {getOrdinal(tendency.percentile)}
                         </span>
                         <span
-                          className={`${shareable ? "text-[0.72rem] leading-tight" : "text-[0.62rem]"} font-semibold uppercase tracking-[0.06em] text-gray-500 light:text-gray-500`}
+                          className={`${shareable ? "text-base leading-tight" : "text-[0.7rem]"} font-semibold text-gray-500 light:text-gray-500`}
                         >
-                          Percentile
+                          percentile
                         </span>
                       </div>
                     </div>

@@ -105,7 +105,7 @@ export const TopPlayersSection = ({
                     ? "-"
                     : player.leaguePercentile.toFixed(1)}
                 </p>
-                <p className="text-[10px] uppercase tracking-wide text-gray-500 light:text-slate-400">
+                <p className="text-[0.7rem] text-gray-500 light:text-slate-400">
                   Impact
                 </p>
               </div>

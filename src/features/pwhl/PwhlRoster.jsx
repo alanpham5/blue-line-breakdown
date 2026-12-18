@@ -15,6 +15,7 @@ import {
   PwhlMessage,
   PwhlPanel,
 } from "features/pwhl/components/PwhlLayout";
+import { CombinedRatingNote } from "features/pwhl/components/CombinedRatingNote";
 import { Headshot } from "features/pwhl/components/PwhlPlayers";
 import { FitText } from "features/pwhl/components/FitText";
 import { PwhlSearch } from "features/pwhl/components/PwhlSearch";
@@ -129,7 +130,7 @@ const SortHeader = ({ column, sort, onSort, align }) => {
       <button
         type="button"
         onClick={() => onSort(column)}
-        className={`inline-flex items-center gap-1 uppercase tracking-wider transition hover:text-white light:hover:text-gray-900 ${
+        className={`inline-flex items-center gap-1 transition hover:text-white light:hover:text-gray-900 ${
           active ? "pwhl-accent-text" : ""
         }`}
       >
@@ -294,6 +295,10 @@ export const PwhlRoster = () => {
               <h1 className="mt-1 text-[2rem] font-extrabold tracking-display text-white light:text-gray-900">
                 {data.team.name} Roster
               </h1>
+              <CombinedRatingNote combinedSeason={data.combinedSeason}>
+                {" "}
+                Other stats are {seasonLabel(data.season)} only.
+              </CombinedRatingNote>
             </div>
             <div className="w-36">
               <AppSelect

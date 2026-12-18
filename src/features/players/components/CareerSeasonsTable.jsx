@@ -38,7 +38,7 @@ export const CareerSeasonsTable = ({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="text-xs uppercase tracking-wide text-gray-400 light:text-slate-500">
+            <tr className="text-xs text-gray-400 light:text-slate-500">
               <th className="px-2 py-2 text-left font-semibold">Season</th>
               <th className="px-2 py-2 text-left font-semibold">Team</th>
               {columns.map((column) => (

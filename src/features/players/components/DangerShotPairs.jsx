@@ -94,7 +94,7 @@ const DangerPair = ({ stat, sizes, shareable, compact }) => {
       </div>
       <div className="w-full text-center">
         <div
-          className={`grid w-full ${sizes.width} mx-auto grid-cols-2 ${sizes.tag} font-semibold uppercase tracking-wide text-gray-400 light:text-gray-500`}
+          className={`grid w-full ${sizes.width} mx-auto grid-cols-2 ${sizes.tag} font-semibold text-gray-400 light:text-gray-500`}
         >
           {BAR_SERIES.map((series) => (
             <span

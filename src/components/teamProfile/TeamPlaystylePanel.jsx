@@ -231,7 +231,7 @@ export const TeamPlaystylePanel = ({ identity, shareable = false }) => {
         {PHASES.map((phase, index) => (
           <div key={phase.id} className={phaseClass(shareable, index > 0)}>
             <h3
-              className={`border-b border-white/[0.07] pb-1.5 pt-2 font-semibold uppercase tracking-wide text-gray-400 ${shareable ? "col-span-4 text-base" : "text-xs light:border-slate-200 light:text-gray-500 sm:col-span-4"}`}
+              className={`border-b border-white/[0.07] pb-1.5 pt-2 font-semibold text-gray-400 ${shareable ? "col-span-4 text-base" : "text-xs light:border-slate-200 light:text-gray-500 sm:col-span-4"}`}
             >
               {phase.label}
             </h3>

@@ -376,7 +376,7 @@ export const TeamProfilePreview = () => {
 
         <main className="space-y-7 sm:space-y-9">
           <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
-            <div className="inline-flex w-fit items-center rounded-full border border-orange-300/15 bg-orange-300/[0.07] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-orange-200 light:border-orange-300/50 light:bg-orange-100 light:text-orange-700">
+            <div className="inline-flex w-fit items-center rounded-full border border-orange-300/15 bg-orange-300/[0.07] px-3 py-1 text-xs font-semibold text-orange-200 light:border-orange-300/50 light:bg-orange-100 light:text-orange-700">
               Team profile concept · sample data
             </div>
             <Link

@@ -161,7 +161,7 @@ const StatsRow = ({ stats }) => {
   const labels = getCountingStatsLabels(isGoalie);
   return (
     <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
-      <div className="grid grid-cols-5 divide-x divide-white/10 text-center">
+      <div className="grid grid-cols-5 text-center">
         {getCountingStatsOrder(isGoalie).map((key) => (
           <div key={key} className="px-2">
             <div

@@ -6,16 +6,8 @@ export const POSITIONS = [
 
 const SKATER_METRIC_GROUPS = [
   {
-    type: "tendencies",
-    keys: ["SHOT_FREQ", "PASS_FREQ", "PHYS", "BLK"],
-  },
-  {
-    type: "shotMix",
-    keys: ["SHOT_WRIST", "SHOT_SNAP", "SHOT_SLAP", "SHOT_BACK", "SHOT_TIP"],
-  },
-  {
     type: "offensive",
-    keys: ["SHOT_TAL", "PLAY_DRV", "PP_USAGE", "ONICE_IMP", "O_ENTRY"],
+    keys: ["PLAY_DRV", "PP_USAGE", "SHOT_TAL", "ONICE_IMP", "O_ENTRY"],
   },
   {
     type: "defensive",
@@ -24,6 +16,14 @@ const SKATER_METRIC_GROUPS = [
   {
     type: "deployment",
     keys: ["OZ_START", "DZ_START", "PP_TOI", "PK_TOI", "MATES"],
+  },
+  {
+    type: "shotMix",
+    keys: ["SHOT_WRIST", "SHOT_SNAP", "SHOT_SLAP", "SHOT_BACK", "SHOT_TIP"],
+  },
+  {
+    type: "tendencies",
+    keys: ["SHOT_FREQ", "PASS_FREQ", "PHYS", "BLK"],
   },
   {
     type: "edge",

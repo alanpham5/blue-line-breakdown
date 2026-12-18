@@ -21,7 +21,7 @@ export const LineSlot = ({
     return (
       <div className="flex min-h-[7.5rem] w-full flex-col items-center justify-center gap-2 rounded-[24px] border border-white/5 bg-white/[0.04] p-4 light:border-slate-200/60 light:bg-gray-100/60">
         <Loader2 className="h-5 w-5 animate-spin text-sky-300 light:text-sky-600" />
-        <span className="text-xs font-bold uppercase tracking-wide text-gray-400 light:text-slate-500">
+        <span className="text-xs font-bold text-gray-400 light:text-slate-500">
           {slotLabel}
         </span>
       </div>
@@ -37,7 +37,7 @@ export const LineSlot = ({
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-gray-300 light:bg-slate-900/10 light:text-slate-600">
           <Plus className="h-5 w-5" />
         </span>
-        <span className="text-xs font-bold uppercase tracking-wide text-gray-400 light:text-slate-500">
+        <span className="text-xs font-bold text-gray-400 light:text-slate-500">
           {slotLabel}
         </span>
       </button>
@@ -91,7 +91,7 @@ export const LineSlot = ({
           <div className="truncate text-sm font-bold text-white light:text-gray-900">
             {player.name}
           </div>
-          <div className="text-[0.65rem] font-semibold uppercase tracking-wide text-gray-400 light:text-slate-500">
+          <div className="text-[0.7rem] font-semibold text-gray-400 light:text-slate-500">
             {player.team || "-"}
             {player.lineRole ? ` · ${player.lineRole}` : ""}
           </div>

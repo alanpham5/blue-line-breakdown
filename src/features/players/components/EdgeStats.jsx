@@ -72,7 +72,7 @@ export const EdgeStats = ({ edgeValues, edgePercentiles }) => {
           </h3>
         </div>
       </div>
-      <div className="grid grid-cols-3 sm:grid-cols-6 divide-white/10 light:divide-slate-200 text-center gap-y-4 sm:gap-y-0 sm:divide-x">
+      <div className="grid grid-cols-3 sm:grid-cols-6 text-center gap-y-4 sm:gap-y-0">
         {metricsOrder.map((statKey) => {
           const val = edgeValues[statKey];
           const percentile = edgePercentiles[statKey];

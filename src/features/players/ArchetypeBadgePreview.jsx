@@ -16,7 +16,7 @@ export const ArchetypeBadgePreview = () => (
       <div className="mt-14 space-y-14">
         {archetypeBadgeGroups.map(({ label, archetypes }) => (
           <section key={label}>
-            <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
+            <h2 className="mb-5 text-xs font-semibold text-gray-500">
               {label}
             </h2>
             <div className="flex flex-wrap gap-3">

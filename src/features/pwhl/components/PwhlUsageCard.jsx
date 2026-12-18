@@ -159,7 +159,7 @@ const exportNudge = (shareable, pixels) =>
 const ShotStat = ({ label, value, shareable }) => (
   <div>
     <p
-      className={`${textSizes(shareable).statLabel} font-semibold uppercase tracking-[0.06em] text-gray-400 light:text-gray-500`}
+      className={`${textSizes(shareable).statLabel} font-semibold text-gray-400 light:text-gray-500`}
       {...exportNudge(shareable, 5)}
     >
       {label}
