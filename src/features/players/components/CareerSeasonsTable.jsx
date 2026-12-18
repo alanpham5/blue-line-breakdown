@@ -31,7 +31,7 @@ export const CareerSeasonsTable = ({
     <section className="liquid-glass-strong liquid-glass-animate rounded-[32px] p-4 sm:p-6">
       <div className="mb-3 flex items-center gap-2 px-1">
         <CalendarRange className="h-5 w-5 text-sky-300 light:text-sky-600" />
-        <h3 className="text-xl font-bold tracking-display text-white light:text-gray-900 sm:text-2xl">
+        <h3 className="text-xl font-bold tracking-display sm:text-2xl text-sky-300 light:text-sky-600">
           Season by Season
         </h3>
       </div>

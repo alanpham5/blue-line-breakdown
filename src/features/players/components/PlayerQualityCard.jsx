@@ -67,7 +67,7 @@ export const PlayerQualityCard = ({
           />
           <div>
             <h3
-              className={`${shareable ? `shareable-icon-label ${compact ? "text-2xl" : "text-3xl"}` : "text-xl sm:text-2xl"} font-bold tracking-display text-white light:text-gray-900`}
+              className={`${shareable ? `shareable-icon-label ${compact ? "text-2xl" : "text-3xl"}` : "text-xl sm:text-2xl"} font-bold tracking-display ${accentText}`}
             >
               {title}
             </h3>

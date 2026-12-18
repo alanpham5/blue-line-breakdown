@@ -278,7 +278,7 @@ export const Sandbox = () => {
             <div className="mb-5 flex items-center gap-2">
               <FlaskConical className="h-6 w-6 text-sky-300 light:text-sky-600" />
               <div>
-                <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
+                <h2 className="text-2xl font-bold tracking-display text-sky-300 light:text-sky-600">
                   Sandbox
                 </h2>
                 <p className="text-xs text-gray-400 light:text-gray-500">

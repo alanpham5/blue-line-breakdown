@@ -471,7 +471,7 @@ export const LineAnalysis = ({ analysis, season, playerHref, onLoadUnit }) => {
         <div className="mb-3.5 flex items-start gap-2">
           <History className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300 light:text-cyan-600" />
           <div className="min-w-0">
-            <h3 className="text-lg font-bold tracking-display text-white light:text-gray-900">
+            <h3 className="text-lg font-bold tracking-display text-cyan-300 light:text-cyan-600">
               Similar real lines
             </h3>
             <p className="mt-0.5 text-xs text-gray-400 light:text-slate-500">

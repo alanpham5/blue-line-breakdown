@@ -53,7 +53,7 @@ export const TeamImpactPlayersSection = ({
         <div className="flex min-w-0 items-center gap-3">
           <Users className="h-7 w-7 shrink-0 text-orange-400 light:text-orange-600" />
           <h2
-            className={`whitespace-nowrap font-extrabold tracking-display text-white light:text-gray-900 ${shareable ? "shareable-icon-label text-[1.75rem]" : "text-2xl sm:text-3xl"}`}
+            className={`whitespace-nowrap font-extrabold tracking-display ${shareable ? "shareable-icon-label text-[1.75rem]" : "text-2xl sm:text-3xl"} text-orange-400 light:text-orange-600`}
           >
             Most Impactful Players
           </h2>

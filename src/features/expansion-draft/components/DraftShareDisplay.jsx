@@ -219,7 +219,9 @@ export const DraftShareDisplay = ({ draft, profile }) => {
             >
               <div className="flex items-center gap-1.5">
                 <Target className="h-5 w-5 shrink-0 text-cyan-300" />
-                <h3 className="text-base font-extrabold text-white">Offense</h3>
+                <h3 className="text-base font-extrabold text-cyan-300">
+                  Offense
+                </h3>
               </div>
               <RatingBadge value={stats.offense_rating} color="text-cyan-300" />
             </div>
@@ -260,7 +262,9 @@ export const DraftShareDisplay = ({ draft, profile }) => {
             >
               <div className="flex items-center gap-1.5">
                 <Shield className="h-5 w-5 shrink-0 text-rose-400" />
-                <h3 className="text-base font-extrabold text-white">Defense</h3>
+                <h3 className="text-base font-extrabold text-rose-400">
+                  Defense
+                </h3>
               </div>
               <RatingBadge value={stats.defense_rating} color="text-rose-400" />
             </div>
@@ -301,7 +305,7 @@ export const DraftShareDisplay = ({ draft, profile }) => {
             >
               <div className="flex items-center gap-1.5">
                 <Flame className="h-5 w-5 shrink-0 text-amber-300" />
-                <h3 className="text-base font-extrabold text-white">
+                <h3 className="text-base font-extrabold text-amber-300">
                   Aggression
                 </h3>
               </div>
@@ -341,7 +345,7 @@ export const DraftShareDisplay = ({ draft, profile }) => {
               }}
             >
               <Activity className="h-5 w-5 shrink-0 text-sky-300" />
-              <h3 className="text-base font-extrabold text-white">Misc</h3>
+              <h3 className="text-base font-extrabold text-sky-300">Misc</h3>
             </div>
             <div className="mb-2">
               <div className="text-xs font-bold text-gray-400 mb-1">
@@ -374,7 +378,7 @@ export const DraftShareDisplay = ({ draft, profile }) => {
               }}
             >
               <Users className="h-5 w-5 shrink-0 text-amber-300" />
-              <h3 className="text-base font-extrabold text-white">
+              <h3 className="text-base font-extrabold text-amber-300">
                 Top Impact Players
               </h3>
             </div>

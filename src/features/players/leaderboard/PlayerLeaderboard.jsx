@@ -153,7 +153,7 @@ export const PlayerLeaderboard = () => {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Trophy className="h-6 w-6 text-[#7ee340] light:text-[#2e6e14]" />
-                <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
+                <h2 className="text-2xl font-bold tracking-display text-[#7ee340] light:text-[#2e6e14]">
                   {positionLabel(position)} Rankings
                 </h2>
               </div>

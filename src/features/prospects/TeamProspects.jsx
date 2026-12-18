@@ -28,7 +28,7 @@ const FarmSystemCard = ({ system }) => {
         <div className="flex min-w-0 items-center gap-3">
           <Sprout className="h-7 w-7 shrink-0 text-lime-400 light:text-lime-600" />
           <div className="min-w-0">
-            <h2 className="text-2xl font-extrabold leading-tight tracking-display text-white light:text-gray-900">
+            <h2 className="text-2xl font-extrabold leading-tight tracking-display text-lime-400 light:text-lime-600">
               Farm System
             </h2>
             <p className="text-sm font-medium text-gray-500">

@@ -277,7 +277,7 @@ export const GoalieSaveHeatmap = ({ shotMap }) => {
     shotMap.areas.map((area) => [area.area, area])
   );
   const totalsByCode = Object.fromEntries(
-    shotMap.totals.map((total) => [total.locationCode, total])
+    (shotMap.totals ?? []).map((total) => [total.locationCode, total])
   );
   const neutral = getPercentileColor(50);
   return (
@@ -287,10 +287,16 @@ export const GoalieSaveHeatmap = ({ shotMap }) => {
           Save % by location
         </h4>
         <span className="text-[0.62rem] text-gray-400 light:text-gray-500">
-          NHL EDGE
+          {shotMap.source ?? "NHL EDGE"}
         </span>
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-2">
+      <div
+        className={
+          shotMap.totals
+            ? "grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-2"
+            : ""
+        }
+      >
         <div className="w-full">
           <RinkHeatmap areasByName={areasByName} />
           <div className="mt-1.5 grid grid-cols-2 gap-2 text-[0.58rem] leading-tight text-gray-400 light:text-gray-500">
@@ -314,15 +320,17 @@ export const GoalieSaveHeatmap = ({ shotMap }) => {
             </div>
           </div>
         </div>
-        <div className="flex flex-col justify-center gap-1.5">
-          {RANGE_TILES.map((tile) => (
-            <RangeStat
-              key={tile.code}
-              label={tile.label}
-              total={totalsByCode[tile.code]}
-            />
-          ))}
-        </div>
+        {shotMap.totals && (
+          <div className="flex flex-col justify-center gap-1.5">
+            {RANGE_TILES.map((tile) => (
+              <RangeStat
+                key={tile.code}
+                label={tile.label}
+                total={totalsByCode[tile.code]}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

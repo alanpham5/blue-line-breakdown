@@ -401,7 +401,7 @@ const SeasonTable = ({
 export const SectionTitle = ({ icon: Icon, tone, action, children }) => (
   <div className="mb-1 flex min-h-[28px] items-center gap-2 px-1">
     <Icon className={`h-4 w-4 ${tone}`} />
-    <h4 className="text-base font-bold tracking-display text-white light:text-gray-900">
+    <h4 className={`text-base font-bold tracking-display ${tone}`}>
       {children}
     </h4>
     {action && <div className="ml-auto">{action}</div>}

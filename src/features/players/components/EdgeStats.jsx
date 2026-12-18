@@ -67,7 +67,7 @@ export const EdgeStats = ({ edgeValues, edgePercentiles }) => {
       <div className="mb-1.5 sm:mb-2 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <Gauge className="h-6 w-6 shrink-0 text-emerald-300 light:text-emerald-600" />
-          <h3 className="text-xl sm:text-2xl font-bold tracking-display text-white light:text-gray-900 whitespace-nowrap">
+          <h3 className="text-xl sm:text-2xl font-bold tracking-display whitespace-nowrap text-emerald-300 light:text-emerald-600">
             NHL EDGE
           </h3>
         </div>

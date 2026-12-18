@@ -899,6 +899,9 @@ export const playerUtils = {
       SHOT_SLAP: "Slap Shots",
       SHOT_BACK: "Backhands",
       SHOT_TIP: "Tips & Deflections",
+      SAF_PCT: "5v5 On-Ice Shot Attempts For %",
+      I_SA: "Shot Attempts",
+      AVG_DIST: "Average Shot Distance (closer ranks higher)",
     };
     return statNames[statKey] || statKey;
   },
@@ -954,6 +957,9 @@ export const playerUtils = {
       SHOT_SLAP: "Slap",
       SHOT_BACK: "Back",
       SHOT_TIP: "Tip",
+      SAF_PCT: "SAF%",
+      I_SA: "SA",
+      AVG_DIST: "Dist",
     };
     return statAbbrs[statKey] || this.formatStatName(statKey);
   },

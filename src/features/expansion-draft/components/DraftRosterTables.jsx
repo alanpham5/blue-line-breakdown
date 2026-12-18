@@ -204,7 +204,7 @@ export const RosterTable = ({ roster, season, isMobile, pickedId, onPick }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="liquid-glass liquid-glass-animate rounded-[28px] p-4 sm:p-5 flex flex-col">
-          <h4 className="mb-3 text-sm font-bold text-cyan-300 light:text-cyan-600 border-b border-white/5 pb-2 light:border-slate-200">
+          <h4 className="mb-3 text-sm font-bold border-b border-white/5 pb-2 light:border-slate-200 text-sky-400 light:text-sky-600">
             Forwards
           </h4>
           <div className="overflow-x-auto flex-1">

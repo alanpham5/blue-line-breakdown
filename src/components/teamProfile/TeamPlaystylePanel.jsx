@@ -209,7 +209,7 @@ export const TeamPlaystylePanel = ({ identity, shareable = false }) => {
           <Contact className="h-7 w-7 shrink-0 text-emerald-300 light:text-emerald-600" />
           <h2
             id="team-playstyle-heading"
-            className={`font-extrabold tracking-display text-white light:text-gray-900 ${shareable ? "shareable-icon-label text-[1.75rem]" : "text-2xl sm:text-3xl"}`}
+            className={`font-extrabold tracking-display ${shareable ? "shareable-icon-label text-[1.75rem]" : "text-2xl sm:text-3xl"} text-emerald-300 light:text-emerald-600`}
           >
             Playstyle
           </h2>

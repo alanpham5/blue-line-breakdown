@@ -85,7 +85,7 @@ const SimilarPlayersColumn = ({ players, isCareer, spotlight }) => (
   >
     <div className="mb-3 flex items-center justify-center gap-2">
       <Users className="h-8 w-8 shrink-0 text-amber-300" />
-      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-white">
+      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-amber-300">
         Similar
       </h3>
     </div>
@@ -142,7 +142,7 @@ const SimilarPlayersRow = ({ players, isCareer, spotlight }) => (
   <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
     <div className="mb-2.5 flex items-center gap-2.5">
       <Users className="h-7 w-7 text-amber-300" />
-      <h3 className="shareable-icon-label text-3xl font-bold text-white">
+      <h3 className="shareable-icon-label text-3xl font-bold text-amber-300">
         {isCareer ? "Most Similar Careers" : "Similar Goalies"}
       </h3>
     </div>
@@ -362,7 +362,7 @@ export const PlayerProfileShareablePreview = ({
               <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
                 <div className="mb-2.5 flex items-center gap-2.5">
                   <Gauge className="h-7 w-7 text-emerald-300" />
-                  <h3 className="shareable-icon-label text-3xl font-bold text-white">
+                  <h3 className="shareable-icon-label text-3xl font-bold text-emerald-300">
                     NHL EDGE
                   </h3>
                 </div>

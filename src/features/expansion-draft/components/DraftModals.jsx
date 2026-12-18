@@ -104,9 +104,7 @@ export const NameModal = ({
     </button>
     <div className="text-center">
       <Trophy className="mx-auto h-10 w-10 text-amber-300" />
-      <h3 className="mt-3 text-xl font-bold text-white light:text-gray-900">
-        {title}
-      </h3>
+      <h3 className="mt-3 text-xl font-bold text-amber-300">{title}</h3>
       <p className="mt-1 text-sm text-gray-400 light:text-gray-500">
         {description}
       </p>

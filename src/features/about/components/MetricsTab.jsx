@@ -313,7 +313,7 @@ const SectionCard = ({ id, icon: Icon, accent, title, subtitle, children }) => (
       <div className="min-w-0">
         <h2
           id={`${id}-title`}
-          className="text-xl font-bold tracking-display text-white light:text-gray-900 sm:text-2xl"
+          className={`text-xl font-bold tracking-display sm:text-2xl ${accents[accent].text}`}
         >
           {title}
         </h2>

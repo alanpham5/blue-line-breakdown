@@ -271,7 +271,7 @@ export const PlayerTendenciesCard = ({
           />
           <div>
             <h3
-              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-white light:text-gray-900`}
+              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-violet-300 light:text-violet-600`}
             >
               Tendencies
             </h3>

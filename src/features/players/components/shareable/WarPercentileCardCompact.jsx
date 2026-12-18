@@ -27,7 +27,7 @@ export const WarPercentileCardCompact = ({
       <div className="flex w-full min-w-0 flex-1 items-center gap-4">
         <Trophy className="h-7 w-7 shrink-0 text-[#7dcb48]" />
         <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-          <h3 className="shareable-icon-label min-w-0 shrink whitespace-nowrap text-[1.75rem] font-bold leading-snug tracking-display text-white">
+          <h3 className="shareable-icon-label min-w-0 shrink whitespace-nowrap text-[1.75rem] font-bold leading-snug tracking-display text-[#7dcb48]">
             Impact Rating
           </h3>
         </div>

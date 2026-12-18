@@ -24,20 +24,28 @@ const POSITIONS = ["F", "D", "G"];
 const ACCENT = "pwhl-accent-text";
 
 const SKATER_METRIC_GROUPS = [
-  { type: "tendencies", keys: ["SHOT_FREQ", "PASS_FREQ", "PHYS", "BLK"] },
-  {
-    type: "shotMix",
-    keys: ["SHOT_WRIST", "SHOT_SNAP", "SHOT_SLAP", "SHOT_BACK", "SHOT_TIP"],
-  },
   {
     type: "offensive",
-    keys: ["SHOT_TAL", "PLAY_DRV", "PP_USAGE", "ONICE_IMP", "O_ENTRY"],
+    keys: ["PLAY_DRV", "PP_USAGE", "SHOT_TAL", "O_ENTRY"],
   },
   {
     type: "defensive",
     keys: ["POS_CTRL", "TAKE", "CH_SUP", "D_ENTRY_SUP", "D_EXIT_P"],
   },
-  { type: "deployment", keys: ["PP_TOI", "PK_TOI"] },
+  { type: "deployment", keys: ["SAF_PCT", "PP_TOI", "PK_TOI"] },
+  {
+    type: "shotMix",
+    keys: [
+      "I_SA",
+      "AVG_DIST",
+      "SHOT_WRIST",
+      "SHOT_SNAP",
+      "SHOT_SLAP",
+      "SHOT_BACK",
+      "SHOT_TIP",
+    ],
+  },
+  { type: "tendencies", keys: ["SHOT_FREQ", "PASS_FREQ", "PHYS", "BLK"] },
 ];
 
 const GOALIE_METRIC_GROUPS = [
@@ -134,7 +142,7 @@ export const PwhlLeaders = () => {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Trophy className="pwhl-accent-text h-6 w-6" />
-            <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900">
+            <h2 className="text-2xl font-bold tracking-display pwhl-accent-text">
               {POSITION_PLURALS[position]} Rankings
             </h2>
           </div>
@@ -211,6 +219,7 @@ export const PwhlLeaders = () => {
             showShiftValue={false}
             accent={ACCENT}
             teamRelative={scope === TEAM_SCOPE}
+            showGroupHeaders
           />
         </div>
       )}

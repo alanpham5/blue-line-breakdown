@@ -107,7 +107,9 @@ export const PwhlPanel = ({
         <div className="flex min-w-0 items-center gap-3">
           {Icon && <Icon className="pwhl-accent-text h-6 w-6 shrink-0" />}
           <div className="min-w-0">
-            <h2 className="text-xl font-extrabold tracking-display text-white light:text-gray-900 sm:text-2xl">
+            <h2
+              className={`text-xl font-extrabold tracking-display sm:text-2xl ${Icon ? "pwhl-accent-text" : "text-white light:text-gray-900"}`}
+            >
               {title}
             </h2>
             {subtitle && (

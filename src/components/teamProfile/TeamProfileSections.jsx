@@ -114,7 +114,7 @@ export const TeamQualityCard = ({
         <Trophy className="h-7 w-7 shrink-0 text-lime-400 light:text-lime-600" />
         <div className="min-w-0">
           <h2
-            className={`font-extrabold leading-tight tracking-display text-white light:text-gray-900 ${shareable ? "shareable-icon-label text-[1.75rem]" : "text-2xl"}`}
+            className={`font-extrabold leading-tight tracking-display ${shareable ? "shareable-icon-label text-[1.75rem]" : "text-2xl"} text-lime-400 light:text-lime-600`}
           >
             Team Quality
           </h2>

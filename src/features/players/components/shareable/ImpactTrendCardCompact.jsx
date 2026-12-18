@@ -20,7 +20,7 @@ export const ImpactTrendCardCompact = ({
       <div className="flex w-full min-w-0 items-center gap-4">
         <Trophy className="h-7 w-7 shrink-0 text-[#7dcb48]" />
         <div className="min-w-0 flex-1">
-          <h3 className="shareable-icon-label whitespace-nowrap text-[1.75rem] font-bold leading-snug tracking-display text-white">
+          <h3 className="shareable-icon-label whitespace-nowrap text-[1.75rem] font-bold leading-snug tracking-display text-[#7dcb48]">
             Impact Rating
           </h3>
           <div className="text-lg font-medium text-gray-400">

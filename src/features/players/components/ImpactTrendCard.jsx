@@ -28,7 +28,7 @@ export const ImpactTrendCard = ({
         <Trophy className="h-4 w-4 shrink-0 text-[#7dcb48] sm:h-5 sm:w-5" />
         <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
           <div className="min-w-0">
-            <h3 className="whitespace-nowrap text-[1.2rem] font-bold leading-snug tracking-display text-white light:text-gray-900 sm:text-[1.45rem]">
+            <h3 className="whitespace-nowrap text-[1.2rem] font-bold leading-snug tracking-display sm:text-[1.45rem] text-[#7dcb48]">
               Impact Rating
             </h3>
             <p className="text-xs text-gray-400 light:text-gray-500">

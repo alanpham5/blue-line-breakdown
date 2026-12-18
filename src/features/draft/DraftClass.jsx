@@ -203,7 +203,7 @@ const ClassHeader = ({
           <ListOrdered className="h-10 w-10 shrink-0 text-lime-400 light:text-lime-600" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[1.75rem] font-extrabold leading-tight tracking-display text-white light:text-gray-900 sm:text-4xl">
+              <h1 className="text-[1.75rem] font-extrabold leading-tight tracking-display sm:text-4xl text-lime-400 light:text-lime-600">
                 {data ? `${data.draftYear} Draft Class` : "Draft Class"}
               </h1>
               <span

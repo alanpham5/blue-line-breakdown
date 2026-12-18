@@ -25,6 +25,10 @@ import {
 import { PwhlRookieProfile } from "features/pwhl/components/PwhlRookieProfile";
 import { PwhlSearch } from "features/pwhl/components/PwhlSearch";
 import {
+  hasPwhlUsage,
+  PwhlUsageCard,
+} from "features/pwhl/components/PwhlUsageCard";
+import {
   PwhlPlayerShareCard,
   PwhlRookieShareCard,
   shareFileName,
@@ -117,6 +121,7 @@ export const PwhlPlayer = () => {
   const isCareer = data ? career : !season;
   const isGoalie = data?.player?.position === "G";
   const isRookie = Boolean(data?.rookie);
+  const showUsage = !isGoalie && hasPwhlUsage(data);
   const [sharing, setSharing] = useState(false);
 
   useEffect(() => {
@@ -228,15 +233,27 @@ export const PwhlPlayer = () => {
             >
               <div
                 className={
-                  isGoalie ? "md:col-span-2 lg:col-span-1" : "md:col-span-2"
+                  isGoalie || showUsage
+                    ? "md:col-span-2 lg:col-span-1"
+                    : "md:col-span-2"
                 }
               >
                 <PlayerTendenciesCard
                   tendencies={data.tendencies}
                   shotMix={data.shotMix}
+                  compact={showUsage}
                   bar={isGoalie}
+                  shotMap={isGoalie ? data.shotMap : null}
                 />
               </div>
+              {showUsage && (
+                <div className="md:col-span-2 lg:col-span-1">
+                  <PwhlUsageCard
+                    usage={data.usage}
+                    shotLocations={data.shotLocations}
+                  />
+                </div>
+              )}
               <QualityCards
                 data={data}
                 isGoalie={isGoalie}

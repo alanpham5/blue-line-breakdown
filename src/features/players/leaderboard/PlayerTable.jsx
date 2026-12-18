@@ -20,6 +20,19 @@ import {
 
 const PAGE_SIZE = 25;
 
+const GROUP_LABELS = {
+  offensive: "Offensive Quality",
+  defensive: "Defensive Quality",
+  deployment: "Usage",
+  shotMix: "Shooting",
+  tendencies: "Tendencies",
+  edge: "Skating",
+  shotStopping: "Shot Stopping",
+  workload: "Workload",
+};
+
+const GROUP_DIVIDER = "border-l border-white/10 light:border-slate-200";
+
 const PLAYER_SORT_KEYS = new Set([
   "leaguePercentile",
   "shiftValueAdded",
@@ -122,6 +135,7 @@ export const PlayerTable = ({
   showShiftValue = position !== "G",
   accent = NHL_ACCENT,
   teamRelative = false,
+  showGroupHeaders = false,
 }) => {
   const navigate = useNavigate();
   const { actualTheme } = useTheme();
@@ -130,6 +144,12 @@ export const PlayerTable = ({
   const [page, setPage] = useState(0);
 
   const metricKeys = metricGroups.flatMap((group) => group.keys);
+  const groupStarts = new Set(
+    showGroupHeaders ? metricGroups.map((group) => group.keys[0]) : []
+  );
+  const dividerFor = (key) => (groupStarts.has(key) ? GROUP_DIVIDER : "");
+  const leadingColumns =
+    4 + (isMobile ? 0 : 1) + (showWeight ? 1 : 0) + (showShiftValue ? 1 : 0);
 
   const sortedPlayers = useMemo(() => {
     const getValue = (player) =>
@@ -189,6 +209,24 @@ export const PlayerTable = ({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
+            {showGroupHeaders && (
+              <tr className="text-[0.7rem] uppercase tracking-[0.08em]">
+                <th className="sticky left-0 z-10 bg-[var(--glass-bg-strong)]" />
+                <th colSpan={leadingColumns - 1} />
+                {metricGroups.map((group) => (
+                  <th
+                    key={group.type}
+                    colSpan={group.keys.length}
+                    className={`px-2 pb-1 pt-2 text-center font-bold ${GROUP_DIVIDER} ${groupHeaderColor(group.type)}`}
+                  >
+                    <span className="whitespace-nowrap">
+                      {group.label || GROUP_LABELS[group.type] || group.type}
+                    </span>
+                    <span className="mt-1.5 block h-0.5 rounded-full bg-current opacity-40" />
+                  </th>
+                ))}
+              </tr>
+            )}
             <tr className="text-xs uppercase tracking-wide text-gray-400 light:text-slate-500">
               <th className="sticky left-0 z-10 bg-[var(--glass-bg-strong)] px-2 py-2 text-left font-semibold">
                 Player
@@ -247,7 +285,7 @@ export const PlayerTable = ({
                     sort={sort}
                     onSort={handleSort}
                     accent={accent}
-                    className={`min-w-[3.5rem] ${groupHeaderColor(group.type)}`}
+                    className={`min-w-[3.5rem] ${groupHeaderColor(group.type)} ${dividerFor(key)}`}
                   />
                 ))
               )}
@@ -323,7 +361,7 @@ export const PlayerTable = ({
                     return (
                       <td
                         key={key}
-                        className="px-2 py-2 text-right font-medium text-white light:text-gray-900"
+                        className={`px-2 py-2 text-right font-medium text-white light:text-gray-900 ${dividerFor(key)}`}
                         style={{ background: cell.tint }}
                         title={metricCellTitle(player, key)}
                       >

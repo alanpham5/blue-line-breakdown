@@ -152,7 +152,7 @@ export const TeamProfileStatsGrid = ({ stats }) => {
         <div className="flex items-center justify-between border-b border-white/10 light:border-slate-200 pb-4 mb-5">
           <div className="flex items-center gap-2">
             <Activity className="h-6 w-6 shrink-0 text-sky-300 light:text-sky-600" />
-            <h3 className="text-xl sm:text-2xl font-bold tracking-display text-white light:text-gray-900">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-display text-sky-300 light:text-sky-600">
               Miscellaneous
             </h3>
           </div>

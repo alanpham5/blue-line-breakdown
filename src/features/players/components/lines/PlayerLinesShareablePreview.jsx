@@ -54,7 +54,7 @@ const SummaryCard = ({ icon: Icon, title, lines }) => (
   <div className="liquid-glass-strong flex h-full min-w-0 flex-col justify-center gap-3 rounded-[28px] p-6">
     <div className="flex items-center gap-3">
       <Icon className="h-8 w-8 shrink-0 text-[#7dcb48]" />
-      <h3 className="shareable-icon-label whitespace-nowrap text-[2rem] font-bold leading-snug tracking-display text-white">
+      <h3 className="shareable-icon-label whitespace-nowrap text-[2rem] font-bold leading-snug tracking-display text-[#7dcb48]">
         {title}
       </h3>
     </div>

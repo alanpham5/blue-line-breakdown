@@ -111,6 +111,8 @@ export const formatMetricCell = (player, key) => {
   if (perGameValue != null) return perGameValue.toFixed(2);
   const secondsPerGame = player.timePerGameValues?.[key];
   if (secondsPerGame != null) return formatMinutesSeconds(secondsPerGame);
+  const feet = player.feetValues?.[key];
+  if (feet != null) return `${Math.round(feet)} ft`;
   const edgeValue = player.edgeValues?.[key];
   if (edgeValue != null && !isSavePercentageKey(key))
     return formatEdgeValue(key, edgeValue);

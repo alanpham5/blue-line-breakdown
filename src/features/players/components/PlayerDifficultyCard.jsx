@@ -114,9 +114,9 @@ const SegmentLegend = ({ segments, shareable }) => (
   </div>
 );
 
-const SectionLabel = ({ children, shareable }) => (
+export const SectionLabel = ({ children, shareable, sizeClassName }) => (
   <p
-    className={`${shareable ? "text-2xl" : "text-base"} font-semibold text-gray-400 light:text-gray-500`}
+    className={`${sizeClassName ?? (shareable ? "text-2xl" : "text-base")} font-semibold text-gray-400 light:text-gray-500`}
     {...exportNudge(shareable, 5)}
   >
     {children}
@@ -279,7 +279,7 @@ export const PlayerDifficultyCard = ({
           />
           <div>
             <h3
-              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-white light:text-gray-900`}
+              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-amber-300 light:text-amber-600`}
             >
               Deployment
             </h3>

@@ -109,7 +109,9 @@ export const ComparisonSection = ({
     <header className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <div className="flex min-w-0 items-center gap-2">
         {Icon && <Icon className={`h-6 w-6 shrink-0 ${iconClassName}`} />}
-        <h3 className="text-xl font-bold tracking-display text-white light:text-gray-900 sm:text-2xl">
+        <h3
+          className={`text-xl font-bold tracking-display sm:text-2xl ${Icon ? iconClassName : "text-white light:text-gray-900"}`}
+        >
           {title}
         </h3>
       </div>

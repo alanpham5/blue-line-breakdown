@@ -151,7 +151,7 @@ export const ShareableDisplay = ({ playerData }) => {
                 <div className="liquid-glass-strong rounded-[28px] p-5">
                   <div className="flex items-center gap-2 mb-2">
                     <Gauge className="h-6 w-6 shrink-0 text-emerald-300" />
-                    <h3 className="text-xl sm:text-2xl font-bold text-white whitespace-nowrap">
+                    <h3 className="text-xl sm:text-2xl font-bold whitespace-nowrap text-emerald-300">
                       NHL EDGE
                     </h3>
                   </div>
@@ -229,7 +229,7 @@ export const ShareableDisplay = ({ playerData }) => {
           <div className="liquid-glass-strong rounded-[28px] p-4">
             <div className="shareable-card-title-row flex items-center gap-2 mb-2">
               <Users className="shareable-card-title-icon h-6 w-6 shrink-0 text-amber-300" />
-              <h3 className="shareable-card-title-text text-2xl font-bold text-white">
+              <h3 className="shareable-card-title-text text-2xl font-bold text-amber-300">
                 Most Similar Players
               </h3>
             </div>

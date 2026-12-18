@@ -46,6 +46,10 @@ import {
   nhlComparableImages,
 } from "features/pwhl/components/PwhlPlayers";
 import { FitText } from "features/pwhl/components/FitText";
+import {
+  hasPwhlUsage,
+  PwhlUsageCard,
+} from "features/pwhl/components/PwhlUsageCard";
 
 const exportable = (url) => playerUtils.getCorsWrappedUrl(url);
 
@@ -244,7 +248,7 @@ const SimilarColumn = ({ players, isCareer, nhlComparable }) => (
   >
     <div className="mb-3 flex items-center justify-center gap-2">
       <Users className="h-8 w-8 shrink-0 text-violet-300" />
-      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-white">
+      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-violet-300">
         Similar
       </h3>
     </div>
@@ -269,7 +273,7 @@ const SimilarRow = ({ players, isCareer, nhlComparable }) => (
   <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
     <div className="mb-4 flex items-center gap-2.5">
       <Users className="h-7 w-7 text-violet-300" />
-      <h3 className="shareable-icon-label text-3xl font-bold text-white">
+      <h3 className="shareable-icon-label text-3xl font-bold text-violet-300">
         {isCareer ? "Most Similar Careers" : "Similar Goalies"}
       </h3>
     </div>
@@ -293,6 +297,7 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
   const { player } = data;
   const isGoalie = player.position === "G";
   const similar = (isCareer ? data.similarCareers : data.similarPlayers) || [];
+  const showUsage = !isGoalie && hasPwhlUsage(data);
   return (
     <div
       className="shareable-display-dark"
@@ -348,19 +353,29 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
           >
             <StatsRow stats={data.stats} />
             <div
-              className={`grid gap-3.5 ${isGoalie ? "grid-cols-3" : "grid-cols-2"}`}
+              className={`grid gap-3.5 ${isGoalie ? "min-h-[360px] grid-cols-3" : "grid-cols-2"}`}
             >
-              <div className={isGoalie ? "" : "col-span-2"}>
+              <div className={isGoalie || showUsage ? "" : "col-span-2"}>
                 <PlayerTendenciesCard
                   tendencies={data.tendencies}
                   shotMix={data.shotMix}
                   bar={isGoalie}
+                  shotMap={isGoalie ? data.shotMap : null}
                   showInfo={false}
                   forceDark
                   shareable
-                  wide={!isGoalie}
+                  wide={!isGoalie && !showUsage}
                 />
               </div>
+              {showUsage && (
+                <PwhlUsageCard
+                  usage={data.usage}
+                  shotLocations={data.shotLocations}
+                  showInfo={false}
+                  forceDark
+                  shareable
+                />
+              )}
               <PlayerQualityCard
                 title={isGoalie ? "Goaltending Quality" : "Offensive Quality"}
                 icon={Target}
@@ -416,7 +431,7 @@ const SharePanel = ({ icon: Icon, title, subtitle, children }) => (
     <div className="mb-3 flex items-center gap-3">
       <Icon className="h-8 w-8 shrink-0 text-violet-300" />
       <div className="min-w-0">
-        <h3 className="shareable-icon-label text-3xl font-bold text-white">
+        <h3 className="shareable-icon-label text-3xl font-bold text-violet-300">
           {title}
         </h3>
         {subtitle && (
