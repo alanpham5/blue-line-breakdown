@@ -99,6 +99,23 @@ const ShotTile = ({ shot, shareable }) => (
   </div>
 );
 
+const HeaderStat = ({ label, shareable, title, children }) => (
+  <div className="text-right" title={title}>
+    <div
+      className={`whitespace-nowrap font-bold tabular-nums text-white ${shareable ? "text-xl" : "text-sm light:text-gray-900"}`}
+      data-export-nudge={exportNudge(shareable, 6)}
+    >
+      {children}
+    </div>
+    <div
+      className={`font-semibold uppercase tracking-[0.04em] text-gray-500 ${shareable ? "text-[0.72rem]" : "text-[0.6rem]"}`}
+      data-export-nudge={exportNudge(shareable, 5)}
+    >
+      {label}
+    </div>
+  </div>
+);
+
 export const ShotMixStrip = ({
   shotMix,
   shareable = false,
@@ -131,19 +148,37 @@ export const ShotMixStrip = ({
               Shot Mix
             </h4>
           </div>
-          <div className="shrink-0 text-right">
-            <div
-              className={`font-bold tabular-nums text-white ${shareable ? "text-xl" : "text-sm light:text-gray-900"}`}
-              data-export-nudge={exportNudge(shareable, 6)}
-            >
+          <div
+            className={`flex shrink-0 items-stretch ${shareable ? "gap-4" : "gap-3"}`}
+          >
+            {shotMix.distance && (
+              <>
+                <HeaderStat
+                  label="avg dist"
+                  shareable={shareable}
+                  title={`Average shot-on-goal distance over ${shotMix.distance.shots} shots, from inside 89 ft. Percentile ranks closer shooters higher.`}
+                >
+                  {shotMix.distance.average}
+                  <span
+                    className={`font-medium text-gray-400 light:text-gray-500 ${shareable ? "text-base" : "text-[0.65rem]"}`}
+                  >
+                    {" "}
+                    ft
+                  </span>
+                  {shotMix.distance.percentile != null && (
+                    <span
+                      className={`ml-1.5 font-medium text-gray-400 light:text-gray-500 ${shareable ? "text-base" : "text-xs"}`}
+                    >
+                      {getOrdinal(shotMix.distance.percentile)}
+                    </span>
+                  )}
+                </HeaderStat>
+                <span className="w-px self-stretch bg-white/[0.08] light:bg-slate-200" />
+              </>
+            )}
+            <HeaderStat label="unblocked" shareable={shareable}>
               {shotMix.attempts}
-            </div>
-            <div
-              className={`font-semibold uppercase tracking-[0.04em] text-gray-500 ${shareable ? "text-[0.72rem]" : "text-[0.6rem]"}`}
-              data-export-nudge={exportNudge(shareable, 5)}
-            >
-              unblocked
-            </div>
+            </HeaderStat>
           </div>
         </div>
         <ShotMixBar shots={shots} shareable={shareable} />

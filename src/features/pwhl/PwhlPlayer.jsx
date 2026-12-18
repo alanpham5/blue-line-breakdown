@@ -67,10 +67,17 @@ const usePlayer = (playerId, season, similarSeason, setSearchParams) => {
       ? pwhlApi.player(playerId, season, similarSeason)
       : pwhlApi.career(playerId);
     load
-      .then(
-        (data) =>
-          !cancelled && setState({ data, career, error: "", loading: false })
-      )
+      .then((data) => {
+        if (cancelled) return;
+        if (career && data.player?.firstYear) {
+          setSearchParams(
+            { season: String(data.player.season) },
+            { replace: true }
+          );
+          return;
+        }
+        setState({ data, career, error: "", loading: false });
+      })
       .catch((error) => {
         if (cancelled) return;
         // A rostered veteran may not have played this season yet.
@@ -142,7 +149,7 @@ export const PwhlPlayer = () => {
     seasons.unshift(profileSeason);
   }
   const seasonOptions = [
-    { value: CAREER, label: "Career" },
+    ...(data?.player?.firstYear ? [] : [{ value: CAREER, label: "Career" }]),
     ...seasons.map((value) => ({
       value: String(value),
       label: pickerSeasonLabel(value, data?.combinedSeason),
@@ -284,7 +291,11 @@ export const PwhlPlayer = () => {
               </>
             ) : (
               <PwhlPanel
-                title={SIMILAR_TITLES[data.player.position]}
+                title={
+                  data.player.twoWay
+                    ? "Similar Skaters"
+                    : SIMILAR_TITLES[data.player.position]
+                }
                 icon={Users}
               >
                 <SimilarPlayers

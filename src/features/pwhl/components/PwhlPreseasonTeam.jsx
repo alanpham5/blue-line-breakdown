@@ -93,7 +93,9 @@ export const PwhlPreseasonTeam = ({ data, onSeasonChange }) => (
       <p className="mt-3 text-sm text-gray-400 light:text-gray-600">
         Team stats open once every team has played {data.openAfterGames} games.
         Until then, returning players show their latest PWHL impact and
-        first-year players show a PWHLe projection from their last NCAA season.
+        first-year players show their impact this season once they reach{" "}
+        {data.openAfterGames} games, or a PWHLe projection from their last NCAA
+        season before that.
       </p>
     </PwhlTeamHeader>
     <div className="grid items-start gap-5 lg:grid-cols-3">

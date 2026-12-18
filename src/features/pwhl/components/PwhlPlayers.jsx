@@ -6,7 +6,7 @@ import { ArchetypeBadge } from "features/players/components/ArchetypeBadge";
 import { useTheme } from "providers/ThemeContext";
 import { playerUtils } from "utils/playerUtils";
 import {
-  POSITION_LABELS,
+  positionLabel,
   careerSpanLabel,
   hideBrokenImage,
   percent,
@@ -209,7 +209,7 @@ export const PwhlPlayerHeader = ({
             <span className="text-gray-500">•</span>
             <span>{seasonText}</span>
             <span className="text-gray-500">•</span>
-            <span>{POSITION_LABELS[player.position]}</span>
+            <span>{positionLabel(player)}</span>
           </div>
           {(biometrics?.height || player.age) && (
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-gray-300 light:text-gray-600 lg:justify-start">

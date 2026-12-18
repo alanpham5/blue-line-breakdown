@@ -1,6 +1,11 @@
 export const POSITION_LABELS = { F: "Forward", D: "Defender", G: "Goalie" };
 export const POSITION_PLURALS = { F: "Forwards", D: "Defenders", G: "Goalies" };
 
+export const TWO_WAY_LABEL = "Two-Way";
+
+export const positionLabel = (player) =>
+  player?.twoWay ? TWO_WAY_LABEL : POSITION_LABELS[player?.position];
+
 export const seasonLabel = (season) =>
   `${season}-${String(Number(season) + 1).slice(-2)}`;
 

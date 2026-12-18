@@ -19,7 +19,7 @@ import { PlayerTendenciesCard } from "features/players/components/PlayerTendenci
 import { ImpactTrendCardCompact } from "features/players/components/shareable/ImpactTrendCardCompact";
 import { WarPercentileCardCompact } from "features/players/components/shareable/WarPercentileCardCompact";
 import {
-  POSITION_LABELS,
+  positionLabel,
   careerSpanLabel,
   percent,
   seasonLabel,
@@ -114,7 +114,7 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
           {[
             player.teamName || player.team,
             seasonText,
-            POSITION_LABELS[player.position],
+            positionLabel(player),
           ]
             .filter(Boolean)
             .join("  •  ")}
