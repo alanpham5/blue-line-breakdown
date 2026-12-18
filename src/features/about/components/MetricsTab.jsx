@@ -278,16 +278,16 @@ const edgeMetrics = [
 
 const shiftValueSteps = [
   [
-    "Start in your own end",
-    "Get the puck out. Handing the next group play outside your zone makes up the ground you started behind; leaving it still pinned there, or being on for a goal against, costs you.",
+    "Defensive zone",
+    "The goal is to move the puck out. Leaving it there for the next group, or allowing a goal, lowers the score.",
   ],
   [
-    "Start outside the offensive zone",
-    "Get it in. Changing with your team set up in the offensive zone earns credit; handing the next group a defensive-zone faceoff takes it away.",
+    "Outside the offensive zone",
+    "The goal is to move the puck in. Ending with a defensive-zone faceoff lowers the score.",
   ],
   [
-    "Start in the offensive zone",
-    "Stay there and do as much damage as possible. The start is already worth something, so the shift only pays off if your team keeps it in and outshoots the other side.",
+    "Offensive zone",
+    "The goal is to keep the puck in and outshoot the opponent, since the shift already starts from a strong position.",
   ],
 ];
 
@@ -647,36 +647,31 @@ export const MetricsTab = () => {
         icon={ArrowRightLeft}
         accent="emerald"
         title="Shift Value Added (SVA)"
-        subtitle="Does a skater leave the ice with their team in a better spot than they found it?"
+        subtitle="Measures whether a skater's shifts leave their team in a better position than they started in."
       >
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          Where a shift starts sets the job. If you start in the D-zone, your
-          goal is to get it out of there. If you start outside the O-zone, your
-          goal is to get it in the O-zone. And if you're already in the O-zone,
-          your goal is to stay there and do as much damage as possible.
+          Each 5-on-5 shift is scored on two things: the difference in shot
+          attempts between the teams, and the change in puck position from the
+          start of the shift to the end. What counts as a good result depends on
+          where the shift begins.
         </p>
         <div>
-          <GroupLabel>The Job, by Where the Shift Starts</GroupLabel>
+          <GroupLabel>Where the Shift Starts</GroupLabel>
           <DefinitionGrid items={shiftValueSteps} accent="emerald" />
         </div>
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          Each 5-on-5 shift is scored as the shot attempts your team wins while
-          you are out there, plus how much better the spot you hand to the next
-          group is than the one you started in. A spot is worth the shot
-          attempts that usually follow it: an offensive-zone faceoff leads to
-          about a third of an attempt more for your team over the next 45
-          seconds, a faceoff in your own end about a third less. Away from
-          faceoffs, the spot is where play was and who had the puck in the last
-          few seconds.
+          The value of a position is based on the shot attempts that typically
+          follow it. In the 45 seconds after an offensive-zone faceoff, a team
+          averages about a third of an attempt more than its opponent. For
+          changes during play, position is based on the most recent event and
+          which team made it.
         </p>
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          Ten skaters share every shift, so SVA is worked out across all of them
-          at once. That separates a skater from their linemates, their defense
-          partner and the lines they play against, so playing on a strong team
-          or against weak competition does not inflate it. Small samples are
-          pulled toward average, and last season's number only counts in
-          proportion to how much of this season has been played, so a few weeks
-          of games are not drowned out by last year.
+          SVA evaluates all ten skaters on the ice together, which separates a
+          player's own contribution from the strength of their teammates and
+          opponents. Ratings based on limited ice time are adjusted toward the
+          league average. Results from the previous season are also considered,
+          with little weight early in the year.
         </p>
       </SectionCard>
 
@@ -685,24 +680,25 @@ export const MetricsTab = () => {
         icon={MoveUpRight}
         accent="emerald"
         title="Tilt"
-        subtitle="How far up the ice does the puck sit when a skater is on?"
+        subtitle="Measures how far up the ice the puck is when a skater is playing."
       >
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          SVA counts shot attempts. Tilt counts territory, in feet. A Tilt of +2
-          means the puck sits two feet closer to the opponent's net at 5-on-5
-          than it would with an average skater out there instead.
+          While SVA is based on shot attempts, Tilt is based on puck location
+          and is measured in feet. A Tilt of +2 means that at 5-on-5, the puck
+          is on average two feet closer to the opponent's net than it would be
+          with an average skater in their place.
         </p>
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          The puck's path is drawn from the location of every faceoff, hit,
-          shot, block, giveaway and takeaway. Each shift is scored on where the
-          puck was during it, compared with what is normal for the score, plus
-          how much better the spot you leave is than the one you started in.
+          Puck location is estimated from the recorded position of each faceoff,
+          hit, shot, block, giveaway and takeaway. Each shift is scored on the
+          puck's average position, adjusted for the score of the game, and on
+          whether that position improved by the end of the shift.
         </p>
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          As with SVA, teammates and opponents are separated out, small samples
-          are pulled toward average, and last season's number counts less as
-          this season is played. Seasons start in 2009-10, the first with event
-          locations. Tilt is not part of the impact rating.
+          Tilt accounts for teammates, opponents, limited ice time and the
+          previous season in the same way as SVA. It is available from 2009-10,
+          the first season with event locations, and is not included in the
+          impact rating.
         </p>
       </SectionCard>
 
