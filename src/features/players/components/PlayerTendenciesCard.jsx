@@ -268,11 +268,11 @@ export const PlayerTendenciesCard = ({
       >
         <div className="flex min-w-0 items-center gap-2">
           <PieChart
-            className={`${shareable ? "h-8 w-8" : "h-6 w-6"} shrink-0 text-violet-300 light:text-violet-600`}
+            className={`${shareable ? "h-8 w-8" : "h-6 w-6"} shrink-0 text-vivid-violet light:text-violet-600`}
           />
           <div>
             <h3
-              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-violet-300 light:text-violet-600`}
+              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-vivid-violet light:text-violet-600`}
             >
               Tendencies
             </h3>
@@ -290,7 +290,7 @@ export const PlayerTendenciesCard = ({
             width="w-64 sm:w-72"
             content={
               <div className="space-y-2">
-                <div className="font-semibold text-violet-300 light:text-violet-600">
+                <div className="font-semibold text-vivid-violet light:text-violet-600">
                   How to read this chart
                 </div>
                 <div>

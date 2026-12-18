@@ -14,6 +14,7 @@ import {
   formatPercentile,
   formatSignedValue,
   SHIFT_VALUE_TITLE,
+  TILT_TITLE,
   metricCellTitle,
   percentileTint,
 } from "./leaderboardConfig";
@@ -33,9 +34,24 @@ const GROUP_LABELS = {
 
 const GROUP_SPACING = "pl-4";
 
+const ON_ICE_RATING_COLUMNS = [
+  {
+    key: "shiftValueAdded",
+    percentileKey: "shiftValueAddedPercentile",
+    label: "SVA/60",
+    title: SHIFT_VALUE_TITLE,
+  },
+  {
+    key: "tilt",
+    percentileKey: "tiltPercentile",
+    label: "Tilt",
+    title: TILT_TITLE,
+  },
+];
+
 const PLAYER_SORT_KEYS = new Set([
   "leaguePercentile",
-  "shiftValueAdded",
+  ...ON_ICE_RATING_COLUMNS.map(({ key }) => key),
   "height",
   "weight",
   "gamesPlayed",
@@ -57,15 +73,19 @@ const metricCellDisplay = (player, key, teamRelative) => {
     : { text: formatMetricCell(player, key), tint: percentileTint(value) };
 };
 
-const shiftValueCellDisplay = (player, teamRelative) =>
+const onIceRatingCellDisplay = (
+  player,
+  { key, percentileKey },
+  teamRelative
+) =>
   teamRelative
     ? {
-        text: formatDeviation(player.shiftValueAdded),
-        tint: deviationTint(player.shiftValueAdded),
+        text: formatDeviation(player[key]),
+        tint: deviationTint(player[key]),
       }
     : {
-        text: formatSignedValue(player.shiftValueAdded),
-        tint: percentileTint(player.shiftValueAddedPercentile),
+        text: formatSignedValue(player[key]),
+        tint: percentileTint(player[percentileKey]),
       };
 
 const NHL_ACCENT = "text-[#7ee340] light:text-[#2e6e14]";
@@ -132,7 +152,7 @@ export const PlayerTable = ({
   playerHref = nhlProfilePath,
   Avatar = NhlAvatar,
   showWeight = true,
-  showShiftValue = position !== "G",
+  showOnIceRatings = position !== "G",
   accent = NHL_ACCENT,
   teamRelative = false,
   showGroupHeaders = false,
@@ -148,8 +168,9 @@ export const PlayerTable = ({
     showGroupHeaders ? metricGroups.map((group) => group.keys[0]) : []
   );
   const spacingFor = (key) => (groupStarts.has(key) ? GROUP_SPACING : "");
+  const onIceRatingColumns = showOnIceRatings ? ON_ICE_RATING_COLUMNS : [];
   const leadingColumns =
-    4 + (isMobile ? 0 : 1) + (showWeight ? 1 : 0) + (showShiftValue ? 1 : 0);
+    4 + (isMobile ? 0 : 1) + (showWeight ? 1 : 0) + onIceRatingColumns.length;
 
   const sortedPlayers = useMemo(() => {
     const getValue = (player) =>
@@ -265,16 +286,17 @@ export const PlayerTable = ({
                 onSort={handleSort}
                 accent={accent}
               />
-              {showShiftValue && (
+              {onIceRatingColumns.map(({ key, label, title }) => (
                 <SortHeader
-                  label="SVA/60"
-                  title={SHIFT_VALUE_TITLE}
-                  sortKey="shiftValueAdded"
+                  key={key}
+                  label={label}
+                  title={title}
+                  sortKey={key}
                   sort={sort}
                   onSort={handleSort}
                   accent={accent}
                 />
-              )}
+              ))}
               {metricGroups.flatMap((group) =>
                 group.keys.map((key) => (
                   <SortHeader
@@ -299,7 +321,6 @@ export const PlayerTable = ({
                 actualTheme
               );
               const href = playerHref(player);
-              const shiftValue = shiftValueCellDisplay(player, teamRelative);
               return (
                 <tr
                   key={`${player.playerId}-${player.season}`}
@@ -348,14 +369,22 @@ export const PlayerTable = ({
                   >
                     {formatPercentile(player.leaguePercentile)}
                   </td>
-                  {showShiftValue && (
-                    <td
-                      className="px-2 py-2 text-right font-medium text-white light:text-gray-900"
-                      style={{ background: shiftValue.tint }}
-                    >
-                      {shiftValue.text}
-                    </td>
-                  )}
+                  {onIceRatingColumns.map((column) => {
+                    const cell = onIceRatingCellDisplay(
+                      player,
+                      column,
+                      teamRelative
+                    );
+                    return (
+                      <td
+                        key={column.key}
+                        className="px-2 py-2 text-right font-medium text-white light:text-gray-900"
+                        style={{ background: cell.tint }}
+                      >
+                        {cell.text}
+                      </td>
+                    );
+                  })}
                   {metricKeys.map((key) => {
                     const cell = metricCellDisplay(player, key, teamRelative);
                     return (

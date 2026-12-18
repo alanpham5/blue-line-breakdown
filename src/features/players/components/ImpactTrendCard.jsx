@@ -11,6 +11,7 @@ import {
 export const ImpactTrendCard = ({
   trend = [],
   role,
+  onIceRating = null,
   currentSeason = null,
   onSeasonClick,
   tooltipTitle = "5-on-5 Player Impact",
@@ -77,6 +78,7 @@ export const ImpactTrendCard = ({
         />
       </div>
 
+      {onIceRating}
       {role && (
         <div className="mt-2 flex min-w-0 items-center justify-between gap-3 border-t border-white/10 pt-2.5 light:border-slate-200 sm:mt-3 sm:pt-3">
           <div className="flex shrink-0 items-center gap-2 text-gray-400 light:text-gray-500">

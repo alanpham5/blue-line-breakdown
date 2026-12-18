@@ -9,6 +9,7 @@ import {
 export const ImpactTrendCardCompact = ({
   trend = [],
   role,
+  onIceRating = null,
   currentSeason = null,
 }) => {
   const latest = latestRatedPoint(trend);
@@ -46,6 +47,7 @@ export const ImpactTrendCardCompact = ({
           animate={false}
         />
       </div>
+      {onIceRating}
       {role && (
         <div className="mt-2 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3">
           <div className="flex items-center gap-2 text-gray-400">

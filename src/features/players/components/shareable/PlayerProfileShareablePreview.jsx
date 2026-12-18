@@ -9,6 +9,7 @@ import { getOrdinal } from "utils/ordinal";
 import { getPercentileColor } from "utils/percentileColor";
 import { PlayerHeaderCompact } from "features/players/components/shareable/PlayerHeaderCompact";
 import { ImpactTrendCardCompact } from "features/players/components/shareable/ImpactTrendCardCompact";
+import { OnIceRatingRowCompact } from "features/players/components/shareable/OnIceRatingRowCompact";
 import { WarPercentileCardCompact } from "features/players/components/shareable/WarPercentileCardCompact";
 import { PlayerTendenciesCard } from "features/players/components/PlayerTendenciesCard";
 import { PlayerDifficultyCard } from "features/players/components/PlayerDifficultyCard";
@@ -84,8 +85,8 @@ const SimilarPlayersColumn = ({ players, isCareer, spotlight }) => (
     style={{ width: 210, flexShrink: 0 }}
   >
     <div className="mb-3 flex items-center justify-center gap-2">
-      <Users className="h-8 w-8 shrink-0 text-amber-300" />
-      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-amber-300">
+      <Users className="h-8 w-8 shrink-0 text-vivid-amber" />
+      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-vivid-amber">
         Similar
       </h3>
     </div>
@@ -141,8 +142,8 @@ const SimilarPlayersColumn = ({ players, isCareer, spotlight }) => (
 const SimilarPlayersRow = ({ players, isCareer, spotlight }) => (
   <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
     <div className="mb-2.5 flex items-center gap-2.5">
-      <Users className="h-7 w-7 text-amber-300" />
-      <h3 className="shareable-icon-label text-3xl font-bold text-amber-300">
+      <Users className="h-7 w-7 text-vivid-amber" />
+      <h3 className="shareable-icon-label text-3xl font-bold text-vivid-amber">
         {isCareer ? "Most Similar Careers" : "Similar Goalies"}
       </h3>
     </div>
@@ -213,8 +214,12 @@ export const PlayerProfileShareablePreview = ({
   impactTrend = [],
   combined = null,
   currentSeason = null,
+  onIceRatingKey,
 }) => {
   const isGoalie = player.position === "G";
+  const onIceRating = (
+    <OnIceRatingRowCompact player={player} selectedKey={onIceRatingKey} />
+  );
   return (
     <div
       className="shareable-display-dark"
@@ -284,18 +289,14 @@ export const PlayerProfileShareablePreview = ({
             <ImpactTrendCardCompact
               trend={impactTrend}
               role={player.role}
+              onIceRating={onIceRating}
               currentSeason={currentSeason}
             />
           ) : (
             <WarPercentileCardCompact
               role={player.role}
               warPercentile={player.warPercentile}
-              shiftValue={
-                (combined?.seasons?.length ?? 0) > 1
-                  ? null
-                  : player.shiftValueAdded
-              }
-              shiftValuePercentile={player.shiftValueAddedPercentile}
+              onIceRating={onIceRating}
             />
           )}
         </div>

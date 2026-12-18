@@ -4,6 +4,14 @@ module.exports = {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      colors: {
+        vivid: {
+          cyan: "#2ee6ff",
+          violet: "#b197ff",
+          amber: "#ffc42e",
+          rose: "#ff5c7c",
+        },
+      },
       fontFamily: {
         sans: ["var(--font-sans)"],
       },
@@ -14,10 +22,7 @@ module.exports = {
   },
   plugins: [
     plugin(function ({ addVariant }) {
-      addVariant(
-        "light",
-        "html.light &:not(.shareable-display-dark .comparison-root *):not(.shareable-display-dark.prospect-share-root *)"
-      );
+      addVariant("light", "html.light &:not(.shareable-display-dark *)");
       addVariant("export", ".shareable-display-dark &");
     }),
   ],

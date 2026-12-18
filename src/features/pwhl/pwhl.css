@@ -4,6 +4,7 @@ html.pwhl {
   --btn-accent-active: #8b5cf6;
   --btn-accent-text: #1c0a3d;
   --pwhl-accent: #a78bfa;
+  --pwhl-accent-label: #b197ff;
   --pwhl-accent-strong: #8b5cf6;
   --pwhl-accent-soft: rgba(167, 139, 250, 0.14);
   --control-border-focus: rgba(167, 139, 250, 0.28);
@@ -12,6 +13,7 @@ html.pwhl {
 
 html.pwhl .shareable-display-dark {
   --pwhl-accent: #a78bfa;
+  --pwhl-accent-label: #b197ff;
   --pwhl-accent-strong: #8b5cf6;
   --pwhl-accent-soft: rgba(167, 139, 250, 0.14);
   --btn-accent-text: #1c0a3d;
@@ -23,6 +25,7 @@ html.pwhl.light {
   --btn-accent-active: #5b21b6;
   --btn-accent-text: #ffffff;
   --pwhl-accent: #6d28d9;
+  --pwhl-accent-label: #6d28d9;
   --pwhl-accent-strong: #5b21b6;
   --pwhl-accent-soft: rgba(109, 40, 217, 0.1);
 }
@@ -67,7 +70,7 @@ html.pwhl [class*="text-[#7dcb48]"],
 html.pwhl .text-lime-400,
 html.pwhl .text-emerald-300,
 html.pwhl .text-emerald-400 {
-  color: var(--pwhl-accent) !important;
+  color: var(--pwhl-accent-label) !important;
 }
 
 html.pwhl .text-emerald-200 {
@@ -78,7 +81,7 @@ html.pwhl.light [class*="light:text-lime-600"],
 html.pwhl.light [class*="light:text-emerald-600"],
 html.pwhl.light [class*="light:text-emerald-700"],
 html.pwhl.light [class*="light:text-emerald-800"] {
-  color: var(--pwhl-accent) !important;
+  color: var(--pwhl-accent-label) !important;
 }
 
 html.pwhl.light [class*="light:bg-emerald-100"] {

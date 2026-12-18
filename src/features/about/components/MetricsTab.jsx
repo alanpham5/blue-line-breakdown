@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowRightLeft,
   Gauge,
+  MoveUpRight,
   Percent,
   PieChart,
   Tags,
@@ -45,6 +46,7 @@ const influenceBarHeights = ["h-1.5", "h-2.5", "h-3.5"];
 const sections = [
   { id: "impact", label: "Impact Rating" },
   { id: "shift-value-added", label: "Shift Value Added" },
+  { id: "tilt", label: "Tilt" },
   { id: "archetypes", label: "Archetypes" },
   { id: "tendencies", label: "Tendencies" },
   { id: "skater-quality", label: "Skater Quality" },
@@ -675,6 +677,32 @@ export const MetricsTab = () => {
           pulled toward average, and last season's number only counts in
           proportion to how much of this season has been played, so a few weeks
           of games are not drowned out by last year.
+        </p>
+      </SectionCard>
+
+      <SectionCard
+        id="tilt"
+        icon={MoveUpRight}
+        accent="emerald"
+        title="Tilt"
+        subtitle="How far up the ice does the puck sit when a skater is on?"
+      >
+        <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
+          SVA counts shot attempts. Tilt counts territory, in feet. A Tilt of +2
+          means the puck sits two feet closer to the opponent's net at 5-on-5
+          than it would with an average skater out there instead.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
+          The puck's path is drawn from the location of every faceoff, hit,
+          shot, block, giveaway and takeaway. Each shift is scored on where the
+          puck was during it, compared with what is normal for the score, plus
+          how much better the spot you leave is than the one you started in.
+        </p>
+        <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
+          As with SVA, teammates and opponents are separated out, small samples
+          are pulled toward average, and last season's number counts less as
+          this season is played. Seasons start in 2009-10, the first with event
+          locations. Tilt is not part of the impact rating.
         </p>
       </SectionCard>
 

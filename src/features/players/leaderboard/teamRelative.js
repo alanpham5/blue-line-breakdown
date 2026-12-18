@@ -65,6 +65,7 @@ export const withTeamDeviations = (players) => {
         (other) => other.shiftValueAddedPercentile,
         player
       ),
+      tilt: teamDeviation(teammates, (other) => other.tiltPercentile, player),
     };
   });
 };

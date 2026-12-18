@@ -1,8 +1,8 @@
 const TITLE_COLORS = {
-  Shoot: ["text-[#32ade6]", "light:text-[#0077b6]"],
-  "Offensive Buildup": ["text-[#af52de]", "light:text-[#9a3fc9]"],
+  Shoot: ["text-[#38bdff]", "light:text-[#0077b6]"],
+  "Offensive Buildup": ["text-[#c46bff]", "light:text-[#9a3fc9]"],
   "Physical Pressure": ["text-[#ffcc00]", "light:text-[#a87400]"],
-  "Shot Blocking": ["text-[#34c759]", "light:text-[#15803d]"],
+  "Shot Blocking": ["text-[#30e060]", "light:text-[#15803d]"],
   "Puck Freeze": ["text-[#5ac8fa]", "light:text-[#0077b6]"],
   Rebounds: ["text-[#ff9f0a]", "light:text-[#b45309]"],
 };

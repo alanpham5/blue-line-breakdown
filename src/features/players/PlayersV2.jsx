@@ -19,6 +19,8 @@ import { PlayerDifficultyCard } from "features/players/components/PlayerDifficul
 import { PlayerQualityCard } from "features/players/components/PlayerQualityCard";
 import { PlayerTendenciesCard } from "features/players/components/PlayerTendenciesCard";
 import { SimilarPlayersSection } from "features/players/components/SimilarPlayersSection";
+import { OnIceRatingRow } from "features/players/components/OnIceRatingRow";
+import { DEFAULT_ON_ICE_RATING } from "features/players/components/onIceRatings";
 import { WarPercentileCard } from "features/players/components/WarPercentileCard";
 import { TopPlayersSection } from "features/splash/components/TopPlayersSection";
 import { PlayerProfileShareablePreview } from "features/players/components/shareable/PlayerProfileShareablePreview";
@@ -59,6 +61,7 @@ export const PlayersV2 = () => {
   const [playerData, setPlayerData] = useState(null);
   const [loading, setLoading] = useState(Boolean(playerId));
   const [error, setError] = useState("");
+  const [onIceRatingKey, setOnIceRatingKey] = useState(DEFAULT_ON_ICE_RATING);
   const [showShareableModal, setShowShareableModal] = useState(false);
   const [loadedSpotlight, setLoadedSpotlight] = useState({
     key: null,
@@ -91,6 +94,19 @@ export const PlayersV2 = () => {
     : isBlended
       ? "percentile across both seasons, weighted by ice time"
       : undefined;
+  const onIceRatingNote = isCareer
+    ? "Career average, weighted by ice time."
+    : isBlended
+      ? "Average of both seasons, weighted by ice time."
+      : undefined;
+  const onIceRating = (
+    <OnIceRatingRow
+      player={playerData?.player}
+      selectedKey={onIceRatingKey}
+      onSelect={setOnIceRatingKey}
+      note={onIceRatingNote}
+    />
+  );
 
   useEffect(() => {
     const reportPageView = (trackingKey, pageTitle) => {
@@ -485,6 +501,7 @@ export const PlayersV2 = () => {
                         trend={playerData.impactTrend}
                         currentSeason={currentSeason}
                         role={playerData.player.role}
+                        onIceRating={onIceRating}
                         tooltipTitle={impactTooltip.title}
                         onSeasonClick={handleSeasonChange}
                       />
@@ -495,12 +512,7 @@ export const PlayersV2 = () => {
                           playerData.player.impactPercentile ??
                           playerData.player.warPercentile
                         }
-                        shiftValue={
-                          isBlended ? null : playerData.player.shiftValueAdded
-                        }
-                        shiftValuePercentile={
-                          playerData.player.shiftValueAddedPercentile
-                        }
+                        onIceRating={onIceRating}
                         tooltipTitle={impactTooltip.title}
                         tooltipText={
                           isBlended
@@ -620,6 +632,7 @@ export const PlayersV2 = () => {
               isCareer={isCareer}
               combined={combined}
               currentSeason={currentSeason}
+              onIceRatingKey={onIceRatingKey}
               impactTrend={playerData.impactTrend}
               player={playerData.player}
               biometrics={playerData.biometrics}

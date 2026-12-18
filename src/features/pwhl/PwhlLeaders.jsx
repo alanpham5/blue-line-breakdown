@@ -216,7 +216,7 @@ export const PwhlLeaders = () => {
             playerHref={leaderHref}
             Avatar={LeaderAvatar}
             showWeight={false}
-            showShiftValue={false}
+            showOnIceRatings={false}
             accent={ACCENT}
             teamRelative={scope === TEAM_SCOPE}
             showGroupHeaders

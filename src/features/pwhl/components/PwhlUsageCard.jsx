@@ -62,23 +62,24 @@ const attemptSegments = (shotAttempts) => [
 const usageRings = (usage) =>
   [
     usage.shotAttempts && {
-      label: "5v5 Attempts",
+      label: "5v5 Attempts For",
+      mobileWidthClassName: "flex-[1.3] sm:flex-1",
       color: ATTEMPTS_COLOR,
-      labelClassName: "text-cyan-400 light:text-cyan-700",
+      labelClassName: "text-vivid-cyan light:text-cyan-700",
       value: formatPercent(usage.shotAttempts.share),
       percentile: usage.shotAttempts.percentile,
     },
     usage.specialTeams && {
       label: "PP / GP",
       color: POWER_PLAY_COLOR,
-      labelClassName: "text-amber-500 light:text-amber-700",
+      labelClassName: "text-vivid-amber light:text-amber-700",
       value: formatSeconds(usage.specialTeams.powerPlaySecondsPerGame),
       percentile: usage.specialTeams.powerPlayPercentile,
     },
     usage.specialTeams && {
       label: "PK / GP",
       color: PENALTY_KILL_COLOR,
-      labelClassName: "text-violet-400 light:text-violet-700",
+      labelClassName: "text-vivid-violet light:text-violet-700",
       value: formatSeconds(usage.specialTeams.penaltyKillSecondsPerGame),
       percentile: usage.specialTeams.penaltyKillPercentile,
     },
@@ -260,7 +261,7 @@ const UsageInfo = () => (
     width="w-64 sm:w-72"
     content={
       <div className="space-y-2">
-        <div className="font-semibold text-amber-300 light:text-amber-600">
+        <div className="font-semibold text-vivid-amber light:text-amber-600">
           Where she shoots and how she was used
         </div>
         <div>
@@ -269,8 +270,8 @@ const UsageInfo = () => (
           position; small samples are pulled toward average.
         </div>
         <div>
-          Usage comes from the league&apos;s shift charts. 5v5 Attempts is her
-          on-ice share of 5-on-5 shots on goal and blocked shots (the league
+          Usage comes from the league&apos;s shift charts. 5v5 Attempts For is
+          her on-ice share of 5-on-5 shots on goal and blocked shots (the league
           records no missed shots). PP and PK are power-play and penalty-kill
           time per game.
         </div>
@@ -294,7 +295,7 @@ const UsageRing = ({ ring, shareable }) => {
   const filled = Math.min(100, Math.max(0, Number(ring.percentile) || 0));
   return (
     <div
-      className={`flex min-w-0 flex-col items-center rounded-xl border border-white/[0.05] bg-white/[0.025] text-center ${shareable ? "px-2 py-3" : "px-1 py-2.5 light:border-slate-200 light:bg-white/55"}`}
+      className={`flex min-w-0 ${(!shareable && ring.mobileWidthClassName) || "flex-1"} flex-col items-center rounded-xl border border-white/[0.05] bg-white/[0.025] text-center ${shareable ? "px-2 py-3" : "px-1 py-2.5 light:border-slate-200 light:bg-white/55"}`}
     >
       <div
         className={`relative ${shareable ? "h-[6.5rem] w-[6.5rem]" : "h-[4.5rem] w-[4.5rem] sm:h-20 sm:w-20"}`}
@@ -359,12 +360,7 @@ const UsageRings = ({ usage, shareable }) => {
           Usage
         </SectionLabel>
       </div>
-      <div
-        className={`grid ${shareable ? "gap-3" : "gap-2"}`}
-        style={{
-          gridTemplateColumns: `repeat(${rings.length}, minmax(0, 1fr))`,
-        }}
-      >
+      <div className={`flex ${shareable ? "gap-3" : "gap-2"}`}>
         {rings.map((ring) => (
           <UsageRing key={ring.label} ring={ring} shareable={shareable} />
         ))}
@@ -391,11 +387,11 @@ export const PwhlUsageCard = ({
     >
       <div className="flex min-w-0 items-center gap-2">
         <Crosshair
-          className={`${shareable ? "h-8 w-8" : "h-6 w-6"} shrink-0 text-amber-300 light:text-amber-600`}
+          className={`${shareable ? "h-8 w-8" : "h-6 w-6"} shrink-0 text-vivid-amber light:text-amber-600`}
         />
         <div>
           <h3
-            className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-amber-300 light:text-amber-600`}
+            className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-vivid-amber light:text-amber-600`}
           >
             Shooting &amp; Usage
           </h3>

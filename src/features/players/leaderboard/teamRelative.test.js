@@ -64,6 +64,15 @@ describe("withTeamDeviations", () => {
     });
   });
 
+  it("puts tilt on the same scale", () => {
+    const [above, below] = withTeamDeviations([
+      player(1, "TOR", {}, { tilt: 4.1, tiltPercentile: 84.13447 }),
+      player(2, "TOR", {}, { tilt: 0.2, tiltPercentile: 50 }),
+    ]);
+    expect(above.tilt).toBeCloseTo(0.5, 4);
+    expect(below.tilt).toBeCloseTo(-0.5, 4);
+  });
+
   it("leaves missing values out of the team mean", () => {
     expect(result[0].metrics.Y).toBeCloseTo(-0.5, 4);
     expect(result[1].metrics.Y).toBeNull();

@@ -1,0 +1,115 @@
+import { Link } from "react-router-dom";
+import { ArrowRightLeft, Info } from "lucide-react";
+import { Tooltip } from "components/ui/Tooltip";
+import {
+  formatPercentile,
+  formatSignedValue,
+  percentileColor,
+} from "features/players/leaderboard/leaderboardConfig";
+import {
+  onIceRatingsFor,
+  selectedOnIceRating,
+} from "features/players/components/onIceRatings";
+import { getOrdinal } from "utils/ordinal";
+
+const RatingSwitch = ({ ratings, selectedKey, onSelect }) => (
+  <div
+    role="radiogroup"
+    aria-label="On-ice rating"
+    className="inline-flex shrink-0 rounded-full border border-white/10 bg-white/5 p-0.5 text-xs light:border-slate-200 light:bg-white/80"
+  >
+    {ratings.map(({ key, label, title }) => {
+      const active = key === selectedKey;
+      return (
+        <button
+          key={key}
+          type="button"
+          role="radio"
+          aria-checked={active}
+          title={title}
+          onClick={() => onSelect(key)}
+          className={`whitespace-nowrap rounded-full px-2 py-1 font-semibold transition-colors ${
+            active
+              ? "bg-white/15 text-white light:bg-slate-900/10 light:text-gray-900"
+              : "text-gray-400 hover:text-white light:text-slate-500 light:hover:text-slate-900"
+          }`}
+        >
+          {label}
+        </button>
+      );
+    })}
+  </div>
+);
+
+const RatingInfo = ({ rating, note }) => (
+  <Tooltip
+    id="on-ice-rating"
+    position="bottom"
+    width="w-56 max-w-xs"
+    interactive
+    content={
+      <div className="space-y-1.5">
+        <div className="font-semibold text-[#7dcb48]">{rating.name}</div>
+        <div className="text-sm font-semibold text-white light:text-gray-900">
+          {formatPercentile(rating.percentile)} percentile
+        </div>
+        {note && <div>{note}</div>}
+        <Link
+          to={rating.aboutPath}
+          className="inline-flex font-medium text-sky-300 underline-offset-2 hover:underline light:text-sky-700"
+        >
+          {rating.aboutLabel}
+        </Link>
+      </div>
+    }
+  >
+    <button
+      type="button"
+      className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-gray-400 transition-colors hover:text-gray-200 light:text-gray-500 light:hover:text-gray-700"
+      aria-label={`Info about ${rating.name.toLowerCase()}`}
+    >
+      <Info className="h-[13px] w-[13px] sm:h-4 sm:w-4" />
+    </button>
+  </Tooltip>
+);
+
+export const OnIceRatingRow = ({ player, selectedKey, onSelect, note }) => {
+  const ratings = onIceRatingsFor(player);
+  const rating = selectedOnIceRating(ratings, selectedKey);
+  if (!rating) return null;
+  return (
+    <div className="mt-2 flex w-full min-w-0 items-center justify-between gap-2 border-t border-white/10 pt-2.5 light:border-slate-200 sm:mt-3 sm:pt-3">
+      <div className="flex shrink-0 items-center gap-1.5 text-gray-400 light:text-gray-500 sm:gap-2">
+        <ArrowRightLeft className="h-4 w-4 text-[#7dcb48]" />
+        {ratings.length > 1 ? (
+          <RatingSwitch
+            ratings={ratings}
+            selectedKey={rating.key}
+            onSelect={onSelect}
+          />
+        ) : (
+          <span className="text-xs font-semibold">{rating.label}</span>
+        )}
+        <RatingInfo rating={rating} note={note} />
+      </div>
+      <div className="flex items-baseline gap-2 whitespace-nowrap tabular-nums">
+        <span className="text-xl font-bold tracking-display text-white light:text-gray-900 sm:text-[1.4rem]">
+          {formatSignedValue(rating.value)}
+          {rating.unit && (
+            <span className="ml-1 text-xs font-semibold text-gray-400 light:text-gray-500">
+              {rating.unit}
+            </span>
+          )}
+        </span>
+        {rating.percentile != null && (
+          <span
+            className="text-sm font-bold"
+            style={{ color: percentileColor(rating.percentile) }}
+          >
+            {getOrdinal(rating.percentile)}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};

@@ -221,7 +221,6 @@ export const PwhlPlayer = () => {
                     <WarPercentileCard
                       role={data.player.role}
                       warPercentile={data.player.impactPercentile}
-                      shiftValue={null}
                       tooltipTitle="PWHL Player Impact"
                       tooltipText={
                         isGoalie ? IMPACT_TOOLTIP.goalie : IMPACT_TOOLTIP.skater

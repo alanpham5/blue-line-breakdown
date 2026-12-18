@@ -275,11 +275,11 @@ export const PlayerDifficultyCard = ({
       >
         <div className="flex min-w-0 items-center gap-2">
           <Mountain
-            className={`${shareable ? "h-8 w-8" : "h-6 w-6"} shrink-0 text-amber-300 light:text-amber-600`}
+            className={`${shareable ? "h-8 w-8" : "h-6 w-6"} shrink-0 text-vivid-amber light:text-amber-600`}
           />
           <div>
             <h3
-              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-amber-300 light:text-amber-600`}
+              className={`${shareable ? "shareable-icon-label text-3xl" : "text-xl sm:text-2xl"} font-bold tracking-display text-vivid-amber light:text-amber-600`}
             >
               Deployment
             </h3>
@@ -297,7 +297,7 @@ export const PlayerDifficultyCard = ({
             width="w-64 sm:w-72"
             content={
               <div className="space-y-2">
-                <div className="font-semibold text-amber-300 light:text-amber-600">
+                <div className="font-semibold text-vivid-amber light:text-amber-600">
                   How the player was used
                 </div>
                 <div>
@@ -357,7 +357,7 @@ export const PlayerDifficultyCard = ({
               {linesHref && !shareable && (
                 <Link
                   to={linesHref}
-                  className="inline-flex shrink-0 items-center gap-0.5 text-sm font-semibold text-amber-300 transition-colors hover:text-amber-200 light:text-amber-600 light:hover:text-amber-700"
+                  className="inline-flex shrink-0 items-center gap-0.5 text-sm font-semibold text-vivid-amber transition-colors hover:text-amber-200 light:text-amber-600 light:hover:text-amber-700"
                 >
                   {isDefense ? "All Pairings" : "All Lines"}
                   <ChevronRight className="h-4 w-4" />

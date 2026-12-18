@@ -13,7 +13,7 @@ const BAR_SERIES = [
     key: "shotsAgainstPercentile",
     short: "SA",
     name: "shots against per 60",
-    text: "text-rose-400 light:text-rose-600",
+    text: "text-vivid-rose light:text-rose-600",
     fill: "from-rose-600 via-rose-500 to-red-300 shadow-[0_0_18px_rgba(255,55,95,0.18)]",
   },
   {

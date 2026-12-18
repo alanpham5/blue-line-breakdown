@@ -42,8 +42,8 @@ export const PlayerQualityCard = ({
     type === "workload" && hasDangerShotPercentiles(stats);
   const isCool = type === "offensive" || type === "shotStopping";
   const accentText = isCool
-    ? "text-cyan-300 light:text-cyan-600"
-    : "text-rose-400 light:text-rose-600";
+    ? "text-vivid-cyan light:text-cyan-600"
+    : "text-vivid-rose light:text-rose-600";
   const barGradient = isCool
     ? "from-cyan-500 via-cyan-400 to-sky-300"
     : "from-rose-600 via-rose-500 to-red-300";

@@ -85,7 +85,7 @@ const BrandRail = () => (
       <img src="/blb-dark.png" alt="Logo" style={{ width: 64, height: 64 }} />
       <span data-export-nudge={15}>
         Blue Line Breakdown
-        <span style={{ marginLeft: 14, color: "#c4b5fd" }}>PWHL</span>
+        <span style={{ marginLeft: 14, color: "#b197ff" }}>PWHL</span>
       </span>
     </div>
   </aside>
@@ -111,24 +111,20 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
           className="mt-1 text-[1.35rem] font-semibold text-gray-300"
           data-export-nudge={6}
         >
-          {[
-            player.teamName || player.team,
-            seasonText,
-            positionLabel(player),
-          ]
+          {[player.teamName || player.team, seasonText, positionLabel(player)]
             .filter(Boolean)
             .join("  •  ")}
         </div>
         <div className="mt-2 flex items-center gap-6 text-[1.25rem] font-medium text-gray-300">
           {biometrics?.height && (
             <span className="inline-flex items-center gap-2">
-              <Ruler className="h-5 w-5 text-violet-300" />
+              <Ruler className="h-5 w-5 text-vivid-violet" />
               <span data-export-nudge={10}>{biometrics.height}</span>
             </span>
           )}
           {player.age && (
             <span className="inline-flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-violet-300" />
+              <Calendar className="h-5 w-5 text-vivid-violet" />
               <span data-export-nudge={10}>Age {player.age}</span>
             </span>
           )}
@@ -247,8 +243,8 @@ const SimilarColumn = ({ players, isCareer, nhlComparable }) => (
     style={{ width: 210, flexShrink: 0 }}
   >
     <div className="mb-3 flex items-center justify-center gap-2">
-      <Users className="h-8 w-8 shrink-0 text-violet-300" />
-      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-violet-300">
+      <Users className="h-8 w-8 shrink-0 text-vivid-violet" />
+      <h3 className="shareable-icon-label whitespace-nowrap text-[2.25rem] font-bold tracking-display text-vivid-violet">
         Similar
       </h3>
     </div>
@@ -257,7 +253,7 @@ const SimilarColumn = ({ players, isCareer, nhlComparable }) => (
       {nhlComparable && (
         <div className="-mx-2 rounded-[22px] bg-violet-500/10 px-2 pb-3 pt-2">
           <ComingFromNhl
-            className="mb-2 text-[22px] leading-tight text-violet-300"
+            className="mb-2 text-[22px] leading-tight text-vivid-violet"
             shieldClassName="h-10"
             stacked
             textNudge={4}
@@ -272,8 +268,8 @@ const SimilarColumn = ({ players, isCareer, nhlComparable }) => (
 const SimilarRow = ({ players, isCareer, nhlComparable }) => (
   <div className="liquid-glass-strong rounded-[28px] px-6 py-4">
     <div className="mb-4 flex items-center gap-2.5">
-      <Users className="h-7 w-7 text-violet-300" />
-      <h3 className="shareable-icon-label text-3xl font-bold text-violet-300">
+      <Users className="h-7 w-7 text-vivid-violet" />
+      <h3 className="shareable-icon-label text-3xl font-bold text-vivid-violet">
         {isCareer ? "Most Similar Careers" : "Similar Goalies"}
       </h3>
     </div>
@@ -282,7 +278,7 @@ const SimilarRow = ({ players, isCareer, nhlComparable }) => (
       {nhlComparable && (
         <div className="-mt-12 rounded-[22px] bg-violet-500/10 pb-3 pt-2">
           <ComingFromNhl
-            className="mb-2 h-8 text-[20px] text-violet-300"
+            className="mb-2 h-8 text-[20px] text-vivid-violet"
             shieldClassName="h-8"
             textNudge={4}
           />
@@ -336,7 +332,6 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
             <WarPercentileCardCompact
               role={player.role}
               warPercentile={player.impactPercentile}
-              shiftValue={null}
             />
           )}
         </div>
@@ -429,9 +424,9 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
 const SharePanel = ({ icon: Icon, title, subtitle, children }) => (
   <div className="liquid-glass-strong flex min-w-0 flex-col rounded-[28px] px-6 py-5">
     <div className="mb-3 flex items-center gap-3">
-      <Icon className="h-8 w-8 shrink-0 text-violet-300" />
+      <Icon className="h-8 w-8 shrink-0 text-vivid-violet" />
       <div className="min-w-0">
-        <h3 className="shareable-icon-label text-3xl font-bold text-violet-300">
+        <h3 className="shareable-icon-label text-3xl font-bold text-vivid-violet">
           {title}
         </h3>
         {subtitle && (
@@ -457,7 +452,7 @@ const ProjectionTile = ({ pwhle }) => (
       PWHLe
     </div>
     <div
-      className="-my-1.5 text-[6.5rem] font-extrabold leading-none tabular-nums text-violet-300"
+      className="-my-1.5 text-[6.5rem] font-extrabold leading-none tabular-nums text-vivid-violet"
       data-export-nudge={46}
     >
       {pwhle ? percent(pwhle.value) : "–"}
@@ -508,7 +503,7 @@ const RookieComp = ({ comp }) => (
       </div>
     </div>
     <div
-      className="ml-2 shrink-0 text-[42px] font-extrabold leading-none tabular-nums text-violet-300"
+      className="ml-2 shrink-0 text-[42px] font-extrabold leading-none tabular-nums text-vivid-violet"
       data-export-nudge={10}
     >
       {percent(comp.peakImpact)}

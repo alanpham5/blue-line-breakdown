@@ -77,6 +77,9 @@ export const formatHeight = (inches) => {
 export const SHIFT_VALUE_TITLE =
   "Shift Value Added: net shot attempts per 60 a player adds at 5-on-5 by doing the job their shift start sets (get it out of the D-zone, get it into the O-zone, or stay there and do damage), separated from teammates and opponents";
 
+export const TILT_TITLE =
+  "Tilt: how many feet further up the ice the puck sits at 5-on-5 with a player on than with an average skater in their place, separated from teammates and opponents";
+
 export const formatSignedValue = (value) =>
   value == null ? "-" : `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
 
