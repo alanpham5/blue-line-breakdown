@@ -481,7 +481,7 @@ export const Roster = () => {
         )}
 
         {!loading && !error && data && (
-          <div className="space-y-4">
+          <div className="content-reveal space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 {modifying && (

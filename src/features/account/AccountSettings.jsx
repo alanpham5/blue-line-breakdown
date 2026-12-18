@@ -319,7 +319,6 @@ export const AccountSettings = () => {
             <button
               type="button"
               onClick={async () => {
-                setTheme("system");
                 await logOut();
                 navigate("/", {
                   replace: true,

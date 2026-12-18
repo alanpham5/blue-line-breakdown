@@ -203,7 +203,9 @@ export const PwhlLeaders = () => {
       )}
       {error && <PwhlMessage tone="error">{error}</PwhlMessage>}
       {data && players.length > 0 && (
-        <div className={loading ? "opacity-60 transition-opacity" : ""}>
+        <div
+          className={`content-reveal transition-opacity ${loading ? "opacity-60" : ""}`}
+        >
           <PlayerTable
             key={`${data.position}-${data.season}-${team}`}
             players={players}

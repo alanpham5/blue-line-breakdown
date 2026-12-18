@@ -137,7 +137,6 @@ html.pwhl .from-emerald-500.bg-gradient-to-l {
 }
 
 .pwhl-nav-link.active {
-  background: var(--pwhl-accent-soft);
   color: var(--pwhl-accent);
 }
 

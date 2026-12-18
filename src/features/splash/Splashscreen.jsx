@@ -15,6 +15,8 @@ import { Footer } from "components/layout/Footer";
 import { GeneralSearch } from "components/search/GeneralSearch";
 import { PwhlBanner } from "features/splash/components/PwhlBanner";
 import { LoadingScreen } from "components/ui/LoadingScreen";
+import { SkeletonHandoff } from "components/ui/SkeletonHandoff";
+import { FeaturedSkeleton } from "features/splash/components/FeaturedSkeleton";
 import { useTheme } from "providers/ThemeContext";
 import {
   DraftLeaderboardPreview,
@@ -100,6 +102,7 @@ export const Splashscreen = ({ enablePageLoadAnimations = true }) => {
       });
     }
   };
+  const animateSections = enablePageLoadAnimations && !showSkeleton;
   const team = featuredData?.featuredTeam;
   const teamStats = team?.stats || {};
   const num = (v, fallback = 0) => {
@@ -170,74 +173,7 @@ export const Splashscreen = ({ enablePageLoadAnimations = true }) => {
         </div>
       )}
 
-      {!featuredData && !errorState && showSkeleton && (
-        <div className="max-w-6xl mx-auto relative z-10">
-          <Header />
-          <div className="space-y-12 animate-pulse">
-            <section className="space-y-4">
-              <div className="h-7 w-48 rounded-xl bg-white/10 light:bg-slate-200" />
-              <div className="flex gap-4 overflow-hidden py-6 px-1">
-                {Array.from({
-                  length: 6,
-                }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="flex-shrink-0 w-[170px] sm:w-[190px] liquid-glass rounded-2xl p-4 flex flex-col items-center gap-3"
-                  >
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/10 light:bg-slate-200" />
-                    <div className="h-4 w-24 rounded-lg bg-white/10 light:bg-slate-200" />
-                    <div className="h-3 w-16 rounded-lg bg-white/10 light:bg-slate-200" />
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="space-y-4">
-              <div className="h-7 w-40 rounded-xl bg-white/10 light:bg-slate-200" />
-              <div className="liquid-glass-strong rounded-[32px] p-6 sm:p-8">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-4">
-                  <div className="md:col-span-5 flex flex-col items-center gap-4">
-                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-white/10 light:bg-slate-200" />
-                    <div className="h-8 w-48 rounded-xl bg-white/10 light:bg-slate-200" />
-                    <div className="h-4 w-24 rounded-lg bg-white/10 light:bg-slate-200" />
-                  </div>
-                  <div className="md:col-span-7 space-y-5">
-                    <div className="liquid-glass rounded-2xl p-5 sm:p-6 space-y-5">
-                      {Array.from({
-                        length: 3,
-                      }).map((_, i) => (
-                        <div key={i} className="space-y-2">
-                          <div className="flex justify-between">
-                            <div className="h-3 w-32 rounded bg-white/10 light:bg-slate-200" />
-                            <div className="h-3 w-10 rounded bg-white/10 light:bg-slate-200" />
-                          </div>
-                          <div className="h-2 w-full rounded-full bg-white/10 light:bg-slate-200" />
-                        </div>
-                      ))}
-                    </div>
-                    <div className="grid grid-cols-4 gap-3">
-                      {Array.from({
-                        length: 4,
-                      }).map((_, i) => (
-                        <div
-                          key={i}
-                          className="liquid-glass rounded-2xl p-3 flex flex-col items-center gap-2"
-                        >
-                          <div className="h-2 w-12 rounded bg-white/10 light:bg-slate-200" />
-                          <div className="h-6 w-10 rounded bg-white/10 light:bg-slate-200" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-          <Footer />
-        </div>
-      )}
-
-      {featuredData && (
+      {(featuredData || (showSkeleton && !errorState)) && (
         <div className="max-w-6xl mx-auto relative z-10">
           <Header />
 
@@ -251,272 +187,280 @@ export const Splashscreen = ({ enablePageLoadAnimations = true }) => {
               </div>
             </div>
 
-            <section
-              className={`space-y-4 ${enablePageLoadAnimations ? "fade-in-up-delay-1" : ""}`}
+            <SkeletonHandoff
+              loading={!featuredData}
+              skeleton={<FeaturedSkeleton />}
             >
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900 flex items-center gap-2">
-                  <Users className="h-6 w-6 text-[#7ee340] light:text-[#2e6e14]" />
-                  Featured Players
-                </h2>
-                <SectionAnchor to="/players">Search Players</SectionAnchor>
-              </div>
-
-              <div className="flex items-center gap-2 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={handleScrollLeft}
-                  disabled={scrollEdges.atStart}
-                  className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30 sm:flex light:border-slate-200 light:bg-white/80 light:text-slate-600 light:hover:bg-white"
-                  aria-label="Scroll players left"
+              <div className="space-y-12">
+                <section
+                  className={`space-y-4 ${animateSections ? "fade-in-up-delay-1" : ""}`}
                 >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-
-                <div className="relative min-w-0 flex-1">
-                  <div
-                    ref={scrollContainerRef}
-                    onScroll={updateScrollEdges}
-                    className="flex gap-4 overflow-x-auto py-10 px-3 -my-4 scroll-smooth snap-x snap-mandatory hide-scrollbar"
-                    style={{
-                      maskImage: playersMaskImage,
-                      WebkitMaskImage: playersMaskImage,
-                    }}
-                  >
-                    {players.map((player) => {
-                      const pColor = playerUtils.getTeamColor(
-                        player.team,
-                        player.season,
-                        actualTheme
-                      );
-                      return (
-                        <div
-                          key={`${player.playerId}-${player.season}`}
-                          onClick={() =>
-                            navigate(
-                              `/players/v2/${player.playerId}?season=${player.season}`
-                            )
-                          }
-                          className="snap-start flex-shrink-0 w-[110px] sm:w-[190px] liquid-glass rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.4)] hover:scale-[1.02] select-none"
-                          style={{
-                            "--player-team-glow": `${pColor}1a`,
-                            boxShadow: `0 8px 32px 0 rgba(0,0,0,0.18)`,
-                          }}
-                        >
-                          <div
-                            className="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-2 sm:mb-3 relative flex items-center justify-center"
-                            style={{
-                              background: pColor,
-                              boxShadow: `0 0 0 4px ${pColor}1f, 0 6px 16px rgba(0,0,0,0.28)`,
-                            }}
-                          >
-                            <img
-                              src={playerUtils.getPlayerHeadshot(
-                                player.playerId,
-                                player.team,
-                                player.season
-                              )}
-                              alt={player.name}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                              onError={(e) => {
-                                e.target.src = playerUtils.getDefaultHeadshot();
-                              }}
-                            />
-                            <SantaHat
-                              playerId={player.playerId}
-                              team={player.team}
-                              season={player.season}
-                            />
-                          </div>
-
-                          <h3 className="text-[10px] sm:text-sm font-bold text-white light:text-gray-900 w-full">
-                            {player.name}
-                          </h3>
-                          <div className="text-[10px] sm:text-xs font-semibold text-gray-400 light:text-slate-500">
-                            {playerUtils.formatSeason(player.season)}
-                          </div>
-                        </div>
-                      );
-                    })}
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900 flex items-center gap-2">
+                      <Users className="h-6 w-6 text-[#7ee340] light:text-[#2e6e14]" />
+                      Featured Players
+                    </h2>
+                    <SectionAnchor to="/players">Search Players</SectionAnchor>
                   </div>
-                </div>
 
-                <button
-                  type="button"
-                  onClick={handleScrollRight}
-                  disabled={scrollEdges.atEnd}
-                  className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30 sm:flex light:border-slate-200 light:bg-white/80 light:text-slate-600 light:hover:bg-white"
-                  aria-label="Scroll players right"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </div>
-            </section>
-
-            {team && (
-              <section
-                className={`space-y-4 ${enablePageLoadAnimations ? "fade-in-up-delay-2" : ""}`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900 flex items-center gap-2">
-                    <Shield className="h-6 w-6 text-sky-400 light:text-sky-600" />
-                    Featured Team
-                  </h2>
-                  <SectionAnchor to="/teams">Search Teams</SectionAnchor>
-                </div>
-
-                <Link
-                  to={`/teams?season=${team.season}&team=${team.team}`}
-                  className="group team-card-surface-strong liquid-glass-strong block relative overflow-hidden rounded-[32px] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
-                  style={{
-                    "--team-card-gradient": teamCardGradient,
-                  }}
-                >
-                  <ArrowUpRight className="absolute top-5 right-5 z-10 h-6 w-6 text-gray-300 transition-all duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 light:text-slate-500 light:group-hover:text-slate-900" />
-
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-6 md:pt-4">
-                    <div
-                      className={`${hasStats ? "md:col-span-5" : "md:col-span-12"} flex flex-col items-center text-center`}
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <button
+                      type="button"
+                      onClick={handleScrollLeft}
+                      disabled={scrollEdges.atStart}
+                      className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30 sm:flex light:border-slate-200 light:bg-white/80 light:text-slate-600 light:hover:bg-white"
+                      aria-label="Scroll players left"
                     >
-                      <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center mb-4">
-                        {teamWonCup && (
-                          <img
-                            src="/stanleycup.png"
-                            alt="Stanley Cup"
-                            className="absolute inset-0 w-full h-full object-contain z-0"
-                          />
-                        )}
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
 
-                        <img
-                          src={teamLogoUrl}
-                          alt={`${team.name} Logo`}
-                          className={`relative z-10 w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.35)] ${teamWonCup && actualTheme === "dark" ? "team-logo-stroke-cup" : ""}`}
-                          style={{
-                            transform: playerUtils.getTeamLogoTransform(
-                              teamLogoUrl,
-                              teamWonCup
-                            ),
-                          }}
-                          onError={(e) => {
-                            e.target.style.display = "none";
-                          }}
-                        />
+                    <div className="relative min-w-0 flex-1">
+                      <div
+                        ref={scrollContainerRef}
+                        onScroll={updateScrollEdges}
+                        className="flex gap-4 overflow-x-auto py-10 px-3 -my-4 scroll-smooth snap-x snap-mandatory hide-scrollbar"
+                        style={{
+                          maskImage: playersMaskImage,
+                          WebkitMaskImage: playersMaskImage,
+                        }}
+                      >
+                        {players.map((player) => {
+                          const pColor = playerUtils.getTeamColor(
+                            player.team,
+                            player.season,
+                            actualTheme
+                          );
+                          return (
+                            <div
+                              key={`${player.playerId}-${player.season}`}
+                              onClick={() =>
+                                navigate(
+                                  `/players/v2/${player.playerId}?season=${player.season}`
+                                )
+                              }
+                              className="snap-start flex-shrink-0 w-[110px] sm:w-[190px] liquid-glass rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(0,0,0,0.4)] hover:scale-[1.02] select-none"
+                              style={{
+                                "--player-team-glow": `${pColor}1a`,
+                                boxShadow: `0 8px 32px 0 rgba(0,0,0,0.18)`,
+                              }}
+                            >
+                              <div
+                                className="w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-2 sm:mb-3 relative flex items-center justify-center"
+                                style={{
+                                  background: pColor,
+                                  boxShadow: `0 0 0 4px ${pColor}1f, 0 6px 16px rgba(0,0,0,0.28)`,
+                                }}
+                              >
+                                <img
+                                  src={playerUtils.getPlayerHeadshot(
+                                    player.playerId,
+                                    player.team,
+                                    player.season
+                                  )}
+                                  alt={player.name}
+                                  className="w-full h-full object-cover"
+                                  loading="lazy"
+                                  onError={(e) => {
+                                    e.target.src =
+                                      playerUtils.getDefaultHeadshot();
+                                  }}
+                                />
+                                <SantaHat
+                                  playerId={player.playerId}
+                                  team={player.team}
+                                  season={player.season}
+                                />
+                              </div>
+
+                              <h3 className="text-[10px] sm:text-sm font-bold text-white light:text-gray-900 w-full">
+                                {player.name}
+                              </h3>
+                              <div className="text-[10px] sm:text-xs font-semibold text-gray-400 light:text-slate-500">
+                                {playerUtils.formatSeason(player.season)}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
-
-                      <h3 className="text-3xl sm:text-4xl font-black tracking-display text-white light:text-gray-900 mb-1">
-                        {team.name}
-                      </h3>
-
-                      <p className="text-sm font-semibold text-gray-300 light:text-gray-500">
-                        {playerUtils.formatSeason(team.season)}
-                      </p>
                     </div>
 
-                    {hasStats && (
-                      <div className="md:col-span-7 space-y-5">
-                        <div className="liquid-glass rounded-2xl p-5 sm:p-6 space-y-4">
-                          <div className="space-y-1.5">
-                            <div className="flex justify-between items-center text-xs sm:text-sm">
-                              <span className="font-semibold text-gray-300 light:text-gray-600">
-                                Offense Percentile
-                              </span>
-                              <span className="font-extrabold text-sky-400 light:text-sky-600">
-                                {offenseRating.toFixed(1)}%
-                              </span>
-                            </div>
-                            <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.3)]"
-                                style={{
-                                  width: `${offenseRating}%`,
-                                }}
-                              />
-                            </div>
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <div className="flex justify-between items-center text-xs sm:text-sm">
-                              <span className="font-semibold text-gray-300 light:text-gray-600">
-                                Defense Percentile
-                              </span>
-                              <span className="font-extrabold text-rose-400 light:text-rose-600">
-                                {defenseRating.toFixed(1)}%
-                              </span>
-                            </div>
-                            <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-rose-500 to-rose-300 shadow-[0_0_10px_rgba(251,113,133,0.3)]"
-                                style={{
-                                  width: `${defenseRating}%`,
-                                }}
-                              />
-                            </div>
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <div className="flex justify-between items-center text-xs sm:text-sm">
-                              <span className="font-semibold text-gray-300 light:text-gray-600">
-                                Aggressiveness Percentile
-                              </span>
-                              <span className="font-extrabold text-amber-400 light:text-amber-600">
-                                {aggressivenessRating.toFixed(1)}%
-                              </span>
-                            </div>
-                            <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.3)]"
-                                style={{
-                                  width: `${aggressivenessRating}%`,
-                                }}
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                          <div className="liquid-glass rounded-2xl p-3 text-center">
-                            <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
-                              Goals PG
-                            </div>
-                            <div className="text-xl font-extrabold text-white light:text-gray-900">
-                              {goalsPg.toFixed(2)}
-                            </div>
-                          </div>
-
-                          <div className="liquid-glass rounded-2xl p-3 text-center">
-                            <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
-                              Goals Against
-                            </div>
-                            <div className="text-xl font-extrabold text-white light:text-gray-900">
-                              {goalsAgainstPg.toFixed(2)}
-                            </div>
-                          </div>
-
-                          <div className="liquid-glass rounded-2xl p-3 text-center">
-                            <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
-                              Possession
-                            </div>
-                            <div className="text-xl font-extrabold text-white light:text-gray-900">
-                              {(possession * 100).toFixed(1)}%
-                            </div>
-                          </div>
-
-                          <div className="liquid-glass rounded-2xl p-3 text-center">
-                            <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
-                              Blocked Shots
-                            </div>
-                            <div className="text-xl font-extrabold text-white light:text-gray-900">
-                              {blockedShotsPg.toFixed(1)}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
+                    <button
+                      type="button"
+                      onClick={handleScrollRight}
+                      disabled={scrollEdges.atEnd}
+                      className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-30 sm:flex light:border-slate-200 light:bg-white/80 light:text-slate-600 light:hover:bg-white"
+                      aria-label="Scroll players right"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
                   </div>
-                </Link>
-              </section>
-            )}
+                </section>
+
+                {team && (
+                  <section
+                    className={`space-y-4 ${animateSections ? "fade-in-up-delay-2" : ""}`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="text-2xl font-bold tracking-display text-white light:text-gray-900 flex items-center gap-2">
+                        <Shield className="h-6 w-6 text-sky-400 light:text-sky-600" />
+                        Featured Team
+                      </h2>
+                      <SectionAnchor to="/teams">Search Teams</SectionAnchor>
+                    </div>
+
+                    <Link
+                      to={`/teams?season=${team.season}&team=${team.team}`}
+                      className="group team-card-surface-strong liquid-glass-strong block relative overflow-hidden rounded-[32px] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_16px_40px_rgba(0,0,0,0.3)]"
+                      style={{
+                        "--team-card-gradient": teamCardGradient,
+                      }}
+                    >
+                      <ArrowUpRight className="absolute top-5 right-5 z-10 h-6 w-6 text-gray-300 transition-all duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 light:text-slate-500 light:group-hover:text-slate-900" />
+
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-6 md:pt-4">
+                        <div
+                          className={`${hasStats ? "md:col-span-5" : "md:col-span-12"} flex flex-col items-center text-center`}
+                        >
+                          <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center mb-4">
+                            {teamWonCup && (
+                              <img
+                                src="/stanleycup.png"
+                                alt="Stanley Cup"
+                                className="absolute inset-0 w-full h-full object-contain z-0"
+                              />
+                            )}
+
+                            <img
+                              src={teamLogoUrl}
+                              alt={`${team.name} Logo`}
+                              className={`relative z-10 w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.35)] ${teamWonCup && actualTheme === "dark" ? "team-logo-stroke-cup" : ""}`}
+                              style={{
+                                transform: playerUtils.getTeamLogoTransform(
+                                  teamLogoUrl,
+                                  teamWonCup
+                                ),
+                              }}
+                              onError={(e) => {
+                                e.target.style.display = "none";
+                              }}
+                            />
+                          </div>
+
+                          <h3 className="text-3xl sm:text-4xl font-black tracking-display text-white light:text-gray-900 mb-1">
+                            {team.name}
+                          </h3>
+
+                          <p className="text-sm font-semibold text-gray-300 light:text-gray-500">
+                            {playerUtils.formatSeason(team.season)}
+                          </p>
+                        </div>
+
+                        {hasStats && (
+                          <div className="md:col-span-7 space-y-5">
+                            <div className="liquid-glass rounded-2xl p-5 sm:p-6 space-y-4">
+                              <div className="space-y-1.5">
+                                <div className="flex justify-between items-center text-xs sm:text-sm">
+                                  <span className="font-semibold text-gray-300 light:text-gray-600">
+                                    Offense Percentile
+                                  </span>
+                                  <span className="font-extrabold text-sky-400 light:text-sky-600">
+                                    {offenseRating.toFixed(1)}%
+                                  </span>
+                                </div>
+                                <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-gradient-to-r from-sky-500 to-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.3)]"
+                                    style={{
+                                      width: `${offenseRating}%`,
+                                    }}
+                                  />
+                                </div>
+                              </div>
+
+                              <div className="space-y-1.5">
+                                <div className="flex justify-between items-center text-xs sm:text-sm">
+                                  <span className="font-semibold text-gray-300 light:text-gray-600">
+                                    Defense Percentile
+                                  </span>
+                                  <span className="font-extrabold text-rose-400 light:text-rose-600">
+                                    {defenseRating.toFixed(1)}%
+                                  </span>
+                                </div>
+                                <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-gradient-to-r from-rose-500 to-rose-300 shadow-[0_0_10px_rgba(251,113,133,0.3)]"
+                                    style={{
+                                      width: `${defenseRating}%`,
+                                    }}
+                                  />
+                                </div>
+                              </div>
+
+                              <div className="space-y-1.5">
+                                <div className="flex justify-between items-center text-xs sm:text-sm">
+                                  <span className="font-semibold text-gray-300 light:text-gray-600">
+                                    Aggressiveness Percentile
+                                  </span>
+                                  <span className="font-extrabold text-amber-400 light:text-amber-600">
+                                    {aggressivenessRating.toFixed(1)}%
+                                  </span>
+                                </div>
+                                <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.3)]"
+                                    style={{
+                                      width: `${aggressivenessRating}%`,
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                              <div className="liquid-glass rounded-2xl p-3 text-center">
+                                <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
+                                  Goals PG
+                                </div>
+                                <div className="text-xl font-extrabold text-white light:text-gray-900">
+                                  {goalsPg.toFixed(2)}
+                                </div>
+                              </div>
+
+                              <div className="liquid-glass rounded-2xl p-3 text-center">
+                                <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
+                                  Goals Against
+                                </div>
+                                <div className="text-xl font-extrabold text-white light:text-gray-900">
+                                  {goalsAgainstPg.toFixed(2)}
+                                </div>
+                              </div>
+
+                              <div className="liquid-glass rounded-2xl p-3 text-center">
+                                <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
+                                  Possession
+                                </div>
+                                <div className="text-xl font-extrabold text-white light:text-gray-900">
+                                  {(possession * 100).toFixed(1)}%
+                                </div>
+                              </div>
+
+                              <div className="liquid-glass rounded-2xl p-3 text-center">
+                                <div className="text-[10px] font-bold text-gray-400 light:text-slate-500 mb-1">
+                                  Blocked Shots
+                                </div>
+                                <div className="text-xl font-extrabold text-white light:text-gray-900">
+                                  {blockedShotsPg.toFixed(1)}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                  </section>
+                )}
+              </div>
+            </SkeletonHandoff>
 
             {SHOW_COMMUNITY_DRAFTS && (
               <DraftLeaderboardPreview

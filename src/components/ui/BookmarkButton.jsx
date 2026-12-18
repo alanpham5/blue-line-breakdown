@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Bookmark } from "lucide-react";
 import { useAuth } from "providers/AuthContext";
 import { toggleBookmark } from "lib/firebase/firestore";
+import { squash } from "utils/motion";
 export const BookmarkButton = ({
   entityType,
   entityId,
@@ -11,6 +12,7 @@ export const BookmarkButton = ({
 }) => {
   const { user, isBookmarked, openAuth } = useAuth();
   const [pending, setPending] = useState(false);
+  const iconRef = useRef(null);
   if (!entityId) return null;
   const active = user ? isBookmarked(entityType, entityId) : false;
   const handleClick = async () => {
@@ -20,6 +22,7 @@ export const BookmarkButton = ({
     }
     if (pending) return;
     setPending(true);
+    squash(iconRef.current, "icon");
     try {
       await toggleBookmark(user.uid, entityType, entityId, meta, active);
     } catch {
@@ -41,7 +44,10 @@ export const BookmarkButton = ({
       }
       className={`inline-flex ${dims} items-center justify-center rounded-full border transition-all duration-200 disabled:opacity-60 ${active ? "border-amber-300/40 bg-amber-300/15 text-amber-300 light:border-amber-500/40 light:bg-amber-500/15 light:text-amber-600" : "border-white/15 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white light:border-slate-300 light:bg-white/60 light:text-slate-500 light:hover:text-slate-900"} ${className}`}
     >
-      <Bookmark className={`${icon} ${active ? "fill-current" : ""}`} />
+      <Bookmark
+        ref={iconRef}
+        className={`${icon} ${active ? "fill-current" : ""}`}
+      />
     </button>
   );
 };

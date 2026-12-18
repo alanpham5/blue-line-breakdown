@@ -12,6 +12,7 @@ import {
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { AppSelect } from "components/ui/AppSelect";
+import { LoadingOverlay } from "components/ui/LoadingOverlay";
 import { apiService } from "lib/api/apiService";
 import { playerUtils } from "utils/playerUtils";
 import { useTheme } from "providers/ThemeContext";
@@ -455,16 +456,7 @@ export const ExpansionDraft = () => {
           </div>
         )}
 
-        {teamsLoading && (
-          <div className="app-modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-black/72 backdrop-blur-sm light:bg-black/30">
-            <div className="app-modal-panel liquid-glass-strong rounded-[30px] p-8 text-center">
-              <Loader2 className="mx-auto mb-4 h-12 w-12 animate-spin text-sky-300 light:text-sky-600" />
-              <p className="text-lg font-medium text-white light:text-gray-900">
-                Loading franchises…
-              </p>
-            </div>
-          </div>
-        )}
+        <LoadingOverlay open={teamsLoading} message="Loading franchises…" />
         {teamsError && (
           <div className="mt-6 rounded-[24px] bg-rose-500/10 p-6 text-center text-rose-400">
             {teamsError}

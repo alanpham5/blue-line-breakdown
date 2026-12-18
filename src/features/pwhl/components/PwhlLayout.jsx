@@ -1,7 +1,9 @@
 import { useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Footer } from "components/layout/Footer";
+import { GlidingPill } from "components/ui/GlidingPill";
 import { LoadingScreen } from "components/ui/LoadingScreen";
+import { ThemeToggle } from "components/ui/ThemeToggle";
 import "features/pwhl/pwhl.css";
 
 const NAV_ITEMS = [
@@ -26,45 +28,60 @@ const usePwhlTheme = () => {
   }, []);
 };
 
-const PwhlHeader = () => (
-  <header className="mb-6 md:mb-8">
-    <div className="liquid-glass-strong rounded-[32px] px-4 py-4 sm:px-5 sm:py-5">
-      <div className="flex flex-col items-center gap-3 md:flex-row md:justify-between">
-        <Link to="/pwhl" className="flex min-w-0 items-center gap-3">
-          <img
-            src="/blb-dark.png"
-            alt="Logo"
-            className="block h-11 w-11 shrink-0 light:hidden lg:h-14 lg:w-14"
-          />
-          <img
-            src="/blb-light.png"
-            alt="Logo"
-            className="hidden h-11 w-11 shrink-0 light:block lg:h-14 lg:w-14"
-          />
-          <div className="flex items-center gap-2">
-            <h1 className="whitespace-nowrap text-xl font-bold leading-none tracking-display text-white light:text-gray-900 xl:text-2xl">
-              Blue Line Breakdown
-            </h1>
-            <span className="pwhl-accent-bg rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wide">
-              PWHL
-            </span>
+const PwhlHeader = () => {
+  const { pathname } = useLocation();
+  return (
+    <header className="mb-6 md:mb-8">
+      <div className="liquid-glass-strong rounded-[32px] px-4 py-4 sm:px-5 sm:py-5">
+        <div className="flex flex-col items-center gap-3 md:flex-row md:justify-between">
+          <Link to="/pwhl" className="flex min-w-0 items-center gap-3">
+            <img
+              src="/blb-dark.png"
+              alt="Logo"
+              className="block h-11 w-11 shrink-0 light:hidden lg:h-14 lg:w-14"
+            />
+            <img
+              src="/blb-light.png"
+              alt="Logo"
+              className="hidden h-11 w-11 shrink-0 light:block lg:h-14 lg:w-14"
+            />
+            <div className="flex items-center gap-2">
+              <h1 className="whitespace-nowrap text-xl font-bold leading-none tracking-display text-white light:text-gray-900 xl:text-2xl">
+                Blue Line Breakdown
+              </h1>
+              <span className="pwhl-accent-bg rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wide">
+                PWHL
+              </span>
+            </div>
+          </Link>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <nav>
+              <ul className="relative isolate flex items-center gap-1 sm:gap-2">
+                <GlidingPill
+                  activeKey={pathname}
+                  memoryKey="pwhl-nav"
+                  className="rounded-full bg-[var(--pwhl-accent-soft)]"
+                />
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={navClassName}
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ThemeToggle />
           </div>
-        </Link>
-        <nav>
-          <ul className="flex items-center gap-1 sm:gap-2">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to} end={item.end} className={navClassName}>
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        </div>
       </div>
-    </div>
-  </header>
-);
+    </header>
+  );
+};
 
 export const PwhlLayout = ({ children }) => {
   usePwhlTheme();

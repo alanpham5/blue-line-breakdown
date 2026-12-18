@@ -896,6 +896,7 @@ export const playerUtils = {
       EDGE_HIGH_SV: "NHL EDGE Short-Range Save %",
       EDGE_MID_SV: "NHL EDGE Mid-Range Save %",
       EDGE_LONG_SV: "NHL EDGE Long-Range Save %",
+      SHOT_TOTAL: "Total Shots (unblocked)",
       SHOT_WRIST: "Wrist Shots",
       SHOT_SNAP: "Snap Shots",
       SHOT_SLAP: "Slap Shots",
@@ -954,6 +955,7 @@ export const playerUtils = {
       EDGE_HIGH_SV: "Short SV%",
       EDGE_MID_SV: "Mid SV%",
       EDGE_LONG_SV: "Long SV%",
+      SHOT_TOTAL: "Shots",
       SHOT_WRIST: "Wrist",
       SHOT_SNAP: "Snap",
       SHOT_SLAP: "Slap",
@@ -1038,6 +1040,8 @@ export const playerUtils = {
         "Most distance skated in a single game (miles), tracked by NHL Edge.",
       OZONE:
         "Share of on-ice time spent in the offensive zone, tracked by NHL Edge.",
+      SHOT_TOTAL:
+        "Unblocked shots of every type in all situations, from NHL play-by-play. Colored by the league percentile of that count.",
       SHOT_WRIST:
         "Unblocked wrist shots in all situations, from NHL play-by-play. Colored by the league percentile of that count.",
       SHOT_SNAP:

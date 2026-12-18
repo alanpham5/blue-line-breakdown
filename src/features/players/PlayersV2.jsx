@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Activity, Loader2, Shield, Target } from "lucide-react";
+import { Activity, Shield, Target } from "lucide-react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { GeneralSearch } from "components/search/GeneralSearch";
 import { RemixToggle } from "components/search/RemixToggle";
 import { AppSelect } from "components/ui/AppSelect";
+import { LoadingOverlay } from "components/ui/LoadingOverlay";
 import { ShareableModal } from "components/ui/ShareableModal";
+import { SwitchTrack } from "components/ui/SwitchTrack";
 import { apiService } from "lib/api/apiService";
 import { buildPageTitle, trackEvent, trackPageView } from "lib/analytics";
 import { playerUtils } from "utils/playerUtils";
@@ -306,20 +308,7 @@ export const PlayersV2 = () => {
       }`}
     >
       <span>Compare</span>
-      <span
-        className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-          compareMode
-            ? "bg-lime-400 light:bg-lime-600"
-            : "bg-white/15 light:bg-slate-300"
-        }`}
-        aria-hidden="true"
-      >
-        <span
-          className={`absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${
-            compareMode ? "translate-x-4" : "translate-x-0"
-          }`}
-        />
-      </span>
+      <SwitchTrack on={compareMode} />
     </button>
   );
 
@@ -352,16 +341,7 @@ export const PlayersV2 = () => {
 
   return (
     <div className="ice-background min-h-screen px-4 pb-10 pt-5 text-white light:text-gray-900 sm:px-6 sm:py-8">
-      {loading && (
-        <div className="app-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/72 backdrop-blur-sm light:bg-black/30">
-          <div className="app-modal-panel liquid-glass-strong flex flex-col items-center gap-4 rounded-[30px] p-8">
-            <Loader2 className="h-12 w-12 animate-spin text-sky-300 light:text-sky-600" />
-            <p className="text-lg font-medium text-white light:text-gray-900">
-              Loading player profile…
-            </p>
-          </div>
-        </div>
-      )}
+      <LoadingOverlay open={loading} message="Loading player profile…" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <Header />

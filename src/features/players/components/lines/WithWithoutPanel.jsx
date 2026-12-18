@@ -259,7 +259,9 @@ export const WithWithoutPanel = ({
         </div>
       )}
       {result && (
-        <div className={`transition-opacity ${loading ? "opacity-60" : ""}`}>
+        <div
+          className={`content-reveal transition-opacity ${loading ? "opacity-60" : ""}`}
+        >
           <SplitCards player={player} teammate={teammate} result={result} />
         </div>
       )}

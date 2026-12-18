@@ -6,6 +6,7 @@ import { playerUtils } from "utils/playerUtils";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { AppSelect } from "components/ui/AppSelect";
+import { GlidingPill } from "components/ui/GlidingPill";
 import { LineSlot } from "features/line-builder/components/LineSlot";
 import { LineAnalysis } from "features/line-builder/components/LineAnalysis";
 import { PlayerPickerModal } from "features/line-builder/components/PlayerPickerModal";
@@ -174,7 +175,15 @@ export const LineBuilder = () => {
           </p>
 
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="inline-flex rounded-full border border-white/10 p-1 light:border-slate-200">
+            <div
+              role="radiogroup"
+              aria-label="Unit type"
+              className="relative isolate inline-flex rounded-full border border-white/10 p-1 light:border-slate-200"
+            >
+              <GlidingPill
+                activeKey={position}
+                className="rounded-full bg-white/10 light:bg-slate-900/10"
+              />
               {[
                 { key: "F", label: "Forward Line", icon: Users },
                 { key: "D", label: "Defense Pair", icon: Shield },
@@ -182,10 +191,12 @@ export const LineBuilder = () => {
                 <button
                   key={key}
                   type="button"
+                  role="radio"
+                  aria-checked={position === key}
                   onClick={() => handlePositionChange(key)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition ${
                     position === key
-                      ? "bg-white/10 text-[#7ee340] light:bg-slate-900/10 light:text-[#2e6e14]"
+                      ? "text-[#7ee340] light:text-[#2e6e14]"
                       : "text-gray-300 hover:text-white light:text-slate-600 light:hover:text-slate-900"
                   }`}
                 >
@@ -261,7 +272,9 @@ export const LineBuilder = () => {
         )}
 
         {analysis && (
-          <div className={analyzing ? "opacity-60 transition-opacity" : ""}>
+          <div
+            className={`content-reveal transition-opacity ${analyzing ? "opacity-60" : ""}`}
+          >
             <LineAnalysis
               analysis={analysis}
               season={season}

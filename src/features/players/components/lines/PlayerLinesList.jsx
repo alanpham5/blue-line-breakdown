@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
+import { GlidingPill } from "components/ui/GlidingPill";
 import { WithSantaHat } from "components/ui/SantaHat";
 import {
   SHARE_STATS,
@@ -133,8 +134,12 @@ export const ModeToggle = ({ mode, onChange }) => (
   <div
     role="radiogroup"
     aria-label="Circle scale"
-    className="flex w-full gap-1 rounded-full bg-black/20 p-1 backdrop-blur-sm light:bg-white/80 sm:inline-flex sm:w-auto"
+    className="relative isolate flex w-full gap-1 rounded-full bg-black/20 p-1 backdrop-blur-sm light:bg-white/80 sm:inline-flex sm:w-auto"
   >
+    <GlidingPill
+      activeKey={mode}
+      className="rounded-full bg-white/10 light:bg-slate-900/10"
+    />
     {MODES.map((option) => {
       const active = option.value === mode;
       return (
@@ -146,7 +151,7 @@ export const ModeToggle = ({ mode, onChange }) => (
           onClick={() => onChange(option.value)}
           className={`flex-1 rounded-full px-3.5 py-2 text-sm font-semibold sm:flex-none sm:py-1.5 outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[#7ee340] ${
             active
-              ? "bg-white/10 text-[#7ee340] light:bg-slate-900/10 light:text-[#2e6e14]"
+              ? "text-[#7ee340] light:text-[#2e6e14]"
               : "text-slate-400 hover:bg-white/5 hover:text-slate-100 light:text-slate-700 light:hover:bg-slate-900/5 light:hover:text-slate-800"
           }`}
         >

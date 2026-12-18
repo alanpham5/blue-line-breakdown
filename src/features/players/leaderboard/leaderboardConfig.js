@@ -19,7 +19,15 @@ const SKATER_METRIC_GROUPS = [
   },
   {
     type: "shotMix",
-    keys: ["SHOT_WRIST", "SHOT_SNAP", "SHOT_SLAP", "SHOT_BACK", "SHOT_TIP"],
+    keys: [
+      "SHOT_TOTAL",
+      "AVG_DIST",
+      "SHOT_WRIST",
+      "SHOT_SNAP",
+      "SHOT_SLAP",
+      "SHOT_BACK",
+      "SHOT_TIP",
+    ],
   },
   {
     type: "tendencies",

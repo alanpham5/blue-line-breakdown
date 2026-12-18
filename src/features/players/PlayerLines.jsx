@@ -13,6 +13,7 @@ import { GeneralSearch } from "components/search/GeneralSearch";
 import { RemixToggle } from "components/search/RemixToggle";
 import { Footer } from "components/layout/Footer";
 import { AppSelect } from "components/ui/AppSelect";
+import { GlidingPill } from "components/ui/GlidingPill";
 import { ShareableModal } from "components/ui/ShareableModal";
 import { useIsMobile } from "hooks/useIsMobile";
 import { useTheme } from "providers/ThemeContext";
@@ -103,8 +104,12 @@ const TabToggle = ({ activeTab, onSelect, linesLabel }) => (
   <div
     role="tablist"
     aria-label="Line views"
-    className="inline-flex gap-1 self-start rounded-full bg-black/20 p-1 backdrop-blur-sm light:bg-white/80"
+    className="relative isolate inline-flex gap-1 self-start rounded-full bg-black/20 p-1 backdrop-blur-sm light:bg-white/80"
   >
+    <GlidingPill
+      activeKey={activeTab}
+      className="rounded-full bg-white/10 light:bg-slate-900/10"
+    />
     {TABS.map(({ id, label, icon: Icon }) => {
       const isActive = activeTab === id;
       return (
@@ -116,7 +121,7 @@ const TabToggle = ({ activeTab, onSelect, linesLabel }) => (
           onClick={() => onSelect(id)}
           className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold outline-none transition-all duration-200 ease-out focus-visible:ring-2 focus-visible:ring-[#7ee340] sm:px-5 sm:text-base ${
             isActive
-              ? "bg-white/10 text-[#7ee340] light:bg-slate-900/10 light:text-[#2e6e14]"
+              ? "text-[#7ee340] light:text-[#2e6e14]"
               : "text-slate-400 hover:bg-white/5 hover:text-slate-100 light:text-slate-700 light:hover:bg-slate-900/5 light:hover:text-slate-800"
           }`}
         >
@@ -344,7 +349,9 @@ export const PlayerLines = () => {
           )}
 
           {data && (
-            <div className={loading ? "opacity-60 transition-opacity" : ""}>
+            <div
+              className={`content-reveal transition-opacity ${loading ? "opacity-60" : ""}`}
+            >
               {activeTab === "lines" ? (
                 <PlayerLinesList
                   units={filteredUnits}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRightLeft, Info } from "lucide-react";
+import { GlidingPill } from "components/ui/GlidingPill";
 import { Tooltip } from "components/ui/Tooltip";
 import {
   formatPercentile,
@@ -16,8 +17,12 @@ const RatingSwitch = ({ ratings, selectedKey, onSelect }) => (
   <div
     role="radiogroup"
     aria-label="On-ice rating"
-    className="inline-flex shrink-0 rounded-full border border-white/10 bg-white/5 p-0.5 text-xs light:border-slate-200 light:bg-white/80"
+    className="relative isolate inline-flex shrink-0 rounded-full border border-white/10 bg-white/5 p-0.5 text-xs light:border-slate-200 light:bg-white/80"
   >
+    <GlidingPill
+      activeKey={selectedKey}
+      className="rounded-full bg-white/15 light:bg-slate-900/10"
+    />
     {ratings.map(({ key, label, title }) => {
       const active = key === selectedKey;
       return (
@@ -30,7 +35,7 @@ const RatingSwitch = ({ ratings, selectedKey, onSelect }) => (
           onClick={() => onSelect(key)}
           className={`whitespace-nowrap rounded-full px-2 py-1 font-semibold transition-colors ${
             active
-              ? "bg-white/15 text-white light:bg-slate-900/10 light:text-gray-900"
+              ? "text-white light:text-gray-900"
               : "text-gray-400 hover:text-white light:text-slate-500 light:hover:text-slate-900"
           }`}
         >

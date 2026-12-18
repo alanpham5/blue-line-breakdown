@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Shield, Trophy } from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
+import { SkeletonHandoff } from "components/ui/SkeletonHandoff";
 import { pwhlApi } from "features/pwhl/api";
 import {
   POSITION_PLURALS,
@@ -26,9 +27,10 @@ const POSITIONS = ["F", "D", "G"];
 
 let hasShownHomeContent = false;
 
-const useLoad = (load, deps) => {
+const useLoad = (load, deps, enabled = true) => {
   const [state, setState] = useState({ data: null, error: "", loading: true });
   useEffect(() => {
+    if (!enabled) return undefined;
     let cancelled = false;
     setState((previous) => ({ ...previous, loading: true, error: "" }));
     load()
@@ -43,7 +45,7 @@ const useLoad = (load, deps) => {
     return () => {
       cancelled = true;
     };
-  }, deps);
+  }, [...deps, enabled]);
   return state;
 };
 
@@ -68,30 +70,21 @@ const LeaderColumnSkeleton = ({ rows = 5 }) => (
   </div>
 );
 
-const TeamGridSkeleton = ({ tiles = 8 }) => (
+const TeamGridSkeleton = ({ tiles = 12 }) => (
   <div className="grid animate-pulse grid-cols-2 gap-2 sm:grid-cols-4">
     {Array.from({ length: tiles }).map((_, index) => (
       <div key={index} className="flex flex-col items-center gap-2 px-3 py-4">
         <SkeletonBar className="h-16 w-16 rounded-full" />
-        <SkeletonBar className="h-4 w-24 rounded-lg" />
+        <SkeletonBar className="h-5 w-24 rounded-lg" />
       </div>
     ))}
   </div>
 );
 
-const HomeSkeleton = () => (
-  <>
-    <PwhlPanel title="Impact Leaders" icon={Trophy}>
-      <div className="grid gap-4 md:grid-cols-3">
-        {POSITIONS.map((position) => (
-          <LeaderColumnSkeleton key={position} />
-        ))}
-      </div>
-    </PwhlPanel>
-    <PwhlPanel title="Teams" icon={Shield}>
-      <TeamGridSkeleton />
-    </PwhlPanel>
-  </>
+const SeasonSelectSkeleton = () => (
+  <div className="animate-pulse">
+    <SkeletonBar className="h-14 w-36 rounded-[26px]" />
+  </div>
 );
 
 const SeasonSelect = ({ seasons, value, onChange }) => (
@@ -140,51 +133,59 @@ const LeaderRow = ({ player, rank }) => (
 );
 
 const LeaderColumn = ({ position, season, limit }) => {
-  const { data, error, loading } = useLoad(
+  const { data, error } = useLoad(
     () => pwhlApi.leaderboard(position, season),
-    [position, season]
+    [position, season],
+    Boolean(season)
   );
-  if (loading && !data) return <LeaderColumnSkeleton rows={limit} />;
   if (error) return <p className="text-sm text-rose-300">{error}</p>;
   return (
-    <div>
+    <SkeletonHandoff
+      loading={!data}
+      skeleton={<LeaderColumnSkeleton rows={limit} />}
+    >
       <h3 className="mb-2 px-2 text-xs font-bold text-gray-400 light:text-gray-500">
         {POSITION_PLURALS[position]}
       </h3>
-      {data.players.slice(0, limit).map((player, index) => (
+      {data?.players.slice(0, limit).map((player, index) => (
         <LeaderRow key={player.playerId} player={player} rank={index + 1} />
       ))}
-    </div>
+    </SkeletonHandoff>
   );
 };
 
+const TeamTile = ({ team, season }) => (
+  <Link
+    to={teamPath(team.team, season)}
+    className="flex flex-col items-center gap-2 rounded-3xl px-3 py-4 text-center transition hover:-translate-y-1 hover:bg-white/[0.05] light:hover:bg-slate-900/[0.04]"
+  >
+    <img
+      src={team.logo}
+      alt={team.name}
+      onError={hideBrokenImage}
+      className="h-16 w-16 object-contain"
+    />
+    <span className="text-sm font-semibold text-white light:text-gray-900">
+      {team.name}
+    </span>
+  </Link>
+);
+
 const TeamGrid = ({ season }) => {
-  const { data, error, loading } = useLoad(
+  const { data, error } = useLoad(
     () => pwhlApi.teams(season),
-    [season]
+    [season],
+    Boolean(season)
   );
-  if (loading && !data) return <TeamGridSkeleton />;
   if (error) return <p className="text-sm text-rose-300">{error}</p>;
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {data.teamResults.map((team) => (
-        <Link
-          key={team.team}
-          to={teamPath(team.team, data.season)}
-          className="flex flex-col items-center gap-2 rounded-3xl px-3 py-4 text-center transition hover:-translate-y-1 hover:bg-white/[0.05] light:hover:bg-slate-900/[0.04]"
-        >
-          <img
-            src={team.logo}
-            alt={team.name}
-            onError={hideBrokenImage}
-            className="h-16 w-16 object-contain"
-          />
-          <span className="text-sm font-semibold text-white light:text-gray-900">
-            {team.name}
-          </span>
-        </Link>
-      ))}
-    </div>
+    <SkeletonHandoff loading={!data} skeleton={<TeamGridSkeleton />}>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {data?.teamResults.map((team) => (
+          <TeamTile key={team.team} team={team} season={data.season} />
+        ))}
+      </div>
+    </SkeletonHandoff>
   );
 };
 
@@ -220,13 +221,16 @@ export const PwhlHome = () => {
     <PwhlLayout>
       <PwhlSearch animate />
       {error && <PwhlMessage tone="error">{error}</PwhlMessage>}
-      {!leaderSeason && !error && <HomeSkeleton />}
-      {leaderSeason && (
+      {(leaderSeason || !error) && (
         <>
           <PwhlPanel
             title="Impact Leaders"
             className="fade-in-up-delay-1"
-            subtitle={`${pickerSeasonLabel(leaderSeason, leaderCombinedSeason)} season`}
+            subtitle={
+              leaderSeason
+                ? `${pickerSeasonLabel(leaderSeason, leaderCombinedSeason)} season`
+                : "Loading season…"
+            }
             icon={Trophy}
             action={
               <Link
@@ -251,7 +255,11 @@ export const PwhlHome = () => {
           <PwhlPanel
             title="Teams"
             className="fade-in-up-delay-2"
-            subtitle={`${seasonLabel(teamSeason)} Season`}
+            subtitle={
+              teamSeason
+                ? `${seasonLabel(teamSeason)} Season`
+                : "Loading season…"
+            }
             icon={Shield}
           >
             <TeamGrid season={teamSeason} />
@@ -264,7 +272,7 @@ export const PwhlHome = () => {
 
 export const PwhlTeams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { leaderSeason, teamSeasons } = useDefaultSeason();
+  const { leaderSeason, teamSeasons, error } = useDefaultSeason();
   const season = searchParams.get("season") || teamSeasons[0] || leaderSeason;
   useEffect(() => {
     document.title = "PWHL Teams | Blue Line Breakdown";
@@ -275,16 +283,21 @@ export const PwhlTeams = () => {
         title="Teams"
         icon={Shield}
         action={
-          teamSeasons.length > 0 && (
-            <SeasonSelect
-              seasons={teamSeasons}
-              value={season}
-              onChange={(value) => setSearchParams({ season: value })}
-            />
-          )
+          <SkeletonHandoff
+            loading={teamSeasons.length === 0 && !error}
+            skeleton={<SeasonSelectSkeleton />}
+          >
+            {teamSeasons.length > 0 && (
+              <SeasonSelect
+                seasons={teamSeasons}
+                value={season}
+                onChange={(value) => setSearchParams({ season: value })}
+              />
+            )}
+          </SkeletonHandoff>
         }
       >
-        {season ? <TeamGrid season={season} /> : <TeamGridSkeleton />}
+        <TeamGrid season={season} />
       </PwhlPanel>
     </PwhlLayout>
   );

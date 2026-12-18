@@ -197,7 +197,7 @@ export const PwhlPlayer = () => {
 
         {data && !isRookie && (
           <div
-            className={`space-y-4 transition-opacity sm:space-y-6 ${loading ? "opacity-60" : ""}`}
+            className={`content-reveal space-y-4 transition-opacity sm:space-y-6 ${loading ? "opacity-60" : ""}`}
           >
             <section className="space-y-4 sm:space-y-6">
               <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-stretch">

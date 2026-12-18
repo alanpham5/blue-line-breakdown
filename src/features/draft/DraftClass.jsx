@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ListOrdered, Loader2 } from "lucide-react";
 import { apiService } from "lib/api/apiService";
 import { playerUtils } from "utils/playerUtils";
 import { AppSelect } from "components/ui/AppSelect";
+import { GlidingPill } from "components/ui/GlidingPill";
 import { Header } from "components/layout/Header";
 import { Footer } from "components/layout/Footer";
 import { DraftProspectCard } from "features/draft/components/DraftProspectCard";
@@ -88,8 +89,12 @@ const SortToggle = ({ sort, onChange, disabled }) => (
   <div
     role="radiogroup"
     aria-label="Sort picks"
-    className="flex w-fit rounded-full bg-white/[0.06] p-1 light:bg-slate-900/[0.05]"
+    className="relative isolate flex w-fit rounded-full bg-white/[0.06] p-1 light:bg-slate-900/[0.05]"
   >
+    <GlidingPill
+      activeKey={sort}
+      className="rounded-full bg-[#3d8deb]/35 light:bg-[#d4e8fc]"
+    />
     {SORTS.map(({ value, label }) => (
       <button
         key={value}
@@ -100,7 +105,7 @@ const SortToggle = ({ sort, onChange, disabled }) => (
         onClick={() => onChange(value)}
         className={`rounded-full px-4 py-1.5 text-sm font-bold transition disabled:cursor-not-allowed ${
           sort === value
-            ? "bg-[#3d8deb]/35 text-[#a9d0fd] light:bg-[#d4e8fc] light:text-[#256fd4]"
+            ? "text-[#a9d0fd] light:text-[#256fd4]"
             : "text-gray-300 hover:text-white light:text-slate-600 light:hover:text-slate-900"
         }`}
       >
@@ -373,7 +378,7 @@ const DraftClassPage = () => {
 
         {data && !error && (
           <div
-            className={`space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
+            className={`content-reveal space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
           >
             {paged && (
               <Pagination

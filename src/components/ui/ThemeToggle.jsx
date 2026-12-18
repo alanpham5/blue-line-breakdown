@@ -1,53 +1,80 @@
-import { useTheme } from "providers/ThemeContext";
+import { useRef } from "react";
 import { Sun, Moon, Monitor } from "lucide-react";
-export function ThemeToggle({ showLabel = true }) {
-  const { theme, setTheme, isThemeTogglingDisabled } = useTheme();
-  if (isThemeTogglingDisabled) {
-    return null;
-  }
-  const themes = [
-    {
-      value: "light",
-      icon: Sun,
-      label: "Light",
-      ariaLabel: "Switch to light mode",
-    },
-    {
-      value: "dark",
-      icon: Moon,
-      label: "Dark",
-      ariaLabel: "Switch to dark mode",
-    },
-    {
-      value: "system",
-      icon: Monitor,
-      label: "System",
-      ariaLabel: "Use system theme",
-    },
-  ];
-  return (
-    <div className="flex gap-1 rounded-full bg-black/20 p-1 backdrop-blur-sm light:bg-white/80">
-      {themes.map(({ value, icon: Icon, label, ariaLabel }) => (
-        <button
-          key={value}
-          onClick={() => setTheme(value)}
-          className={`
-            relative rounded-full px-3 py-2 flex items-center gap-2 outline-none focus:outline-none focus-visible:outline-none
-            transition-all duration-200 ease-out
-            ${theme === value ? "bg-white/10 text-[#7ee340] light:bg-slate-900/10 light:text-[#2e6e14]" : "text-slate-400 hover:text-slate-100 dark:text-slate-400 dark:hover:text-slate-100 light:text-slate-600 light:hover:text-slate-800 hover:bg-white/5 light:hover:bg-slate-900/5"}
-          `}
-          aria-label={ariaLabel}
-          aria-pressed={theme === value}
-        >
-          <Icon size={16} className="shrink-0" />
+import { GlidingPill } from "components/ui/GlidingPill";
+import { useTheme } from "providers/ThemeContext";
+import { squash } from "utils/motion";
 
-          {showLabel && (
-            <span className="text-sm font-medium hidden lg:inline">
-              {label}
-            </span>
-          )}
-        </button>
-      ))}
+const THEMES = [
+  { value: "light", icon: Sun, label: "Light theme" },
+  { value: "dark", icon: Moon, label: "Dark theme" },
+  { value: "system", icon: Monitor, label: "System theme" },
+];
+
+const ThemePills = ({ theme, setTheme }) => (
+  <div
+    role="radiogroup"
+    aria-label="Theme"
+    className="relative isolate hidden rounded-full bg-black/20 p-[3px] light:bg-slate-900/[0.06] xl:flex"
+  >
+    <GlidingPill
+      activeKey={theme}
+      memoryKey="theme"
+      className="rounded-full bg-white/10 light:bg-white light:shadow-sm"
+    />
+    {THEMES.map(({ value, icon: Icon, label }) => (
+      <button
+        key={value}
+        type="button"
+        role="radio"
+        aria-checked={theme === value}
+        aria-label={label}
+        title={label}
+        onClick={() => setTheme(value)}
+        className={`flex h-[26px] w-[26px] items-center justify-center rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--btn-accent)] ${
+          theme === value
+            ? "text-[var(--btn-accent)]"
+            : "text-slate-400 hover:text-slate-100 light:text-slate-500 light:hover:text-slate-800"
+        }`}
+      >
+        <Icon size={14} />
+      </button>
+    ))}
+  </div>
+);
+
+const ThemeCycleButton = ({ theme, setTheme }) => {
+  const iconRef = useRef(null);
+  const index = THEMES.findIndex(({ value }) => value === theme);
+  const { icon: Icon, label } = THEMES[index];
+  const next = THEMES[(index + 1) % THEMES.length];
+
+  const handleClick = () => {
+    setTheme(next.value);
+    squash(iconRef.current, "icon");
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-label={`${label}. Switch to ${next.label.toLowerCase()}`}
+      title={label}
+      className="flex h-8 w-8 items-center justify-center rounded-full bg-black/20 text-[var(--btn-accent)] outline-none transition-colors duration-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[var(--btn-accent)] light:bg-slate-900/[0.06] light:hover:bg-slate-900/10 xl:hidden"
+    >
+      <span ref={iconRef}>
+        <Icon size={15} />
+      </span>
+    </button>
+  );
+};
+
+export const ThemeToggle = () => {
+  const { theme, setTheme, isThemeTogglingDisabled } = useTheme();
+  if (isThemeTogglingDisabled) return null;
+  return (
+    <div className="shrink-0">
+      <ThemePills theme={theme} setTheme={setTheme} />
+      <ThemeCycleButton theme={theme} setTheme={setTheme} />
     </div>
   );
-}
+};

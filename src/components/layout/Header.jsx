@@ -1,15 +1,17 @@
 import { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Users, Shield, Info, Trophy, Layers, ListOrdered } from "lucide-react";
+import { GlidingPill } from "components/ui/GlidingPill";
+import { ThemeToggle } from "components/ui/ThemeToggle";
 import { AccountMenu } from "features/auth/components/AccountMenu";
 import { linesPath } from "hooks/useLinesEnabled";
 import { draftPath, useDraftEnabled } from "hooks/useDraftEnabled";
 const SHOW_EXPANSION_NAV = false;
 const navLinkClassName = ({ isActive }) =>
   [
-    "inline-flex min-w-[5.5rem] items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-200 outline-none focus:outline-none focus-visible:outline-none",
+    "inline-flex items-center justify-center rounded-full px-3 py-2.5 xl:min-w-[5.5rem] xl:px-4 text-sm font-semibold transition-all duration-200 outline-none focus:outline-none focus-visible:outline-none",
     isActive
-      ? "bg-white/10 text-[#7ee340] light:bg-slate-900/10 light:text-[#2e6e14]"
+      ? "text-[#7ee340] light:text-[#2e6e14]"
       : "text-gray-300 hover:text-white hover:bg-white/5 light:text-slate-600 light:hover:text-slate-900 light:hover:bg-slate-900/5",
   ].join(" ");
 const bottomNavLinkClassName = ({ isActive }) =>
@@ -22,6 +24,7 @@ const bottomNavLinkClassName = ({ isActive }) =>
 export const Header = () => {
   const [isVisible, setIsVisible] = useState(true);
   const draftEnabled = useDraftEnabled();
+  const { pathname } = useLocation();
   useEffect(() => {
     let ticking = false;
     let lastY = window.pageYOffset;
@@ -90,7 +93,12 @@ export const Header = () => {
 
             <div className="hidden shrink-0 items-center gap-3 md:flex">
               <nav>
-                <ul className="flex items-center gap-2">
+                <ul className="relative isolate flex items-center gap-1">
+                  <GlidingPill
+                    activeKey={pathname}
+                    memoryKey="main-nav"
+                    className="rounded-full bg-white/10 light:bg-slate-900/10"
+                  />
                   <li>
                     <NavLink to="/players" className={navLinkClassName}>
                       Players
@@ -169,13 +177,13 @@ export const Header = () => {
                   </li>
                 </ul>
               </nav>
+              <ThemeToggle />
               <AccountMenu />
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
-              <div className="md:hidden">
-                <AccountMenu />
-              </div>
+            <div className="flex shrink-0 items-center gap-2 md:hidden">
+              <ThemeToggle />
+              <AccountMenu />
             </div>
           </div>
         </div>

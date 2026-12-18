@@ -204,7 +204,7 @@ export const TeamProspects = () => {
 
         {data && !error && (
           <div
-            className={`space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
+            className={`content-reveal space-y-4 transition-opacity ${loading ? "opacity-60" : ""}`}
           >
             {prospects.map((prospect) => (
               <div

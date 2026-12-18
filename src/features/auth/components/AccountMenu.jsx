@@ -34,8 +34,7 @@ import {
   bookmarkHref,
   draftNavTarget,
 } from "features/account/utils/savedItems";
-import { ThemeToggle } from "components/ui/ThemeToggle";
-import { useTheme } from "providers/ThemeContext";
+import { SkeletonHandoff } from "components/ui/SkeletonHandoff";
 import { ConfirmDialog } from "components/ui/ConfirmDialog";
 const MAX_INLINE = 3;
 const initialsFromUser = (user) => {
@@ -48,9 +47,8 @@ const initialsFromUser = (user) => {
   if (parts.length === 0) return null;
   return (parts[0][0] + (parts[1]?.[0] || "")).toUpperCase();
 };
-export const AccountMenu = () => {
-  const { user, loading, bookmarks, drafts, openAuth } = useAuth();
-  const { setTheme } = useTheme();
+const AccountMenuContent = () => {
+  const { user, bookmarks, drafts, openAuth } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [confirmDraft, setConfirmDraft] = useState(null);
@@ -93,11 +91,6 @@ export const AccountMenu = () => {
       window.removeEventListener("scroll", updateRect, true);
     };
   }, [open, updateRect]);
-  if (loading) {
-    return (
-      <div className="h-10 w-10 shrink-0 animate-pulse rounded-full bg-white/10 light:bg-slate-900/10" />
-    );
-  }
   if (!user) {
     return (
       <button
@@ -291,21 +284,11 @@ export const AccountMenu = () => {
 
             <Divider />
 
-            <div className="flex items-center justify-between px-3 py-2">
-              <span className="text-xs font-bold text-gray-500">
-                Theme
-              </span>
-              <ThemeToggle showLabel={false} />
-            </div>
-
-            <Divider />
-
             <div className="p-1">
               <button
                 type="button"
                 onClick={async () => {
                   setOpen(false);
-                  setTheme("system");
                   await logOut();
                 }}
                 className="flex w-full items-center gap-2 rounded-[16px] px-3 py-2.5 text-left text-sm font-semibold text-rose-400 transition-colors hover:bg-rose-500/10 light:text-rose-600"
@@ -326,6 +309,21 @@ export const AccountMenu = () => {
         onConfirm={confirmDelete}
       />
     </div>
+  );
+};
+
+export const AccountMenu = () => {
+  const { loading } = useAuth();
+  return (
+    <SkeletonHandoff
+      loading={loading}
+      className="shrink-0"
+      skeleton={
+        <div className="h-10 w-10 animate-pulse rounded-full bg-white/10 light:bg-slate-900/10" />
+      }
+    >
+      <AccountMenuContent />
+    </SkeletonHandoff>
   );
 };
 const Divider = () => (

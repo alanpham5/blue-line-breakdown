@@ -115,7 +115,7 @@ export const PwhlTeam = () => {
 
       {data?.preseason && (
         <div
-          className={`space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}
+          className={`content-reveal space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}
         >
           <PwhlPreseasonTeam
             data={data}
@@ -126,7 +126,7 @@ export const PwhlTeam = () => {
 
       {data && !data.preseason && (
         <div
-          className={`space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}
+          className={`content-reveal space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}
         >
           <div className="grid items-stretch gap-5 lg:grid-cols-[1fr_360px]">
             <PwhlTeamHeader

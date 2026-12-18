@@ -16,6 +16,7 @@ import {
 } from "components/teamProfile/TeamProfileSections";
 import { TeamPlaystylePanel } from "components/teamProfile/TeamPlaystylePanel";
 import { TeamImpactPlayersSection } from "components/teamProfile/TeamImpactPlayersSection";
+import { LoadingOverlay } from "components/ui/LoadingOverlay";
 import { ShareableModal } from "components/ui/ShareableModal";
 import { BookmarkButton } from "components/ui/BookmarkButton";
 import { ENTITY_TYPES } from "lib/firebase/firestore";
@@ -244,16 +245,7 @@ export const TeamSummary = ({ enablePageLoadAnimations = true }) => {
 
   return (
     <div className="min-h-screen ice-background px-4 pb-10 pt-5 text-white light:text-gray-900 sm:px-6 sm:py-8">
-      {loadingData && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/72 backdrop-blur-sm light:bg-black/30">
-          <div className="liquid-glass-strong rounded-[30px] p-8 text-center">
-            <Loader2 className="mx-auto mb-4 h-12 w-12 animate-spin text-sky-300 light:text-sky-600" />
-            <p className="text-lg font-medium text-white light:text-gray-900">
-              Loading team profile…
-            </p>
-          </div>
-        </div>
-      )}
+      <LoadingOverlay open={loadingData} message="Loading team profile…" />
 
       <div className="mx-auto max-w-6xl">
         <Header />
@@ -321,7 +313,7 @@ export const TeamSummary = ({ enablePageLoadAnimations = true }) => {
         )}
 
         {hasSearched && teamSummaryData && !loadingData && (
-          <main className="relative z-0 mt-8 space-y-6 sm:space-y-8">
+          <main className="content-reveal relative z-0 mt-8 space-y-6 sm:space-y-8">
             <div className="grid items-stretch gap-5 xl:grid-cols-[minmax(0,2.55fr)_minmax(365px,1fr)]">
               <section
                 className="team-card-surface liquid-glass min-h-[190px] overflow-hidden rounded-[32px] px-5 py-5 sm:px-7"

@@ -276,7 +276,7 @@ export const PwhlRoster = () => {
 
       {data && (
         <div
-          className={`space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}
+          className={`content-reveal space-y-5 transition-opacity ${loading ? "opacity-60" : ""}`}
         >
           <section className="liquid-glass-strong flex flex-col items-center gap-5 rounded-[32px] px-6 py-6 md:flex-row">
             <img
