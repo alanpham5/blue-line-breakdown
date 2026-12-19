@@ -209,9 +209,6 @@ const defensiveQuality = [
     label: "Takeaways",
     components: [
       { label: "Takeaways per 60", influence: 3 },
-      { label: "Takeaway-to-giveaway balance", influence: 2 },
-      { label: "Fewer giveaways per 60", influence: 1 },
-      { label: "Fewer D-zone giveaways per 60", influence: 1 },
     ],
   },
   {
