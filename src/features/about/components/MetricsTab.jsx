@@ -166,7 +166,7 @@ const offensiveQuality = [
       { label: "Primary assists per 60", influence: 3 },
       { label: "Created xG per 60", influence: 2 },
       { label: "Relative on-ice xGF per 60", influence: 2 },
-      { label: "Rebound-created xG per 60", influence: 1 },
+      { label: "Rebound and tip xG per 60", influence: 1 },
     ],
   },
   {
