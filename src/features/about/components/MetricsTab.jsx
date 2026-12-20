@@ -65,7 +65,7 @@ const impactFactors = [
   {
     title: "Production",
     accent: "emerald",
-    body: "What ends up on the scoresheet. Actual totals count, so a truly huge season stands apart from a very good one.",
+    body: "What ends up on the scoresheet. Totals count, so a truly huge season stands apart from a very good one. For defensemen, 5-on-5 assists are the number expected from the chances their teammates had, so missed chances still earn credit.",
     inputs: ["Goals", "Assists", "Points", "Points Per Game", "Games Played"],
   },
   {
@@ -694,8 +694,8 @@ export const MetricsTab = () => {
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
           Tilt accounts for teammates, opponents, limited ice time and the
           previous season in the same way as SVA. It is available from 2009-10,
-          the first season with event locations, and is not included in the
-          impact rating.
+          the first season with event locations. Tilt and SVA count equally in
+          the impact rating for defensemen, and neither counts for forwards.
         </p>
       </SectionCard>
 
