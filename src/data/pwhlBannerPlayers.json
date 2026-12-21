@@ -1,23 +1,30 @@
 [
   {
-    "playerId": 28,
-    "name": "Ann-Renée Desbiens",
-    "team": "MTL",
-    "headshot": "https://assets.leaguestat.com/pwhl/240x240/28.jpg",
-    "impactPercentile": 100
-  },
-  {
     "playerId": 12,
     "name": "Megan Keller",
     "team": "BOS",
     "headshot": "https://assets.leaguestat.com/pwhl/240x240/12.jpg",
-    "impactPercentile": 99.5
+    "impactPercentile": 99.4
   },
   {
-    "playerId": 21,
-    "name": "Taylor Fox",
+    "playerId": 23,
+    "name": "Kelly Pannek",
     "team": "MIN",
-    "headshot": "https://assets.leaguestat.com/pwhl/240x240/21.jpg",
-    "impactPercentile": 96
+    "headshot": "https://assets.leaguestat.com/pwhl/240x240/23.jpg",
+    "impactPercentile": 97.7
+  },
+  {
+    "playerId": 28,
+    "name": "Ann-Renée Desbiens",
+    "team": "MTL",
+    "headshot": "https://assets.leaguestat.com/pwhl/240x240/28.jpg",
+    "impactPercentile": 96.2
+  },
+  {
+    "playerId": 246,
+    "name": "Haley Winn",
+    "team": "BOS",
+    "headshot": "https://assets.leaguestat.com/pwhl/240x240/246.jpg",
+    "impactPercentile": 95.4
   }
 ]
