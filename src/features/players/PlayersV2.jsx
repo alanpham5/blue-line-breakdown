@@ -12,6 +12,7 @@ import { SwitchTrack } from "components/ui/SwitchTrack";
 import { apiService } from "lib/api/apiService";
 import { buildPageTitle, trackEvent, trackPageView } from "lib/analytics";
 import { playerUtils } from "utils/playerUtils";
+import { withMostGamesTeam } from "features/players/components/careerBest";
 import { CareerSeasonsTable } from "features/players/components/CareerSeasonsTable";
 import { CountingStats } from "features/players/components/CountingStats";
 import { EdgeStats } from "features/players/components/EdgeStats";
@@ -104,6 +105,8 @@ export const PlayersV2 = () => {
   const onIceRating = (
     <OnIceRatingRow
       player={playerData?.player}
+      careerSeasons={isCareer ? playerData.seasons : null}
+      currentSeason={currentSeason}
       selectedKey={onIceRatingKey}
       onSelect={setOnIceRatingKey}
       note={onIceRatingNote}
@@ -467,7 +470,14 @@ export const PlayersV2 = () => {
                 <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-stretch">
                   <div className="w-full min-w-0 lg:flex lg:flex-1">
                     <PlayerHeader
-                      player={playerData.player}
+                      player={
+                        isCareer
+                          ? withMostGamesTeam(
+                              playerData.player,
+                              playerData.seasons
+                            )
+                          : playerData.player
+                      }
                       biometrics={playerData.biometrics}
                       isCareer={isCareer}
                       combined={combined}
@@ -479,6 +489,7 @@ export const PlayersV2 = () => {
                     {isCareer ? (
                       <ImpactTrendCard
                         trend={playerData.impactTrend}
+                        seasons={playerData.seasons}
                         currentSeason={currentSeason}
                         role={playerData.player.role}
                         onIceRating={onIceRating}
@@ -614,6 +625,7 @@ export const PlayersV2 = () => {
               currentSeason={currentSeason}
               onIceRatingKey={onIceRatingKey}
               impactTrend={playerData.impactTrend}
+              seasons={playerData.seasons}
               player={playerData.player}
               biometrics={playerData.biometrics}
               tendencies={playerData.tendencies}

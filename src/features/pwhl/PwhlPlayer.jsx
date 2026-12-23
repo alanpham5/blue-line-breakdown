@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
 import { ShareableModal } from "components/ui/ShareableModal";
+import { withMostGamesTeam } from "features/players/components/careerBest";
 import { CountingStats } from "features/players/components/CountingStats";
 import { ImpactTrendCard } from "features/players/components/ImpactTrendCard";
 import { PlayerQualityCard } from "features/players/components/PlayerQualityCard";
@@ -203,7 +204,11 @@ export const PwhlPlayer = () => {
               <div className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-stretch">
                 <div className="w-full min-w-0 lg:flex lg:flex-1">
                   <PwhlPlayerHeader
-                    player={data.player}
+                    player={
+                      isCareer
+                        ? withMostGamesTeam(data.player, data.seasons)
+                        : data.player
+                    }
                     biometrics={data.biometrics}
                     isCareer={isCareer}
                     onShareClick={() => setSharing(true)}
@@ -213,6 +218,7 @@ export const PwhlPlayer = () => {
                   {isCareer ? (
                     <ImpactTrendCard
                       trend={data.impactTrend}
+                      seasons={data.seasons}
                       role={data.player.role}
                       tooltipTitle="PWHL Player Impact"
                       onSeasonClick={changeSeason}

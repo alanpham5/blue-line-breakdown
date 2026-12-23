@@ -11,6 +11,7 @@ import {
   onIceRatingsFor,
   selectedOnIceRating,
 } from "features/players/components/onIceRatings";
+import { BEST_SEASON_NOTE } from "features/players/components/careerBest";
 import { getOrdinal } from "utils/ordinal";
 
 const RatingSwitch = ({ ratings, selectedKey, onSelect }) => (
@@ -78,12 +79,19 @@ const RatingInfo = ({ rating, note }) => (
   </Tooltip>
 );
 
-export const OnIceRatingRow = ({ player, selectedKey, onSelect, note }) => {
-  const ratings = onIceRatingsFor(player);
+export const OnIceRatingRow = ({
+  player,
+  careerSeasons = null,
+  currentSeason = null,
+  selectedKey,
+  onSelect,
+  note,
+}) => {
+  const ratings = onIceRatingsFor(player, careerSeasons, currentSeason);
   const rating = selectedOnIceRating(ratings, selectedKey);
   if (!rating) return null;
   return (
-    <div className="mt-2 flex w-full min-w-0 items-center justify-between gap-2 border-t border-white/10 pt-2.5 light:border-slate-200 sm:mt-3 sm:pt-3">
+    <div className="mt-2 flex w-full min-w-0 items-center justify-between gap-2 border-t border-white/10 pt-2 light:border-slate-200">
       <div className="flex shrink-0 items-center gap-1.5 text-gray-400 light:text-gray-500 sm:gap-2">
         <ArrowRightLeft className="h-4 w-4 text-[#7dcb48]" />
         {ratings.length > 1 ? (
@@ -95,24 +103,34 @@ export const OnIceRatingRow = ({ player, selectedKey, onSelect, note }) => {
         ) : (
           <span className="text-xs font-semibold">{rating.label}</span>
         )}
-        <RatingInfo rating={rating} note={note} />
+        <RatingInfo
+          rating={rating}
+          note={rating.bestLabel ? BEST_SEASON_NOTE : note}
+        />
       </div>
-      <div className="flex items-baseline gap-2 whitespace-nowrap tabular-nums">
-        <span className="text-xl font-bold tracking-display text-white light:text-gray-900 sm:text-[1.4rem]">
-          {formatSignedValue(rating.value)}
-          {rating.unit && (
-            <span className="ml-1 text-xs font-semibold text-gray-400 light:text-gray-500">
-              {rating.unit}
+      <div className="shrink-0 text-right">
+        <div className="flex items-baseline justify-end gap-2 whitespace-nowrap tabular-nums">
+          <span className="text-xl font-bold leading-none tracking-display text-white light:text-gray-900 sm:text-[1.4rem] sm:leading-none">
+            {formatSignedValue(rating.value)}
+            {rating.unit && (
+              <span className="ml-1 text-xs font-semibold text-gray-400 light:text-gray-500">
+                {rating.unit}
+              </span>
+            )}
+          </span>
+          {rating.percentile != null && (
+            <span
+              className="text-sm font-bold"
+              style={{ color: percentileColor(rating.percentile) }}
+            >
+              {getOrdinal(rating.percentile)}
             </span>
           )}
-        </span>
-        {rating.percentile != null && (
-          <span
-            className="text-sm font-bold"
-            style={{ color: percentileColor(rating.percentile) }}
-          >
-            {getOrdinal(rating.percentile)}
-          </span>
+        </div>
+        {rating.bestLabel && (
+          <div className="mt-0.5 text-xs font-semibold leading-tight text-gray-400 light:text-gray-500">
+            {rating.bestLabel}
+          </div>
         )}
       </div>
     </div>

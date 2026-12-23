@@ -2,6 +2,7 @@ import {
   SHIFT_VALUE_TITLE,
   TILT_TITLE,
 } from "../leaderboard/leaderboardConfig";
+import { bestSeasonLabel, topQualifiedSeason } from "./careerBest";
 
 export const DEFAULT_ON_ICE_RATING = "tilt";
 
@@ -28,12 +29,21 @@ const ON_ICE_RATINGS = [
   },
 ];
 
-export const onIceRatingsFor = (player) =>
-  ON_ICE_RATINGS.filter(({ key }) => player?.[key] != null).map((rating) => ({
-    ...rating,
-    value: player[rating.key],
-    percentile: player[rating.percentileKey],
-  }));
+export const onIceRatingsFor = (
+  player,
+  careerSeasons = null,
+  currentSeason = null
+) =>
+  ON_ICE_RATINGS.filter(({ key }) => player?.[key] != null).map((rating) => {
+    const best = topQualifiedSeason(careerSeasons, rating.key);
+    const source = best || player;
+    return {
+      ...rating,
+      value: source[rating.key],
+      percentile: source[rating.percentileKey],
+      bestLabel: best ? bestSeasonLabel(best.season, currentSeason) : null,
+    };
+  });
 
 export const selectedOnIceRating = (ratings, selectedKey) =>
   ratings.find(({ key }) => key === selectedKey) || ratings[0] || null;

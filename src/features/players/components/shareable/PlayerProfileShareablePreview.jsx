@@ -1,3 +1,4 @@
+import { withMostGamesTeam } from "features/players/components/careerBest";
 import {
   PwhlSpotlightShareColumnEntry,
   PwhlSpotlightShareRowEntry,
@@ -212,13 +213,19 @@ export const PlayerProfileShareablePreview = ({
   pwhlSpotlight = null,
   isCareer = false,
   impactTrend = [],
+  seasons = [],
   combined = null,
   currentSeason = null,
   onIceRatingKey,
 }) => {
   const isGoalie = player.position === "G";
   const onIceRating = (
-    <OnIceRatingRowCompact player={player} selectedKey={onIceRatingKey} />
+    <OnIceRatingRowCompact
+      player={player}
+      careerSeasons={isCareer ? seasons : null}
+      currentSeason={currentSeason}
+      selectedKey={onIceRatingKey}
+    />
   );
   return (
     <div
@@ -279,7 +286,7 @@ export const PlayerProfileShareablePreview = ({
       >
         <div className="grid grid-cols-[2.15fr_1fr] gap-3.5">
           <PlayerHeaderCompact
-            player={player}
+            player={isCareer ? withMostGamesTeam(player, seasons) : player}
             biometrics={biometrics}
             isCareer={isCareer}
             combined={combined}
@@ -288,6 +295,7 @@ export const PlayerProfileShareablePreview = ({
           {isCareer ? (
             <ImpactTrendCardCompact
               trend={impactTrend}
+              seasons={seasons}
               role={player.role}
               onIceRating={onIceRating}
               currentSeason={currentSeason}

@@ -4,12 +4,12 @@ import { useTheme } from "providers/ThemeContext";
 import {
   ImpactTrendChart,
   TREND_PALETTES,
-  formatShortSeason,
-  latestRatedPoint,
+  careerHeadlineRating,
 } from "features/players/components/ImpactTrendChart";
 
 export const ImpactTrendCard = ({
   trend = [],
+  seasons = [],
   role,
   onIceRating = null,
   currentSeason = null,
@@ -18,11 +18,11 @@ export const ImpactTrendCard = ({
   tooltipText = "Each point is that season's impact percentile against eligible players at the same position.",
 }) => {
   const { actualTheme } = useTheme();
-  const latest = latestRatedPoint(trend);
+  const headline = careerHeadlineRating(seasons, trend, currentSeason);
 
   return (
     <div
-      className="liquid-glass-strong liquid-glass-animate flex h-full w-full flex-col rounded-[32px] p-4 sm:p-5"
+      className="liquid-glass-strong liquid-glass-animate flex h-full w-full flex-col rounded-[32px] p-4 sm:px-5 sm:py-4"
       style={{ position: "static", overflow: "visible" }}
     >
       <div className="flex w-full min-w-0 items-center gap-3">
@@ -57,22 +57,23 @@ export const ImpactTrendCard = ({
             </button>
           </Tooltip>
         </div>
-        {latest && (
+        {headline && (
           <div className="shrink-0 text-right">
             <div className="text-[1.6rem] font-bold leading-none tracking-display text-white light:text-gray-900 sm:text-[1.8rem]">
-              {latest.impactPercentile.toFixed(1)}
+              {headline.impactPercentile.toFixed(1)}
             </div>
             <div className="mt-1 text-xs font-semibold text-gray-400 light:text-gray-500">
-              {formatShortSeason(latest.season, currentSeason)}
+              {headline.label}
             </div>
           </div>
         )}
       </div>
 
-      <div className="mt-2 flex flex-1 items-center">
+      <div className="mt-1 flex flex-1 items-center">
         <ImpactTrendChart
           trend={trend}
           currentSeason={currentSeason}
+          highlightedSeason={headline?.season}
           palette={TREND_PALETTES[actualTheme] || TREND_PALETTES.dark}
           onSeasonClick={onSeasonClick}
         />
@@ -80,7 +81,7 @@ export const ImpactTrendCard = ({
 
       {onIceRating}
       {role && (
-        <div className="mt-2 flex min-w-0 items-center justify-between gap-3 border-t border-white/10 pt-2.5 light:border-slate-200 sm:mt-3 sm:pt-3">
+        <div className="mt-2 flex min-w-0 items-center justify-between gap-3 border-t border-white/10 pt-2 light:border-slate-200">
           <div className="flex shrink-0 items-center gap-2 text-gray-400 light:text-gray-500">
             <User className="h-4 w-4 text-sky-300 light:text-sky-600" />
             <span className="text-xs font-semibold">Career Role</span>

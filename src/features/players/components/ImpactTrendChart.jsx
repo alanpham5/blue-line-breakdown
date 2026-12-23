@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
+import {
+  bestSeasonLabel,
+  formatShortSeason,
+  topQualifiedSeason,
+} from "features/players/components/careerBest";
 import { playerUtils } from "utils/playerUtils";
 
 const CHART_WIDTH = 320;
-const CHART_HEIGHT = 104;
+const CHART_HEIGHT = 80;
 const PLOT_LEFT = 26;
 const PLOT_RIGHT = CHART_WIDTH - 20;
 const PLOT_TOP = 18;
-const PLOT_BOTTOM = CHART_HEIGHT - 22;
+const PLOT_BOTTOM = CHART_HEIGHT - 20;
 const GRID_VALUES = [0, 50, 100];
 const LINE_COLOR = "#7dcb48";
 const FONT_FAMILY =
@@ -18,7 +23,7 @@ export const TREND_PALETTES = {
     axisText: "#6b7280",
     valueText: "#ffffff",
     seasonText: "#9ca3af",
-    latestSeasonText: "#e5e7eb",
+    highlightedSeasonText: "#e5e7eb",
     dotFill: "#10160c",
   },
   light: {
@@ -26,20 +31,31 @@ export const TREND_PALETTES = {
     axisText: "#9ca3af",
     valueText: "#111827",
     seasonText: "#6b7280",
-    latestSeasonText: "#374151",
+    highlightedSeasonText: "#374151",
     dotFill: "#ffffff",
   },
 };
 
-export const formatShortSeason = (season, currentSeason = null) =>
-  playerUtils.isCurrentSeason(season, currentSeason)
-    ? "Current"
-    : `${String(season).slice(2)}-${String(season + 1).slice(2)}`;
-
 const hasValue = (point) => typeof point.impactPercentile === "number";
 
-export const latestRatedPoint = (trend = []) =>
-  [...trend].reverse().find(hasValue);
+const latestRatedPoint = (trend) => [...trend].reverse().find(hasValue);
+
+export const careerHeadlineRating = (
+  seasons = [],
+  trend = [],
+  currentSeason = null
+) => {
+  const top = topQualifiedSeason(seasons, "impactPercentile");
+  const rated = top || latestRatedPoint(trend);
+  if (!rated) return null;
+  return {
+    season: rated.season,
+    impactPercentile: rated.impactPercentile,
+    label: top
+      ? bestSeasonLabel(rated.season, currentSeason)
+      : formatShortSeason(rated.season, currentSeason),
+  };
+};
 
 const describePoint = (point) =>
   [
@@ -86,6 +102,7 @@ export const ImpactTrendChart = ({
   trend = [],
   palette = TREND_PALETTES.dark,
   currentSeason = null,
+  highlightedSeason = null,
   onSeasonClick,
   animate = true,
   className = "",
@@ -101,7 +118,6 @@ export const ImpactTrendChart = ({
     x: xFor(index, trend.length),
     y: hasValue(point) ? yFor(point.impactPercentile) : PLOT_BOTTOM,
   }));
-  const latest = [...points].reverse().find((point) => point.hasValue);
 
   return (
     <svg
@@ -154,7 +170,7 @@ export const ImpactTrendChart = ({
         />
       ))}
       {points.map((point) => {
-        const isLatest = point === latest;
+        const isHighlighted = point.season === highlightedSeason;
         const marks = (
           <g opacity={point.eligible ? 1 : 0.45}>
             <title>{describePoint(point)}</title>
@@ -163,7 +179,7 @@ export const ImpactTrendChart = ({
                 <circle
                   cx={point.x}
                   cy={point.y}
-                  r={isLatest ? 5 : 4}
+                  r={isHighlighted ? 5 : 4}
                   fill={palette.dotFill}
                   stroke={LINE_COLOR}
                   strokeWidth="2.5"
@@ -195,8 +211,12 @@ export const ImpactTrendChart = ({
               y={CHART_HEIGHT - 6}
               textAnchor="middle"
               fontSize="9"
-              fontWeight={isLatest ? "600" : "400"}
-              fill={isLatest ? palette.latestSeasonText : palette.seasonText}
+              fontWeight={isHighlighted ? "600" : "400"}
+              fill={
+                isHighlighted
+                  ? palette.highlightedSeasonText
+                  : palette.seasonText
+              }
             >
               {formatShortSeason(point.season, currentSeason)}
             </text>

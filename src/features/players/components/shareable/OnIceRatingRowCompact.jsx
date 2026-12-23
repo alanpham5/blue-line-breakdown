@@ -9,18 +9,31 @@ import {
 } from "features/players/components/onIceRatings";
 import { getOrdinal } from "utils/ordinal";
 
-export const OnIceRatingRowCompact = ({ player, selectedKey }) => {
-  const rating = selectedOnIceRating(onIceRatingsFor(player), selectedKey);
+export const OnIceRatingRowCompact = ({
+  player,
+  careerSeasons = null,
+  currentSeason = null,
+  selectedKey,
+}) => {
+  const rating = selectedOnIceRating(
+    onIceRatingsFor(player, careerSeasons, currentSeason),
+    selectedKey
+  );
   if (!rating) return null;
   return (
-    <div className="mt-3 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3">
+    <div className="mt-2 flex w-full items-center justify-between gap-3 border-t border-white/10 pt-2">
       <div className="flex items-center gap-2 text-gray-400">
         <ArrowRightLeft className="h-5 w-5 text-[#7dcb48]" />
         <span className="shareable-role-label text-base font-semibold">
           {rating.label}
         </span>
+        {rating.bestLabel && (
+          <span className="shareable-role-label whitespace-nowrap text-base font-medium text-gray-500">
+            {rating.bestLabel}
+          </span>
+        )}
       </div>
-      <div className="flex items-baseline gap-2">
+      <div className="flex shrink-0 items-baseline gap-2">
         <span className="shareable-role-value text-2xl font-bold leading-tight tabular-nums text-white">
           {formatSignedValue(rating.value)}
           {rating.unit && ` ${rating.unit}`}

@@ -1,3 +1,4 @@
+import { withMostGamesTeam } from "features/players/components/careerBest";
 import {
   Calendar,
   PieChart,
@@ -319,13 +320,14 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
       >
         <div className="grid grid-cols-[2.15fr_1fr] gap-3.5">
           <HeaderCard
-            player={player}
+            player={isCareer ? withMostGamesTeam(player, data.seasons) : player}
             biometrics={data.biometrics}
             isCareer={isCareer}
           />
           {isCareer ? (
             <ImpactTrendCardCompact
               trend={data.impactTrend}
+              seasons={data.seasons}
               role={player.role}
             />
           ) : (
