@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUp, ArrowDown, ChevronsUpDown } from "lucide-react";
 import { playerUtils } from "utils/playerUtils";
@@ -18,6 +18,7 @@ import {
   metricCellTitle,
   percentileTint,
 } from "./leaderboardConfig";
+import { shortRole } from "./roleFilter";
 
 const PAGE_SIZE = 25;
 
@@ -156,12 +157,15 @@ export const PlayerTable = ({
   accent = NHL_ACCENT,
   teamRelative = false,
   showGroupHeaders = false,
+  filterKey = "",
 }) => {
   const navigate = useNavigate();
   const { actualTheme } = useTheme();
   const isMobile = useIsMobile();
   const [sort, setSort] = useState({ key: "leaguePercentile", dir: "desc" });
   const [page, setPage] = useState(0);
+
+  useEffect(() => setPage(0), [filterKey]);
 
   const metricKeys = metricGroups.flatMap((group) => group.keys);
   const groupStarts = new Set(
@@ -170,7 +174,7 @@ export const PlayerTable = ({
   const spacingFor = (key) => (groupStarts.has(key) ? GROUP_SPACING : "");
   const onIceRatingColumns = showOnIceRatings ? ON_ICE_RATING_COLUMNS : [];
   const leadingColumns =
-    4 + (isMobile ? 0 : 1) + (showWeight ? 1 : 0) + onIceRatingColumns.length;
+    5 + (isMobile ? 0 : 1) + (showWeight ? 1 : 0) + onIceRatingColumns.length;
 
   const sortedPlayers = useMemo(() => {
     const getValue = (player) =>
@@ -271,6 +275,7 @@ export const PlayerTable = ({
                   accent={accent}
                 />
               )}
+              <th className="px-2 py-2 text-left font-semibold">Role</th>
               <SortHeader
                 label="GP"
                 title="Games Played"
@@ -358,6 +363,12 @@ export const PlayerTable = ({
                       {player.weight == null ? "-" : player.weight}
                     </td>
                   )}
+                  <td
+                    className="whitespace-nowrap px-2 py-2 text-left text-gray-300 light:text-slate-600"
+                    title={player.role || undefined}
+                  >
+                    {player.role ? shortRole(player.role) : "-"}
+                  </td>
                   <td className="px-2 py-2 text-right text-gray-300 light:text-slate-600">
                     {player.gamesPlayed == null ? "-" : player.gamesPlayed}
                   </td>

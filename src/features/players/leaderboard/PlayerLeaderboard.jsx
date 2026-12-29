@@ -17,6 +17,13 @@ import {
   playersForScope,
 } from "./teamRelative";
 
+import {
+  playersWithRoles,
+  roleOptions,
+  rolesFromParam,
+  rolesToParam,
+} from "./roleFilter";
+
 const ALL_TEAMS = "ALL";
 const EDGE_REFRESH_MS = 5000;
 const EDGE_MAX_REFRESHES = 30;
@@ -81,12 +88,24 @@ export const PlayerLeaderboard = () => {
   const team = teams.some((option) => option.code === teamParam)
     ? teamParam
     : ALL_TEAMS;
+  const availableRoles = useMemo(
+    () => roleOptions(data?.players || []),
+    [data]
+  );
+  const rolesParam = searchParams.get("roles");
+  const roles = useMemo(
+    () => rolesFromParam(rolesParam, availableRoles),
+    [rolesParam, availableRoles]
+  );
   const visiblePlayers = useMemo(() => {
-    const players = playersForScope(data?.players || [], scope);
+    const players = playersWithRoles(
+      playersForScope(data?.players || [], scope),
+      roles
+    );
     return team === ALL_TEAMS
       ? players
       : players.filter((player) => player.team === team);
-  }, [data, team, scope]);
+  }, [data, team, scope, roles]);
 
   useEffect(() => {
     if (!edgePending || edgeRefreshesRef.current >= EDGE_MAX_REFRESHES) {
@@ -126,6 +145,14 @@ export const PlayerLeaderboard = () => {
     setSearchParams(params);
   };
 
+  const handleRolesChange = (value) => {
+    const params = new URLSearchParams(searchParams);
+    const next = rolesToParam(value);
+    if (next === null) params.delete("roles");
+    else params.set("roles", next);
+    setSearchParams(params);
+  };
+
   const handleScopeChange = (value) => {
     const params = new URLSearchParams(searchParams);
     if (value === LEAGUE_SCOPE) params.delete("scope");
@@ -137,6 +164,7 @@ export const PlayerLeaderboard = () => {
     const params = new URLSearchParams(searchParams);
     params.set("position", value);
     params.delete("season");
+    params.delete("roles");
     setSearchParams(params);
   };
 
@@ -163,7 +191,7 @@ export const PlayerLeaderboard = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               <AppSelect
                 placeholder="Position"
                 value={position}
@@ -201,6 +229,21 @@ export const PlayerLeaderboard = () => {
                   </option>
                 ))}
               </AppSelect>
+              <AppSelect
+                multiple
+                placeholder="Role"
+                clearLabel="All roles"
+                value={roles}
+                onChange={(e) => handleRolesChange(e.target.value)}
+                disabled={availableRoles.length === 0}
+                className={sharedFieldClassName}
+              >
+                {availableRoles.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </AppSelect>
             </div>
           </div>
 
@@ -231,13 +274,16 @@ export const PlayerLeaderboard = () => {
                 position={data.position}
                 teamRelative={scope === TEAM_SCOPE}
                 showGroupHeaders
+                filterKey={`${team}|${roles.join()}`}
               />
             </>
           )}
 
           {!loading && !error && data && visiblePlayers.length === 0 && (
             <div className="liquid-glass rounded-[28px] px-5 py-10 text-center text-gray-300 light:text-slate-600 fade-in-up">
-              No players available for this season.
+              {roles.length > 0
+                ? "No players match these filters."
+                : "No players available for this season."}
             </div>
           )}
         </div>

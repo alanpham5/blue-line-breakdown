@@ -10,6 +10,12 @@ import {
   percentileScopeFromParam,
   playersForScope,
 } from "features/players/leaderboard/teamRelative";
+import {
+  playersWithRoles,
+  roleOptions,
+  rolesFromParam,
+  rolesToParam,
+} from "features/players/leaderboard/roleFilter";
 import { pwhlApi } from "features/pwhl/api";
 import {
   POSITION_PLURALS,
@@ -120,12 +126,24 @@ export const PwhlLeaders = () => {
 
   const teams = useMemo(() => (data ? teamOptions(data.players) : []), [data]);
   const team = teams.includes(teamParam) ? teamParam : ALL_TEAMS;
+  const availableRoles = useMemo(
+    () => roleOptions(data?.players || []),
+    [data]
+  );
+  const rolesParam = searchParams.get("roles");
+  const roles = useMemo(
+    () => rolesFromParam(rolesParam, availableRoles),
+    [rolesParam, availableRoles]
+  );
   const players = useMemo(() => {
-    const rows = playersForScope(data?.players || [], scope);
+    const rows = playersWithRoles(
+      playersForScope(data?.players || [], scope),
+      roles
+    );
     return team === ALL_TEAMS
       ? rows
       : rows.filter((player) => player.team === team);
-  }, [data, team, scope]);
+  }, [data, team, scope, roles]);
 
   const setParam = (key, value, reset = []) => {
     const params = new URLSearchParams(searchParams);
@@ -151,12 +169,16 @@ export const PwhlLeaders = () => {
             onChange={(value) => setParam("scope", value)}
           />
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <AppSelect
             placeholder="Position"
             value={position}
             onChange={(event) =>
-              setParam("position", event.target.value, ["season", "team"])
+              setParam("position", event.target.value, [
+                "season",
+                "team",
+                "roles",
+              ])
             }
             className={fieldClassName}
           >
@@ -178,21 +200,34 @@ export const PwhlLeaders = () => {
               </option>
             ))}
           </AppSelect>
-          <div className="col-span-2 sm:col-span-1">
-            <AppSelect
-              placeholder="Team"
-              value={team}
-              onChange={(event) => setParam("team", event.target.value)}
-              className={fieldClassName}
-            >
-              <option value={ALL_TEAMS}>All teams</option>
-              {teams.map((code) => (
-                <option key={code} value={code}>
-                  {code}
-                </option>
-              ))}
-            </AppSelect>
-          </div>
+          <AppSelect
+            placeholder="Team"
+            value={team}
+            onChange={(event) => setParam("team", event.target.value)}
+            className={fieldClassName}
+          >
+            <option value={ALL_TEAMS}>All teams</option>
+            {teams.map((code) => (
+              <option key={code} value={code}>
+                {code}
+              </option>
+            ))}
+          </AppSelect>
+          <AppSelect
+            multiple
+            placeholder="Role"
+            clearLabel="All roles"
+            value={roles}
+            onChange={(e) => setParam("roles", rolesToParam(e.target.value))}
+            disabled={availableRoles.length === 0}
+            className={fieldClassName}
+          >
+            {availableRoles.map((role) => (
+              <option key={role} value={role}>
+                {role}
+              </option>
+            ))}
+          </AppSelect>
         </div>
       </div>
 
@@ -222,11 +257,16 @@ export const PwhlLeaders = () => {
             accent={ACCENT}
             teamRelative={scope === TEAM_SCOPE}
             showGroupHeaders
+            filterKey={roles.join()}
           />
         </div>
       )}
       {data && !loading && players.length === 0 && (
-        <PwhlMessage>No players available for this season.</PwhlMessage>
+        <PwhlMessage>
+          {roles.length > 0
+            ? "No players match these filters."
+            : "No players available for this season."}
+        </PwhlMessage>
       )}
     </PwhlLayout>
   );
