@@ -8,7 +8,10 @@ import {
   X,
 } from "lucide-react";
 import { AppSelect } from "components/ui/AppSelect";
-import { getArchetypeBadge } from "features/players/components/ArchetypeBadge";
+import {
+  getArchetypeBadge,
+  getArchetypeNames,
+} from "features/players/components/ArchetypeBadge";
 import { useTheme } from "providers/ThemeContext";
 import { playerUtils } from "utils/playerUtils";
 import SantaHat from "components/ui/SantaHat";
@@ -121,7 +124,9 @@ const PlayerBio = ({ player, biometrics }) => {
   const weight = toNumber(biometrics?.weight);
   return (
     <div className="relative mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-medium text-gray-300 light:text-gray-600 sm:text-sm export:text-base">
-      {biometrics?.height && <BioItem icon={Ruler}>{biometrics.height}</BioItem>}
+      {biometrics?.height && (
+        <BioItem icon={Ruler}>{biometrics.height}</BioItem>
+      )}
       {weight != null && (
         <BioItem icon={Scale}>{Math.round(weight)} lb</BioItem>
       )}
@@ -189,9 +194,9 @@ const PlayerHalf = ({ entry, index, onRemove, onSeasonChange, shareable }) => {
   }
 
   const { player, biometrics } = entry.data;
-  const archetypes = (player.archetypes || [])
-    .map(getArchetypeBadge)
-    .slice(0, 3);
+  const archetypes = getArchetypeNames(player.archetypes).map(
+    getArchetypeBadge
+  );
   const mirrored = index === 1;
   const theme = shareable ? "dark" : actualTheme;
 

@@ -2,7 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, Ruler } from "lucide-react";
 import { ShareButton } from "features/pwhl/components/PwhlShareButton";
-import { ArchetypeBadge } from "features/players/components/ArchetypeBadge";
+import {
+  ArchetypeBadge,
+  getArchetypeNames,
+} from "features/players/components/ArchetypeBadge";
 import { useTheme } from "providers/ThemeContext";
 import { playerUtils } from "utils/playerUtils";
 import {
@@ -158,6 +161,7 @@ export const PwhlPlayerHeader = ({
       ? null
       : teamPath(player.team, isCareer ? undefined : player.season);
   const teamName = player.teamName || player.team;
+  const archetypes = getArchetypeNames(player.archetypes);
   return (
     <div className="liquid-glass-strong relative flex h-full w-full overflow-hidden rounded-[32px] px-5 py-6 sm:px-7">
       {onShareClick && (
@@ -227,9 +231,9 @@ export const PwhlPlayerHeader = ({
               )}
             </div>
           )}
-          {player.archetypes?.length > 0 && (
+          {archetypes.length > 0 && (
             <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-              {player.archetypes.map((archetype) => (
+              {archetypes.map((archetype) => (
                 <ArchetypeBadge key={archetype} archetype={archetype} />
               ))}
             </div>

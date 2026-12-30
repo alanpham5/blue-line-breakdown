@@ -15,6 +15,7 @@ import {
   getCountingStatsOrder,
   isGoalieStats,
 } from "features/players/components/CountingStats";
+import { getArchetypeNames } from "features/players/components/ArchetypeBadge";
 import { PlayerQualityCard } from "features/players/components/PlayerQualityCard";
 import { PlayerTendenciesCard } from "features/players/components/PlayerTendenciesCard";
 import { ImpactTrendCardCompact } from "features/players/components/shareable/ImpactTrendCardCompact";
@@ -95,6 +96,7 @@ const BrandRail = () => (
 
 const HeaderCard = ({ player, biometrics, isCareer }) => {
   const seasonText = playerSeasonLabel(player);
+  const archetypes = getArchetypeNames(player.archetypes);
   return (
     <div className="liquid-glass-strong flex min-w-0 items-center gap-6 rounded-[28px] px-6 py-5">
       <Headshot
@@ -131,9 +133,9 @@ const HeaderCard = ({ player, biometrics, isCareer }) => {
             </span>
           )}
         </div>
-        {player.archetypes?.length > 0 && (
+        {archetypes.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
-            {player.archetypes.map((archetype) => (
+            {archetypes.map((archetype) => (
               <span
                 key={archetype}
                 className="rounded-full border border-violet-300/30 bg-violet-500/15 px-3 py-1 text-[1rem] font-semibold text-violet-100"

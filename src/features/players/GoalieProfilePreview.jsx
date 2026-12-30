@@ -21,7 +21,7 @@ const exampleGoalie = {
   age: 31,
   warPercentile: 99.4,
   role: "Elite Starter",
-  archetypes: ["Big Save Machine", "Workhorse"],
+  archetypes: ["Big Save Machine", "Dead Stop"],
 };
 
 const exampleBiometrics = { height: `6' 4"`, weight: 207 };

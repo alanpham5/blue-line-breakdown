@@ -105,20 +105,21 @@ const impactFactors = [
 ];
 
 const archetypeCriteria = {
-  "Lamp Lighter": "Goals ≥ 80th",
-  Magician: "Assists or setup xG ≥ 80th",
-  "200-Foot Player": "Offense and defense scores ≥ 70",
-  Quarterback: "Assists or setup xG ≥ 80th",
-  "Big Shot": "Goals ≥ 80th",
-  "Stay at Home": "Corsi % ≤ 25th",
+  "Lamp Lighter": "Goals per game ≥ 90th",
+  Magician: "Assists per game ≥ 90th",
+  "Penalty Killer": "Penalty-kill time ≥ 80th",
+  "Zone Breaker": "Adjusted zone entries ≥ 80th",
+  Pickpocket: "Takeaways ≥ 80th",
+  "Safe Hands": "Fewest giveaways, ≥ 80th",
+  "Net Front": "Closest average shot ≥ 80th",
+  Activator: "Closest average shot ≥ 80th",
   Blockaholic: "Blocks per shot attempt against ≥ 80th",
   "Battering Ram": "Hits per 60 defending min ≥ 80th",
   Fisticuffs: "Major penalties ≥ 90th",
   Racehorse: "Top speed + 20 mph bursts ≥ 80th",
-  "Big Save Machine": "High-danger saves ≥ 80th",
+  "Big Save Machine": "High-danger Sv% ≥ 80th",
   "Big Wall": "Height and Sv% ≥ 75th, few freezes",
   "Dead Stop": "Freeze rate ≥ 80th",
-  Workhorse: "Shots faced ≥ 85th",
 };
 
 const skaterTendencies = [
@@ -207,9 +208,7 @@ const offensiveQuality = [
 const defensiveQuality = [
   {
     label: "Takeaways",
-    components: [
-      { label: "Takeaways per 60", influence: 3 },
-    ],
+    components: [{ label: "Takeaways per 60", influence: 3 }],
   },
   {
     label: "Chance Suppression",
@@ -704,7 +703,7 @@ export const MetricsTab = () => {
         icon={Tags}
         accent="sky"
         title="Archetypes"
-        subtitle="Percentile thresholds to earn each badge."
+        subtitle="Percentile thresholds to earn each badge. Players show up to three, and a badge is left off when the player's role already says it."
       >
         {archetypeBadgeGroups.map(({ label, archetypes }) => (
           <div key={label}>
@@ -800,15 +799,15 @@ export const MetricsTab = () => {
         title="Offensive & Defensive Quality"
       >
         <p className="text-sm leading-relaxed text-gray-300 light:text-gray-700 sm:text-base">
-          A leading p means proxied: the NHL does not record zone entries,
-          exits or who carries the puck, so they are read from the order of
+          A leading p means proxied: the NHL does not record zone entries, exits
+          or who carries the puck, so they are read from the order of
           play-by-play events at 5-on-5, back to 2008-09. Added and Prevented
-          compare a player per 60 with what a player at the same position
-          would get from the same shift starts, so being sent out for
-          offensive-zone faceoffs or after the other team is already set up
-          does not count for or against them. On the leaderboard they appear as
-          pOZEn+, pDZEx+ and pDZEn-, in proxied events per 60 above or below
-          expected; fewer than expected is better for pDZEn-.
+          compare a player per 60 with what a player at the same position would
+          get from the same shift starts, so being sent out for offensive-zone
+          faceoffs or after the other team is already set up does not count for
+          or against them. On the leaderboard they appear as pOZEn+, pDZEx+ and
+          pDZEn-, in proxied events per 60 above or below expected; fewer than
+          expected is better for pDZEn-.
         </p>
         <QualityGroup
           title="Offensive Quality"

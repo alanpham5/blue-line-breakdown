@@ -23,7 +23,7 @@ const examplePlayer = {
   age: 22,
   warPercentile: 98.7,
   role: "Playmaker",
-  archetypes: ["Magician", "200-Foot Player"],
+  archetypes: ["Magician", "Lamp Lighter", "Zone Breaker"],
 };
 
 const exampleTendencies = [

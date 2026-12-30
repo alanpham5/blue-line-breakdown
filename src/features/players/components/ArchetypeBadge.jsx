@@ -1,16 +1,18 @@
 import { useId } from "react";
 import {
-  Bomb,
+  DoorOpen,
   Gauge,
   Hammer,
-  Home,
-  MoveHorizontal,
+  Hand,
+  Lock,
   Octagon,
-  Share2,
+  Rocket,
+  Shield,
   Siren,
   Sparkles,
+  Target,
 } from "lucide-react";
-import { GiBrickWall, GiHorseHead } from "react-icons/gi";
+import { GiBrickWall } from "react-icons/gi";
 import { LuCircleX } from "react-icons/lu";
 import { PiBoxingGlove } from "react-icons/pi";
 import { TbZzz } from "react-icons/tb";
@@ -18,20 +20,30 @@ import { Tooltip } from "components/ui/Tooltip";
 
 export const archetypeBadgeGroups = [
   {
+    label: "All Skaters",
+    archetypes: [
+      "Lamp Lighter",
+      "Magician",
+      "Penalty Killer",
+      "Zone Breaker",
+      "Pickpocket",
+      "Safe Hands",
+      "Battering Ram",
+      "Fisticuffs",
+      "Racehorse",
+    ],
+  },
+  {
     label: "Forwards",
-    archetypes: ["Lamp Lighter", "Magician", "200-Foot Player"],
+    archetypes: ["Net Front"],
   },
   {
     label: "Defensemen",
-    archetypes: ["Quarterback", "Big Shot", "Stay at Home", "Blockaholic"],
-  },
-  {
-    label: "All Skaters",
-    archetypes: ["Battering Ram", "Fisticuffs", "Racehorse"],
+    archetypes: ["Activator", "Blockaholic"],
   },
   {
     label: "Goalies",
-    archetypes: ["Big Save Machine", "Big Wall", "Dead Stop", "Workhorse"],
+    archetypes: ["Big Save Machine", "Big Wall", "Dead Stop"],
   },
 ];
 
@@ -39,32 +51,41 @@ const archetypeBadges = {
   "Lamp Lighter": {
     icon: Siren,
     definition:
-      "A dangerous goal scorer who consistently finds ways to put the puck in the net.",
+      "One of the best goal scorers at the position, in the top 10% for goals per game.",
   },
   Magician: {
     icon: Sparkles,
     definition:
-      "A creative offensive player who sets up teammates and generates scoring chances with skill and vision.",
+      "One of the best playmakers at the position, in the top 10% for assists per game.",
   },
-  "200-Foot Player": {
-    icon: MoveHorizontal,
+  "Penalty Killer": {
+    icon: Shield,
     definition:
-      "A complete forward who contributes at both ends of the ice and can be trusted in any situation.",
+      "A trusted penalty killer who plays some of the most short-handed minutes at the position.",
   },
-  Quarterback: {
-    icon: Share2,
+  "Zone Breaker": {
+    icon: DoorOpen,
     definition:
-      "A puck-moving defender who directs the offense and creates opportunities for teammates.",
+      "A strong puck carrier who gets the puck into the offensive zone more than most.",
   },
-  "Big Shot": {
-    icon: Bomb,
+  Pickpocket: {
+    icon: Hand,
     definition:
-      "A defender with a dangerous shot who can score from the blue line or jump into the attack.",
+      "A disruptive defender of the puck who takes it away from opponents more often than most.",
   },
-  "Stay at Home": {
-    icon: Home,
+  "Safe Hands": {
+    icon: Lock,
+    definition: "A reliable puck handler who rarely gives the puck away.",
+  },
+  "Net Front": {
+    icon: Target,
     definition:
-      "A defense-first player who rarely takes offensive risks and focuses on protecting their own zone.",
+      "A forward who shoots from in close, with one of the shortest average shot distances.",
+  },
+  Activator: {
+    icon: Rocket,
+    definition:
+      "A defender who jumps into the play and shoots from closer to the net than most.",
   },
   Blockaholic: {
     icon: Octagon,
@@ -89,7 +110,7 @@ const archetypeBadges = {
   "Big Save Machine": {
     icon: LuCircleX,
     definition:
-      "A goalie who repeatedly makes difficult saves on the most dangerous scoring chances.",
+      "A goalie who stops an unusually high share of the most dangerous scoring chances.",
   },
   "Big Wall": {
     icon: GiBrickWall,
@@ -101,45 +122,20 @@ const archetypeBadges = {
     definition:
       "A goalie who regularly secures the puck, prevents rebounds, and stops play with a whistle.",
   },
-  Workhorse: {
-    icon: GiHorseHead,
-    definition:
-      "A durable goalie who handles a heavy workload and faces a large number of shots.",
-  },
-};
-
-const legacyArchetypeNames = {
-  Sniper: "Lamp Lighter",
-  Playmaker: "Magician",
-  "Power Forward": "Battering Ram",
-  "Defensive Forward": "200-Foot Player",
-  "Two-Way": "200-Foot Player",
-  Grinder: "Fisticuffs",
-  "Point Shooter": "Big Shot",
-  "Offensive Puck-Mover": "Quarterback",
-  "Shot Blocker": "Blockaholic",
-  "Stay-at-Home": "Stay at Home",
-  "Elite Starter": "Big Save Machine",
-  "High-Danger Specialist": "Big Save Machine",
-  "Volume Starter": "Workhorse",
-  "Rebound Controller": "Dead Stop",
-  Backup: "Big Wall",
 };
 
 export const getArchetypeBadge = (archetype) => {
-  const name = legacyArchetypeNames[archetype] || archetype;
-  const badge = archetypeBadges[name];
+  const badge = archetypeBadges[archetype];
 
   return {
-    name,
+    name: archetype,
     icon: badge?.icon || null,
     definition: badge?.definition || "No description available.",
   };
 };
 
-export const getArchetypeNames = (archetypes = []) => [
-  ...new Set(archetypes.map((archetype) => getArchetypeBadge(archetype).name)),
-];
+export const getArchetypeNames = (archetypes = []) =>
+  (archetypes || []).filter((archetype) => archetype in archetypeBadges);
 
 export const ArchetypeBadge = ({ archetype, forceDark = false }) => {
   const tooltipId = useId();
