@@ -47,7 +47,7 @@ const RatingSwitch = ({ ratings, selectedKey, onSelect }) => (
   </div>
 );
 
-const RatingInfo = ({ rating, note }) => (
+const RatingInfo = ({ rating, note, aboutPath }) => (
   <Tooltip
     id="on-ice-rating"
     position="bottom"
@@ -61,7 +61,7 @@ const RatingInfo = ({ rating, note }) => (
         </div>
         {note && <div>{note}</div>}
         <Link
-          to={rating.aboutPath}
+          to={aboutPath || rating.aboutPath}
           className="inline-flex font-medium text-sky-300 underline-offset-2 hover:underline light:text-sky-700"
         >
           {rating.aboutLabel}
@@ -86,6 +86,7 @@ export const OnIceRatingRow = ({
   selectedKey,
   onSelect,
   note,
+  aboutPath = null,
 }) => {
   const ratings = onIceRatingsFor(player, careerSeasons, currentSeason);
   const rating = selectedOnIceRating(ratings, selectedKey);
@@ -106,6 +107,7 @@ export const OnIceRatingRow = ({
         <RatingInfo
           rating={rating}
           note={rating.bestLabel ? BEST_SEASON_NOTE : note}
+          aboutPath={aboutPath}
         />
       </div>
       <div className="shrink-0 text-right">

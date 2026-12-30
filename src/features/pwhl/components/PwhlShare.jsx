@@ -18,6 +18,7 @@ import {
 import { PlayerQualityCard } from "features/players/components/PlayerQualityCard";
 import { PlayerTendenciesCard } from "features/players/components/PlayerTendenciesCard";
 import { ImpactTrendCardCompact } from "features/players/components/shareable/ImpactTrendCardCompact";
+import { OnIceRatingRowCompact } from "features/players/components/shareable/OnIceRatingRowCompact";
 import { WarPercentileCardCompact } from "features/players/components/shareable/WarPercentileCardCompact";
 import {
   positionLabel,
@@ -290,11 +291,18 @@ const SimilarRow = ({ players, isCareer, nhlComparable }) => (
   </div>
 );
 
-export const PwhlPlayerShareCard = ({ data, isCareer }) => {
+export const PwhlPlayerShareCard = ({ data, isCareer, onIceRatingKey }) => {
   const { player } = data;
   const isGoalie = player.position === "G";
   const similar = (isCareer ? data.similarCareers : data.similarPlayers) || [];
   const showUsage = !isGoalie && hasPwhlUsage(data);
+  const onIceRating = (
+    <OnIceRatingRowCompact
+      player={player}
+      careerSeasons={isCareer ? data.seasons : null}
+      selectedKey={onIceRatingKey}
+    />
+  );
   return (
     <div
       className="shareable-display-dark"
@@ -329,10 +337,12 @@ export const PwhlPlayerShareCard = ({ data, isCareer }) => {
               trend={data.impactTrend}
               seasons={data.seasons}
               role={player.role}
+              onIceRating={onIceRating}
             />
           ) : (
             <WarPercentileCardCompact
               role={player.role}
+              onIceRating={onIceRating}
               warPercentile={player.impactPercentile}
             />
           )}

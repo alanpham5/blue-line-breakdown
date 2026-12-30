@@ -13,6 +13,8 @@ import { ShareableModal } from "components/ui/ShareableModal";
 import { withMostGamesTeam } from "features/players/components/careerBest";
 import { CountingStats } from "features/players/components/CountingStats";
 import { ImpactTrendCard } from "features/players/components/ImpactTrendCard";
+import { OnIceRatingRow } from "features/players/components/OnIceRatingRow";
+import { DEFAULT_ON_ICE_RATING } from "features/players/components/onIceRatings";
 import { PlayerQualityCard } from "features/players/components/PlayerQualityCard";
 import { PlayerTendenciesCard } from "features/players/components/PlayerTendenciesCard";
 import { WarPercentileCard } from "features/players/components/WarPercentileCard";
@@ -45,7 +47,13 @@ const IMPACT_TOOLTIP = {
   goalie:
     "Season impact from save quality, goals saved above expected, danger-tier saves and workload, ranked against eligible PWHL goalies.",
   skater:
-    "Season impact from production, on-ice goal results and defensive play, ranked against eligible PWHL skaters at the same position. A short PWHL season is noisy, so a low season is lifted toward the player's likely level by how much impact carries over from one season to the next.",
+    "Season impact from production, on-ice goal results, defensive play, Tilt and Shift Value Added, ranked against eligible PWHL skaters at the same position. A short PWHL season is noisy, so a low season is lifted toward the player's likely level by how much impact carries over from one season to the next.",
+};
+const onIceRatingNote = (isCareer, isCombined) => {
+  if (isCareer) return "Career average, weighted by ice time.";
+  return isCombined
+    ? "Average of both seasons, weighted by ice time."
+    : undefined;
 };
 const SIMILAR_TITLES = {
   F: "Similar Forwards",
@@ -131,6 +139,20 @@ export const PwhlPlayer = () => {
   const isRookie = Boolean(data?.rookie);
   const showUsage = !isGoalie && hasPwhlUsage(data);
   const [sharing, setSharing] = useState(false);
+  const [onIceRatingKey, setOnIceRatingKey] = useState(DEFAULT_ON_ICE_RATING);
+  const isCombined =
+    data?.player?.firstSeason !== undefined &&
+    data.player.firstSeason !== data.player.lastSeason;
+  const onIceRating = (
+    <OnIceRatingRow
+      player={data?.player}
+      careerSeasons={isCareer ? data?.seasons : null}
+      selectedKey={onIceRatingKey}
+      onSelect={setOnIceRatingKey}
+      note={onIceRatingNote(isCareer, isCombined)}
+      aboutPath="/pwhl/about"
+    />
+  );
 
   useEffect(() => {
     document.title = data
@@ -220,6 +242,7 @@ export const PwhlPlayer = () => {
                       trend={data.impactTrend}
                       seasons={data.seasons}
                       role={data.player.role}
+                      onIceRating={onIceRating}
                       tooltipTitle="PWHL Player Impact"
                       onSeasonClick={changeSeason}
                     />
@@ -227,6 +250,7 @@ export const PwhlPlayer = () => {
                     <WarPercentileCard
                       role={data.player.role}
                       warPercentile={data.player.impactPercentile}
+                      onIceRating={onIceRating}
                       tooltipTitle="PWHL Player Impact"
                       tooltipText={
                         isGoalie ? IMPACT_TOOLTIP.goalie : IMPACT_TOOLTIP.skater
@@ -321,7 +345,11 @@ export const PwhlPlayer = () => {
           (isRookie ? (
             <PwhlRookieShareCard data={data} />
           ) : (
-            <PwhlPlayerShareCard data={data} isCareer={isCareer} />
+            <PwhlPlayerShareCard
+              data={data}
+              isCareer={isCareer}
+              onIceRatingKey={onIceRatingKey}
+            />
           ))}
       </ShareableModal>
     </>

@@ -37,7 +37,17 @@ const skaterStats = [
   {
     term: "Impact",
     definition:
-      "The overall rating, from 0 to 100. It blends production, offense, defense and hard minutes, and ranks the result against players at the same position in the same season.",
+      "The overall rating, from 0 to 100. It blends production, offense, defense, hard minutes, Tilt and Shift Value Added, and ranks the result against players at the same position in the same season.",
+  },
+  {
+    term: "Shift Value Added (SVA)",
+    definition:
+      "Net shot attempts per 60 minutes a player adds at 5-on-5, given where each shift starts and ends, separated from teammates and opponents. Missed shots aren't logged, so attempts are shots on goal and blocked shots.",
+  },
+  {
+    term: "Tilt",
+    definition:
+      "How many feet further up the ice the puck sits at 5-on-5 with a player on than with an average skater in their place. The puck's path is estimated from the location of shots, blocks, hits and faceoffs, so it is rougher than the NHL version.",
   },
   {
     term: "Tendencies",
@@ -180,6 +190,12 @@ export const PwhlAbout = () => {
             goals, assists and points. Offense and defense come from the
             player&apos;s own events and from how their team does with them on
             the ice compared with off it. Hard minutes reward penalty-kill time.
+          </Paragraph>
+          <Paragraph>
+            Tilt and Shift Value Added make up 17.5% of the skater rating, split
+            evenly. Both pull players with little ice time toward average and
+            carry over most of last season&apos;s rating, because a PWHL season
+            is short.
           </Paragraph>
         </Prose>
         <TermList terms={skaterStats} />
