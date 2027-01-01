@@ -26,6 +26,30 @@ const labelSize = (shareable, compact, crowded) => {
   return "text-xs sm:text-[0.82rem]";
 };
 
+const candyCaneStripes = (color) => {
+  const tile = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path fill="#9ca3af" d="M0 0h24v24H0z"/><path fill="${color}" d="M0 0h12l12 12v12zM0 12l12 12H0z"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+};
+
+const CaveatTooltip = ({ stat, enabled, children }) =>
+  enabled ? (
+    <Tooltip
+      id={`${stat.key}-caveat`}
+      position="bottom"
+      width="w-64"
+      content={
+        <div className="space-y-2">
+          <div className="font-semibold">{stat.label}</div>
+          <div>{stat.caveat}</div>
+        </div>
+      }
+    >
+      {children}
+    </Tooltip>
+  ) : (
+    children
+  );
+
 export const PlayerQualityCard = ({
   title,
   icon: Icon,
@@ -44,6 +68,7 @@ export const PlayerQualityCard = ({
   const accentText = isCool
     ? "text-vivid-cyan light:text-cyan-600"
     : "text-vivid-rose light:text-rose-600";
+  const stripeColor = isCool ? "#06b6d4" : "#e11d48";
   const barGradient = isCool
     ? "from-cyan-500 via-cyan-400 to-sky-300"
     : "from-rose-600 via-rose-500 to-red-300";
@@ -146,6 +171,8 @@ export const PlayerQualityCard = ({
           {stats.map((stat, index) => {
             const value = clampPercent(stat.value);
             const gridColumn = index + 1;
+            const hasCaveat = Boolean(stat.caveat);
+            const explainsCaveat = hasCaveat && !shareable;
             return (
               <Fragment key={stat.label}>
                 <span
@@ -155,17 +182,25 @@ export const PlayerQualityCard = ({
                 >
                   {value.toFixed(0)}
                 </span>
-                <div
-                  className={`relative mx-auto h-full ${shareable ? `${compact ? "min-h-[170px]" : "min-h-[304px]"} max-w-[70px]` : "min-h-[200px] max-w-[68px]"} w-full overflow-hidden rounded-2xl ${track} light:bg-slate-200`}
-                  style={{ gridColumn, gridRow: 2 }}
-                  role="img"
-                  aria-label={`${stat.label}: ${getOrdinal(value)} league percentile`}
-                >
+                <CaveatTooltip stat={stat} enabled={explainsCaveat}>
                   <div
-                    className={`absolute inset-x-0 bottom-0 rounded-2xl bg-gradient-to-t ${barGradient} ${glow} transition-[height] duration-1000 ease-out`}
-                    style={{ height: `${value}%` }}
-                  />
-                </div>
+                    className={`relative mx-auto h-full ${shareable ? `${compact ? "min-h-[170px]" : "min-h-[304px]"} max-w-[70px]` : "min-h-[200px] max-w-[68px]"} w-full overflow-hidden rounded-2xl ${track} light:bg-slate-200`}
+                    style={{ gridColumn, gridRow: 2 }}
+                    role="img"
+                    aria-label={`${stat.label}: ${getOrdinal(value)} league percentile${hasCaveat ? `. ${stat.caveat}` : ""}`}
+                    tabIndex={explainsCaveat ? 0 : undefined}
+                  >
+                    <div
+                      className={`absolute inset-x-0 bottom-0 rounded-2xl ${hasCaveat ? "" : `bg-gradient-to-t ${barGradient}`} ${glow} transition-[height] duration-1000 ease-out`}
+                      style={{
+                        height: `${value}%`,
+                        backgroundImage: hasCaveat
+                          ? candyCaneStripes(stripeColor)
+                          : undefined,
+                      }}
+                    />
+                  </div>
+                </CaveatTooltip>
                 <div
                   className={`${shareable ? "" : "min-h-[3.25rem]"} min-w-0 text-center`}
                   style={{ gridColumn, gridRow: 3 }}

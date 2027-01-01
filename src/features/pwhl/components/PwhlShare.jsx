@@ -29,6 +29,7 @@ import {
   shortSeasonLabel,
   playerSeasonLabel,
 } from "features/pwhl/format";
+import { withQualityCaveats } from "features/pwhl/qualityCaveats";
 import {
   DevelopmentChart,
   developmentSubtitle,
@@ -401,7 +402,9 @@ export const PwhlPlayerShareCard = ({ data, isCareer, onIceRatingKey }) => {
                 title={isGoalie ? "Shots Faced" : "Defensive Quality"}
                 icon={Shield}
                 stats={
-                  isGoalie ? data.quality.shotsFaced : data.quality.defensive
+                  isGoalie
+                    ? data.quality.shotsFaced
+                    : withQualityCaveats(data.quality.defensive)
                 }
                 type={isGoalie ? "workload" : "defensive"}
                 compact={isGoalie}

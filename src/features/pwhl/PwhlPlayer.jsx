@@ -20,6 +20,7 @@ import { PlayerTendenciesCard } from "features/players/components/PlayerTendenci
 import { WarPercentileCard } from "features/players/components/WarPercentileCard";
 import { pwhlApi } from "features/pwhl/api";
 import { pickerSeasonLabel } from "features/pwhl/format";
+import { withQualityCaveats } from "features/pwhl/qualityCaveats";
 import {
   PwhlLayout,
   PwhlMessage,
@@ -116,7 +117,11 @@ const QualityCards = ({ data, isGoalie, subtitle }) => (
     <PlayerQualityCard
       title={isGoalie ? "Shots Faced" : "Defensive Quality"}
       icon={isGoalie ? Activity : Shield}
-      stats={isGoalie ? data.quality.shotsFaced : data.quality.defensive}
+      stats={
+        isGoalie
+          ? data.quality.shotsFaced
+          : withQualityCaveats(data.quality.defensive)
+      }
       type={isGoalie ? "workload" : "defensive"}
       subtitle={subtitle}
     />
